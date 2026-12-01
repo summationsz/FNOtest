@@ -188,16 +188,19 @@ function run(){const st=S.f,p=pr(st.prod),k=p.k;$('#chip').textContent='Formula:
  <div class="sc ${view=='o'?'on':''}"><div class="paper">${mo(R)}</div></div><div class="sc ${view=='c'?'on':''}"><div class="paper dk">${calcDoc(R)}</div></div>
  <div class="card np"><h3>Save</h3><div class="row sv"><div class="i s"><select id="sv_fmt"><option value="pdf"${fmt=='pdf'?' selected':''}>PDF</option><option value="xlsx"${fmt=='xlsx'?' selected':''}>Excel</option></select></div><button class="go" id="sv_go">Save</button></div><div class="sub" id="sv_msg">${esc(msg)}</div></div>`}
  $('#out').innerHTML=h}
-const ld=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)&&window.__l&&window.__l[src])return ok();const s=document.createElement('script');s.src=src;s.onload=()=>{(window.__l=window.__l||{})[src]=1;ok()};s.onerror=()=>no(new Error('Could not load '+src.split('/')[7]));document.head.appendChild(s)});
+const ld1=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load library'));document.head.appendChild(s)});
+const ld=async(n)=>{const L={h2c:['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'],pdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'],xl:['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js']}[n];for(const u of L){try{await ld1(u);return}catch(e){}}throw new Error('Could not load library')};
+const prFb=d=>{const w=window.open('','_blank');if(!w)throw new Error('Pop-up blocked. Allow pop-ups for this site and try again.');const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');w.document.write('<!doctype html><meta charset="utf-8"><title>'+LR.p.c+'</title><style>'+css+'body{background:#fff;margin:0;padding:12px}.paper{margin:0 0 12px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}.xs{overflow:visible}@page{margin:10mm}</style>'+[...d.querySelectorAll('.paper')].map(x=>x.outerHTML).join(''));w.document.close();setTimeout(()=>w.print(),600)};
+const xlsFb=d=>{d.querySelectorAll('td').forEach(td=>{const cs=getComputedStyle(td),dk=!!td.closest('.dk');let bg=argb(cs.backgroundColor);if(dk&&!bg)bg='FF000000';td.style.cssText+=';'+(bg?'background:#'+bg.slice(2)+';':'')+'color:'+cs.color+';font-weight:'+cs.fontWeight+';text-align:'+cs.textAlign+';font-family:Arial;'+['Top','Right','Bottom','Left'].map(x=>parseFloat(cs['border'+x+'Width'])>0&&cs['border'+x+'Style']!='none'?'border-'+x.toLowerCase()+':'+(parseFloat(cs['border'+x+'Width'])>=2?'2px':'1px')+' solid '+cs['border'+x+'Color']+';':'').join('')});const body=[...d.querySelectorAll('table')].map(t=>t.outerHTML).join('<br>');return new TextEncoder().encode('<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>'+body+'</body></html>')};
 const argb=x=>{const m=(x||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m||(m[4]!==undefined&&+m[4]===0))return null;return 'FF'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join('').toUpperCase()};
 function stage(){const d=document.createElement('div');d.style.cssText='position:fixed;left:-10000px;top:0;width:800px';d.innerHTML=`<div class="paper" id="x_mo">${mo(LR)}</div><div class="paper dk" id="x_calc">${calcDoc(LR)}</div>`;document.body.appendChild(d);return d}
-async function mkPdf(d){await ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+async function mkPdf(d){await ld('h2c');await ld('pdf');
  const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),m=28;
  for(const[i,id]of['x_mo','x_calc'].entries()){const el=d.querySelector('#'+id),cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',width:el.scrollWidth,windowWidth:900});
   let w=PW-2*m,h=cv.height*w/cv.width;if(h>PH-2*m){h=PH-2*m;w=cv.width*h/cv.height}
   if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',(PW-w)/2,m,w,h)}
  return pdf.output('arraybuffer')}
-async function mkXlsx(d){await ld('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js');
+async function mkXlsx(d){await ld('xl');
  const wb=new ExcelJS.Workbook();
  for(const[name,id]of[['Manufacturing Order','x_mo'],['Calculation','x_calc']]){const ws=wb.addWorksheet(name,{views:[{showGridLines:false}]}),wd=[];let row=1;
   const cap=d.querySelector('#'+id+' .cap');if(cap){ws.getCell(row,1).value=cap.textContent;ws.getCell(row,1).font={bold:true,name:'Arial',size:11};row+=2}
@@ -218,10 +221,13 @@ async function mkXlsx(d){await ld('https://cdnjs.cloudflare.com/ajax/libs/excelj
 async function save(){const b=$('#sv_go'),m=$('#sv_msg'),say=t=>{msg=t;if($('#sv_msg'))$('#sv_msg').textContent=t};
  if(!LR)return;b.disabled=true;say('Preparing '+(fmt=='pdf'?'PDF':'Excel')+'…');let d;
  try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
-  d=stage();const data=fmt=='pdf'?await mkPdf(d):await mkXlsx(d);
-  const nm=(LR.p.c+'_'+LR.v.tank+'_'+dateTxt()).replace(/[^\w.-]+/g,'_')+'.'+(fmt=='pdf'?'pdf':'xlsx');
+  d=stage();let data,ext=fmt=='pdf'?'pdf':'xlsx';
+  try{data=fmt=='pdf'?await mkPdf(d):await mkXlsx(d)}catch(x){if(!/Could not load/.test((x&&x.message)||''))throw x;
+   if(fmt=='pdf'){prFb(d);say('This network blocks the PDF tool. In the window that opened, choose Print, then Save as PDF.');return}
+   data=xlsFb(d);ext='xls'}
+  const nm=(LR.p.c+'_'+LR.v.tank+'_'+dateTxt()).replace(/[^\w.-]+/g,'_')+'.'+ext;
   if(dl)await dl.save({filename:nm,data});
-  else{const bl=new Blob([data],{type:fmt=='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  else{const bl=new Blob([data],{type:ext=='pdf'?'application/pdf':ext=='xls'?'application/vnd.ms-excel':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   say('Saved '+nm)}
  catch(x){say(x&&x.code=='declined'?'Save cancelled.':'Could not save: '+((x&&x.message)||x))}
  finally{if(d)d.remove();const b2=$('#sv_go');if(b2)b2.disabled=false}}
