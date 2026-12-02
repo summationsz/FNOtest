@@ -103,6 +103,8 @@ table.sfc,table.sfc.nr{min-width:0;font-size:15px}
 .sfs span{font-size:14px;padding:4px 12px}.sfb{font-size:14px;padding:5px 16px}
 .sg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 @media(max-width:720px){.sfc td.ty,.sfc th.ty{display:none}table.sfc,table.sfc.nr{font-size:14px}.sfc input.q{width:84px;font-size:16px;padding:7px}.sfc td.tp{width:60px;font-size:24px}.sfc td.av{font-size:19px}.sfc td{padding:5px 7px}.sfc th{padding:9px 7px;font-size:11px}}
+.sgw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}.sg3{grid-column:span 3;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:720px){.sgw{grid-template-columns:1fr}.sg3{grid-column:auto;grid-template-columns:1fr 1fr}}
 </style></head><body><div class="w">
 <h1><span>ISM Production</span><div class="hb"><button id="md">Light</button><div class="th" id="th"></div><button id="rs" title="Resets this tab only">Reset</button></div></h1>
 <nav id="nav"></nav><div id="app"></div></div>
@@ -311,7 +313,7 @@ function sfcMain(){const s=sfcS(),n=s.n;
    t+=`<td class="tb">${esc(p.c)}${'ABC'[u]}</td><td><input class="q" id="q_${ti}_${si}_${u}" type="text" inputmode="decimal" enterkeyhint="next" value="${esc(s.v[ti+'_'+si+'_'+u]??'')}"></td>`;
    if(u==0)t+=`<td class="av" rowspan="3" id="av_${ti}_${si}">${g.av}</td><td class="pa" rowspan="3" id="ps_${ti}_${si}">${pill(g.ps)}</td><td class="rg rgc" rowspan="3">${esc(g.rg)}</td>`;
    t+='</tr>'}}
- $('#app').innerHTML=`<div class="card"><h3>Sample setup</h3><div class="g sg">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}${Array.from({length:n},(_,i)=>sl('f_s'+i,'Sample '+(i+1)+' · oil type',SFC.p.map(p=>p.c),s.s[i])).join('')}</div></div>
+ $('#app').innerHTML=`<div class="card"><h3>Sample setup</h3><div class="sgw">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}<div class="sg3">${Array.from({length:n},(_,i)=>sl('f_s'+i,'Sample '+(i+1)+' · oil type',SFC.p.map(p=>p.c),s.s[i])).join('')}</div></div></div>
  <div class="card"><h3>SFC results</h3><div class="sub">Type the three tube readings (A, B, C) for each sample. Average, Passed? and Range fill in automatically.</div><div class="sfs" id="sf_sum"></div>${t}</tbody></table></div></div>`;sfcSum()}
 function sfcIn(e){const id=e.target.id||'',s=sfcS();
  if(id=='f_n'){s.n=+e.target.value;save_();sfcMain()}
