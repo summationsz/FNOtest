@@ -198,7 +198,7 @@ function mo(R,ed){const v=R.v,k=R.k,B=R.B||{},em=k!='po',O=(S.mo=S.mo||{}),X=5;c
  const wt=(lab,it)=>it&&it[0]!==''?lab+': '+it[0]+' cm @ '+it[1]+' ℃':'';
  const is=wt('IS',[f(R.tgt,1),f(v.tp0)]),sc=k=='pc'&&B.sec?wt('2S',[f(B.sec.S,1),f(B.sec.T)]):'',fs=B.fin?wt(em?'After DMG':'FS',[f(B.fin.S,1),f(B.fin.T)]):'';
  const fat=[['LF PST',R.pst,'T102',is],['POL 1.5R',R.pol,'T202',''],...(k=='pc'?[['CNO',R.cno,'T104',sc]]:[])];
- const add=em?[['DMG',R.dmg,'7115109061','04 June 2028',fs],['P6191',R.p61,'30780376 / 076122028','2028 03 16','']]:[];
+ const add=em?[['DMG',R.dmg,'','',fs],['P6191',R.p61,'','','']]:[];
  const q=x=>isFinite(x)?f(x):'';
  const TS=(key,part,def)=>{const val=O[key]!==undefined?O[key]:def,ms=tkMatch(part),opts=(ms.length?ms:TKDB).map(t=>[t[0],t[0]]);if(val&&!ms.some(t=>t[0]==val))opts.unshift([val,val]);
   if(exp)return `<td class="ce" data-k="${key}">${esc(val)}</td>`;
