@@ -140,7 +140,7 @@ function calc(v,k){
  const R={v,k,total,wP,vP,tgt,tgt0,v0,d0,pst,dmg,p61,cno,pol,warn,B:null},over=(V,n)=>{if(V>cap(tank))warn.push(`${n} of ${f(V)} L is more than ${tank} can hold (about ${f(cap(tank))} L). The sounding shown is the end of the table, so treat it as an overflow.`)};
  if(!(isFinite(v.s1)&&isFinite(v.t1)&&isFinite(v.tpol)&&(!cn||isFinite(v.tc))))return R;
  const uv0=vol(tank,v.s1),uv=cn?rnd(uv0):uv0,d1=dens(oil,v.t1);R.uv=uv;R.d1=d1;
- if(!cn){const w=rnd(uv*d1),T=rnd((w*v.t1+pol*v.tpol)/total),dT=densPO(T),V=rnd(total/dT),S=snd(tank,V);Object.assign(R,{w,T,dT,V});over(V,'Final volume');R.B={fin:{S,T,V}};return R}
+ if(!cn){const w=rnd(uv*d1),T=k=='po'?rnd(v.t1):rnd((w*v.t1+pol*v.tpol)/total),dT=densPO(T),V=rnd(total/dT),S=snd(tank,V);Object.assign(R,{w,T,dT,V});over(V,'Final volume');R.B={fin:{S,T,V}};return R}
  const w=uv*d1,t16=pol+w,Q17=rnd((w*v.t1+pol*v.tpol)/t16),dQ=densPO(Q17),Q18=rnd((w+pol)/dQ),Q19=snd(tank,Q18),X12=(t16*Q17+cno*v.tc)/total,dX=densPO(X12),V=total/dX,S=snd(tank,V);
  Object.assign(R,{w,t16,Q17,dQ,Q18,Q19,X12,dX,V});over(Q18,'Second volume');over(V,'Final volume');R.B={sec:{S:Q19,T:Q17,V:Q18},fin:{S,T:rnd(X12),V}};return R}
 const PRODUCTS=[['VMV','Vegetable Shortening','po'],['VSH005','Unipalm 5','po'],['VSH003','Unipalm 3','po'],['OLX005-04TM','Cream Filling Fat','pe'],['FAD003-03TM','Dairy Fat Substitute','pe'],['EFX','Emulsified Shortening','pc'],['ICF','Ice Cream Fat','pc']].map(a=>({c:a[0],n:a[1],k:a[2]}));
@@ -238,7 +238,7 @@ function main(){
  <div class="card np"><h3>After DMG &amp; P6191 (from production)</h3><div class="g">${nf('f_s1','Sounding','cm',st.s1)}${nf('f_t1','Temperature','℃',st.t1)}</div></div>${pr(st.prod).k!='po'?`<div class="card np"><h3>Tank temperature</h3><div class="sub">Type the current temperature of each tank, as given by the plant</div><div class="g" style="margin-top:10px">${nf('f_tpl','POL 1.5R','℃',st.tpl)}${pr(st.prod).k=='pc'?nf('f_tcn','CNO','℃',st.tcn):''}</div></div>`:''}<div id="out"></div>`;run()}
 function run(){{const W=document.querySelector('.w');if(W)W.classList.toggle('wide',view=='o')}const st=S.f,p=pr(st.prod),k=p.k;$('#chip').textContent='Formula: '+KN[k]+' (automatic)';LR=null;
  const P=x=>{const n=num(x);return n>0?n:NaN},man=P(st.man),mtp=P(st.mtp);
- const v={tank:st.tank,oil:st.oil,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),tpol:P(st.tpl),tc:P(st.tcn),manual:isFinite(man),man};
+ const v={tank:st.tank,oil:st.oil,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),tpol:k=='po'?P(st.t1):P(st.tpl),tc:P(st.tcn),manual:isFinite(man),man};
  if(!TK[v.tank]){$('#tg').innerHTML=`<div class="card np warn">No sounding table for ${v.tank} yet. Pick a tank that has data (T-001 or T-002).</div>`;$('#out').innerHTML='';return}
  if(!(isFinite(v.pct)&&isFinite(v.mt)&&isFinite(v.tp00))){$('#tg').innerHTML=hero('Target sounding · '+esc(p.n),{S:NaN,T:v.tp00,V:NaN},v,'<div class="sub" style="margin-top:8px">Enter the percent, metric ton and initial temperature to begin.</div>');$('#out').innerHTML='';return}
  const R=calc(v,k);R.p=p;
