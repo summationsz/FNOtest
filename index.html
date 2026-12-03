@@ -68,13 +68,15 @@ table.xl{table-layout:fixed;width:638px;color:var(--ink);font:14px Arial,sans-se
 .xl .bx{border:2px solid var(--ink);text-align:center}
 .xl .tot{border-top:2px solid var(--ink);text-align:right}.xl .u{text-align:left}
 table.blk{width:100%;border-collapse:collapse;color:var(--ink);font:14px Arial}.blk td{padding:4px 9px;white-space:nowrap;border:0;color:var(--ink)}.blk .wb{font-weight:700;text-align:right}.blk .gf{color:var(--okc);font-weight:700}.blk .cy{color:var(--acc);font-weight:700}
-table.mo{width:100%;min-width:640px;table-layout:fixed;color:var(--ink);font:14px Arial,sans-serif}
-.mo td{background:var(--mo);border:1px solid var(--line);padding:5px 9px;height:28px;text-align:left;overflow:hidden;white-space:nowrap}
-.mo .mt{text-align:center;font-weight:700;font-size:17px;letter-spacing:.08em;background:var(--tint);border-top:3px solid var(--acc)}
-.mo .b{font-weight:600}
-.mo .sec{text-align:center;color:#fff;background:var(--btn);font-size:13px;letter-spacing:.1em;font-weight:600}
-.mo .hd{text-align:center;font-weight:700;background:var(--tint);border-bottom:2px solid var(--acc);font-size:12px;letter-spacing:.06em}
-.mo .pl,.mo .qr{text-align:center}.mo .wl{font-weight:700;color:var(--acc)}.mo .wn{text-align:right}.mo .wu{text-align:left;padding-left:4px;padding-right:2px}
+table.mo{width:100%;min-width:0;table-layout:fixed;color:var(--ink);font:clamp(11px,1.5vw,14px) Arial,sans-serif}
+.mo td{background:var(--mo);border:1px solid var(--line);padding:6px clamp(4px,1vw,10px);height:30px;text-align:left;white-space:normal;word-break:break-word;vertical-align:middle}
+.mo .mt{text-align:center;font-weight:700;font-size:clamp(12px,1.8vw,16px)}
+.mo .b{font-weight:700}.mo .pa{text-align:left}.mo .ce{text-align:center}
+.mo .sec,.mo .hd{text-align:center;font-weight:700;background:var(--tint);font-size:13px}
+.mo .sg{text-align:center;font-weight:700;border-bottom:0}.mo .sgn{height:44px;border-top:0;border-bottom:0}.mo .sgr{text-align:center;border-top:0}
+.mo td.ed{outline:0}.mo td.ed:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.mo.on td.ed{background:var(--tint)}
+.edb.on{background:var(--btn)!important;border-color:var(--btn)!important;color:#fff!important}
 .sc{display:none}.sc.on{display:block}
 @media print{:root{--bg:#fff;--paper:#fff;--ink:#000;--mut:#333;--line:#ccc;--grid:#eef1f3;--mo:#fff;--acc:var(--ad);--tint:var(--tl);--btn:var(--ad);--okc:#1e7a1e}body{background:#fff;color:#000}.np,nav,h1,.seg{display:none!important}.w{padding:0;max-width:none}.sc{display:block!important}.sc+.sc{break-before:page}.paper{border:0;border-radius:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
@@ -138,7 +140,7 @@ function calc(v,k){
  if(!cn){const w=rnd(uv*d1),T=rnd((w*v.t1+pol*v.tpol)/total),dT=densPO(T),V=rnd(total/dT),S=snd(tank,V);Object.assign(R,{w,T,dT,V});over(V,'Final volume');R.B={fin:{S,T,V}};return R}
  const w=uv*d1,t16=pol+w,Q17=rnd((w*v.t1+pol*v.tpol)/t16),dQ=densPO(Q17),Q18=rnd((w+pol)/dQ),Q19=snd(tank,Q18),X12=(t16*Q17+cno*v.tc)/total,dX=densPO(X12),V=total/dX,S=snd(tank,V);
  Object.assign(R,{w,t16,Q17,dQ,Q18,Q19,X12,dX,V});over(Q18,'Second volume');over(V,'Final volume');R.B={sec:{S:Q19,T:Q17,V:Q18},fin:{S,T:rnd(X12),V}};return R}
-const PRODUCTS=[['VMV','Vegetable Shortening','po'],['VSH005','Unipalm 5','po'],['VSH003','Unipalm 3','po'],['OLX005-04TM','Cream Filling Fat','pe'],['FAD 003-037M','Dairy Fat Substitute','pe'],['EFX','Emulsified Shortening','pc'],['ICF','Ice Cream Fat','pc']].map(a=>({c:a[0],n:a[1],k:a[2]}));
+const PRODUCTS=[['VMV','Vegetable Shortening','po'],['VSH005','Unipalm 5','po'],['VSH003','Unipalm 3','po'],['OLX005-04TM','Cream Filling Fat','pe'],['FAD003-03TM','Dairy Fat Substitute','pe'],['EFX','Emulsified Shortening','pc'],['ICF','Ice Cream Fat','pc']].map(a=>({c:a[0],n:a[1],k:a[2]}));
 const KN={po:'PO',pe:'PO + Emulsifier',pc:'PO + CNO + Emulsifier'};
 const TANKS=['T-001','T-002','FT-401','FT-402','BT-301','RT-901'];
 const D={prod:'VMV',oil:'RBDPO',pct:'',mt:'',tp0:'',tank:'T-002',man:'',mtp:'',s1:'',t1:'',tpl:'',tcn:''};
@@ -183,20 +185,30 @@ const finB=R=>{const v=R.v,pc=R.k=='pc';
   r(e(),c('Volume'),c(f(R.V,1),'n'),c('L')),r(e(),c('SOUNDING','l'),c(f(R.B.fin.S,1),'gr'),c('cm'))])};
 const dateTxt=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-');
 const calcDoc=R=>`<div class="cap">${esc(R.p.c)} · ${esc(R.p.n)} · ${f(R.v.mt,2)} MT · ${R.v.tank} · ${dateTxt()}</div>`+initB(R)+(R.B?finB(R):'');
-function mo(R){const v=R.v,k=R.k,B=R.B||{},em=k!='po',X=7;
- const W=it=>{if(!it)return c('','',4);if(it[0]=='L')return c(it[1],'wl',4);const[s,t]=[it[1],it[2]];return c(s,'wn')+c(s!==''?'cm @':'','wu')+c(t,'wn')+c(t!==''?'℃':'','wu')};
- const raw=[['LF PST',R.pst],['POL 1.5R',R.pol]];if(k=='pc')raw.push(['CNO',R.cno]);
- const pre=[['L','IS'],['V',f(R.tgt,1),f(v.tp0)]];if(k=='pc'&&B.sec)pre.push(['L','2S'],['V',f(B.sec.S,1),f(B.sec.T)]);
- const post=[['L','FS'],['V',B.fin?f(B.fin.S,1):'',B.fin?f(B.fin.T):'']];
- const add=em?[['DMG',R.dmg],['P6191',R.p61]]:[];
- const line=(a,it)=>r(c(a?a[0]:'','pl'),c('',''),c(a&&isFinite(a[1])?f(a[1]):'','qr'),W(it));
- let h='';for(let i=0;i<5;i++)h+=line(raw[i],pre[i]);
- for(let i=0;i<3;i++)h+=line(add[i],post[i]);
- const bt=(a,b,cc,d)=>r(c(a,'b'),c(b,'',2),c(cc,'b',2),c(d,'',2));
- return `<table class="mo"><colgroup><col style="width:16%"><col style="width:13%"><col style="width:21%"><col style="width:16%"><col style="width:14%"><col style="width:12%"><col style="width:8%"></colgroup>`
- +r(c('MANUFACTURING ORDER','mt',X))+bt('Products',esc(R.p.n),'Batch Size',(+(+v.mt).toFixed(2))+'MT')+bt('Blending date',dateTxt(),'Blend Tank Number',v.tank)
- +r(c('&nbsp;','',X))+r(c('FAT/OIL/RAW MATERIALS','sec',X))+r(c('PARTICULARS','hd'),c('TANK','hd'),c('QUANTITY REQUIRED','hd'),c('QUANTITY WEIGHED','hd',4))
- +h.split('</tr>').slice(0,5).join('</tr>')+'</tr>'+r(c('INGREDIENTS AND ADDITIVES','sec',X))+h.split('</tr>').slice(5,8).join('</tr>')+'</tr></table>'}
+let moEd=false;
+const PEN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+function mo(R,ed){const v=R.v,k=R.k,B=R.B||{},em=k!='po',O=(S.mo=S.mo||{}),X=5;ed=ed===undefined?moEd:ed;
+ const E=(key,def,cl='',cs=1)=>{const val=O[key]!==undefined?O[key]:def,can=ed||def==='';return `<td class="${cl}${can?' ed':''}" colspan="${cs}" data-k="${key}"${can?' contenteditable="true"':''}>${esc(val)}</td>`};
+ const L=(t,cl='b',cs=1)=>c(t,cl,cs);
+ const wt=(lab,it)=>it&&it[0]!==''?lab+': '+it[0]+' cm @ '+it[1]+' ℃':'';
+ const is=wt('IS',[f(R.tgt,1),f(v.tp0)]),sc=k=='pc'&&B.sec?wt('2S',[f(B.sec.S,1),f(B.sec.T)]):'',fs=B.fin?wt(em?'After DMG':'FS',[f(B.fin.S,1),f(B.fin.T)]):'';
+ const fat=[['LF PST',R.pst,'T102',is],['POL 1.5R',R.pol,'T202',''],...(k=='pc'?[['CNO',R.cno,'T104',sc]]:[])];
+ const add=em?[['DMG',R.dmg,'7115109061','04 June 2028',fs],['P6191',R.p61,'30780376 / 076122028','2028 03 16','']]:[];
+ const q=x=>isFinite(x)?f(x):'';
+ let h='';for(let i=0;i<9;i++){const a=fat[i];h+=r(a?L(a[0],'pa'):E('fp'+i,'','pa'),E('ft'+i,a?a[2]:'','ce'),E('fe'+i,'','ce'),a?E('fq'+i,q(a[1]),'ce'):E('fq'+i,'','ce'),E('fw'+i,a?a[3]:'','ce'))}
+ let g='';for(let i=0;i<4;i++){const a=add[i];g+=r(a?L(a[0],'pa'):E('ap'+i,'','pa'),E('at'+i,a?a[2]:'','ce'),E('ae'+i,a?a[3]:'','ce'),a?E('aq'+i,q(a[1]),'ce'):E('aq'+i,'','ce'),E('aw'+i,a?a[4]:'','ce'))}
+ let rw='';for(let i=0;i<3;i++)rw+=r(E('rp'+i,'','pa'),E('rt'+i,'','ce'),E('re'+i,'','ce'),E('rq'+i,'','ce'),E('rw'+i,'','ce'));
+ const sg=r(...['Prepared by:','Weighed by:','Reviewed by:','Acknowledged by:','Checked & Returned by:'].map(x=>L(esc(x),'sg')))+r(...[0,1,2,3,4].map(i=>E('sn'+i,'','sgn')))+r(...['QA Analyst','Lab Tech/Prod Rep','QA Supervisor','Shift Operator','Line Inspector'].map(x=>L(x,'sgr')));
+ return `<table class="mo${ed?' on':''}"><colgroup><col style="width:24%"><col style="width:22%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>`
+ +r(L('AGRI PACIFIC CORPORATION - MANUFACTURING ORDER FOR EDIBLE OILS &amp; SHORTENING PRODUCTS','mt',3),L('Document Code:','b'),E('dc','FORM-MFSO-OP-QA-051'))
+ +r(c('','',3),L('Initial Issue Date:'),E('d1','01 March 2022'))+r(c('','',3),L('Effectivity Date:'),E('d2','01 March 2022'))+r(c('','',3),L('Rev. No. / Page:'),E('d3','0  |  Page 1 of 1'))
+ +r(L('TANK BATCH CODE:'),E('tbc','','',2),L('REFERENCE NUMBER:'),E('ref',''))
+ +r(L('PRODUCTS:'),E('prod',R.p.c,'',2),L('BATCH/LOT NO.'),E('lot',''))
+ +r(L('CTC MATERIAL CODE (FOR ISM BLENDS):'),E('ctc','','',2),L('BATCH SIZE:'),E('bs',(+(+v.mt).toFixed(2))+' MT'))
+ +r(L('BLENDING DATE'),E('bd',dateTxt(),'',2),L('BLEND TANK NO.'),E('bt',v.tank))
+ +r(L('FORMULATION:'),E('form',KN[k],'',4))+r(c('&nbsp;','',X))
+ +r(L('PARTICULARS','hd'),L('TANK / BATCH / LOT NO.','hd'),L('EXPIRATION DATE','hd'),L('QUANTITY REQUIRED','hd'),L('QUANTITY WEIGHED','hd'))
+ +r(L('FAT / OIL RAW MATERIALS','sec',X))+h+r(L('INGREDIENTS &amp; ADDITIVES','sec',X))+g+r(L('REPROCESS/REWORK','sec',X))+rw+r(c('&nbsp;','',X))+sg+'</table>'}
 const tkOpts=()=>TANKS.map(t=>[t,TK[t]?t:t+' (no table yet)']);
 const tkInfo=t=>TK[t]?`Gauging height ${TK[t].gh} · Shell height ${TK[t].sh} · Capacity ${f(cap(t))} L`:'No sounding table for this tank yet.';
 const EX={tank:{html:()=>`<div class="card">${sl('f_tank','Tank database',tkOpts(),S.u.tank||'T-001')}<div class="sub" id="tk_info"></div></div>
@@ -216,7 +228,7 @@ function main(){
  ${adding?`<div class="addf g"><label>Code<div class="i"><input id="a_c" type="text"></div></label><label>Name<div class="i"><input id="a_n" type="text"></div></label>${sl('a_k','Formula',Object.keys(KN).map(k=>[k,KN[k]]),'po')}<div class="row"><button id="sv">Save product</button><button id="cx">Cancel</button></div></div>`:''}
  <div class="chip" id="chip"></div><div class="g">${sl('f_oil','Oil type',DC,st.oil)}${nf('f_pct','Percent','% PST',st.pct)}${nf('f_mt','Metric ton','MT',st.mt)}${nf('f_tp0','Initial temperature','℃',st.tp0)}${sl('f_tank','Source tank',tkOpts(),st.tank)}</div></div><div id="tg"></div><div class="card np"><h3>Actual sounding (from production)</h3><div class="sub">Type the actual sounding and temperature for production</div><div class="g" style="margin-top:10px">${nf('f_man','Sounding','cm',st.man)}${nf('f_mtp','Temperature','℃',st.mtp)}</div></div>
  <div class="card np"><h3>After DMG &amp; P6191 (from production)</h3><div class="g">${nf('f_s1','Sounding','cm',st.s1)}${nf('f_t1','Temperature','℃',st.t1)}</div></div>${pr(st.prod).k!='po'?`<div class="card np"><h3>Tank temperature</h3><div class="sub">Type the current temperature of each tank, as given by the plant</div><div class="g" style="margin-top:10px">${nf('f_tpl','POL 1.5R','℃',st.tpl)}${pr(st.prod).k=='pc'?nf('f_tcn','CNO','℃',st.tcn):''}</div></div>`:''}<div id="out"></div>`;run()}
-function run(){const st=S.f,p=pr(st.prod),k=p.k;$('#chip').textContent='Formula: '+KN[k]+' (automatic)';LR=null;
+function run(){{const W=document.querySelector('.w');if(W)W.classList.toggle('wide',view=='o')}const st=S.f,p=pr(st.prod),k=p.k;$('#chip').textContent='Formula: '+KN[k]+' (automatic)';LR=null;
  const P=x=>{const n=num(x);return n>0?n:NaN},man=P(st.man),mtp=P(st.mtp);
  const v={tank:st.tank,oil:st.oil,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),tpol:P(st.tpl),tc:P(st.tcn),manual:isFinite(man),man};
  if(!TK[v.tank]){$('#tg').innerHTML=`<div class="card np warn">No sounding table for ${v.tank} yet. Pick a tank that has data (T-001 or T-002).</div>`;$('#out').innerHTML='';return}
@@ -236,7 +248,7 @@ function run(){const st=S.f,p=pr(st.prod),k=p.k;$('#chip').textContent='Formula:
  if(R.B){if(R.B.sec)h+=hero('Second sounding (after POL 1.5R)',R.B.sec,v);h+=hero('Final sounding',R.B.fin,v)}
  h+=W.concat(R.warn).map(w=>`<div class="warn np">${w}</div>`).join('');
  if(isFinite(R.tgt)&&isFinite(R.pol)){LR=R;
- h+=`<div class="seg"><button data-v="o" class="${view=='o'?'on':''}">Manufacturing order</button><button data-v="c" class="${view=='c'?'on':''}">Calculation</button></div>
+ h+=`<div class="seg"><button data-v="o" class="${view=='o'?'on':''}">Manufacturing order</button><button data-v="c" class="${view=='c'?'on':''}">Calculation</button><button class="edb ${moEd?'on':''}" data-ed="1" title="Edit the manufacturing order">${PEN}Edit</button>${moEd?'<button data-ed="clr">Clear edits</button>':''}</div>
  <div class="sc ${view=='o'?'on':''}"><div class="paper">${mo(R)}</div></div><div class="sc ${view=='c'?'on':''}"><div class="paper">${calcDoc(R)}</div></div>
  <div class="card np"><h3>Save</h3><div class="row sv"><div class="i s"><select id="sv_fmt"><option value="pdf"${fmt=='pdf'?' selected':''}>PDF</option><option value="xlsx"${fmt=='xlsx'?' selected':''}>Excel</option></select></div><button class="go" id="sv_go">Save</button></div><div class="sub" id="sv_msg">${esc(msg)}</div></div>`}
  $('#out').innerHTML=h}
@@ -245,7 +257,7 @@ const ld=async(n)=>{const L={h2c:['https://cdnjs.cloudflare.com/ajax/libs/html2c
 const prFb=d=>{const w=window.open('','_blank');if(!w)throw new Error('Pop-up blocked. Allow pop-ups for this site and try again.');const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');w.document.write('<!doctype html><html data-mode="light" data-theme="'+(S.theme||'cyan')+'"><meta charset="utf-8"><title>'+LR.p.c+'</title><style>'+css+'body{background:#fff;margin:0;padding:12px}.paper{margin:0 0 12px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}.xs{overflow:visible}@page{margin:10mm}</style>'+[...d.querySelectorAll('.paper')].map(x=>x.outerHTML).join(''));w.document.close();setTimeout(()=>w.print(),600)};
 const xlsFb=d=>{d.querySelectorAll('td').forEach(td=>{const cs=getComputedStyle(td),dk=!!td.closest('.dk');let bg=argb(cs.backgroundColor)||argb(getComputedStyle(td.closest('.paper')).backgroundColor);td.style.cssText+=';'+(bg?'background:#'+bg.slice(2)+';':'')+'color:'+cs.color+';font-weight:'+cs.fontWeight+';text-align:'+cs.textAlign+';font-family:Arial;'+['Top','Right','Bottom','Left'].map(x=>parseFloat(cs['border'+x+'Width'])>0&&cs['border'+x+'Style']!='none'?'border-'+x.toLowerCase()+':'+(parseFloat(cs['border'+x+'Width'])>=2?'2px':'1px')+' solid '+cs['border'+x+'Color']+';':'').join('')});const body=[...d.querySelectorAll('table')].map(t=>t.outerHTML).join('<br>');return new TextEncoder().encode('<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>'+body+'</body></html>')};
 const argb=x=>{const m=(x||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);if(!m||(m[4]!==undefined&&+m[4]===0))return null;return 'FF'+[1,2,3].map(i=>(+m[i]).toString(16).padStart(2,'0')).join('').toUpperCase()};
-function stage(){const d=document.createElement('div');d.style.cssText='position:fixed;left:-10000px;top:0;width:800px';d.innerHTML=`<div class="paper" id="x_mo">${mo(LR)}</div><div class="paper" id="x_calc">${calcDoc(LR)}</div>`;document.body.appendChild(d);return d}
+function stage(){const d=document.createElement('div');d.style.cssText='position:fixed;left:-10000px;top:0;width:800px';d.innerHTML=`<div class="paper" id="x_mo">${mo(LR,false)}</div><div class="paper" id="x_calc">${calcDoc(LR)}</div>`;document.body.appendChild(d);return d}
 async function mkPdf(d){await ld('h2c');await ld('pdf');
  const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),PW=pdf.internal.pageSize.getWidth(),PH=pdf.internal.pageSize.getHeight(),m=28;
  for(const[i,id]of['x_mo','x_calc'].entries()){const el=d.querySelector('#'+id),cv=await html2canvas(el,{scale:2,backgroundColor:getComputedStyle(el).backgroundColor,width:el.scrollWidth,windowWidth:900});
@@ -268,7 +280,7 @@ async function mkXlsx(d){await ld('xl');
     col+=span}row++}
    row++}
   wd.forEach((n,i)=>{if(n)ws.getColumn(i).width=Math.min(34,Math.max(8,n*1.15+3))});
-  if(name=='Manufacturing Order'){[18,22,20,16,10,10,8].forEach((x,i)=>ws.getColumn(i+1).width=x)}}
+  if(name=='Manufacturing Order'){[30,28,22,22,28].forEach((x,i)=>ws.getColumn(i+1).width=x)}}
  return await wb.xlsx.writeBuffer()}
 async function save(){const b=$('#sv_go'),m=$('#sv_msg'),say=t=>{msg=t;if($('#sv_msg'))$('#sv_msg').textContent=t};
  if(!LR)return;b.disabled=true;say('Preparing '+(fmt=='pdf'?'PDF':'Excel')+'…');let d;
@@ -304,7 +316,12 @@ function sfcG(s,ti,si){const sp=sfProd(s,si).r[SFT[ti]],R=sfRg(sp),vs=[0,1,2].ma
  const a=rnd(vs.reduce((x,y)=>x+y,0)/vs.length,1),ok=R.max!==undefined?a<=R.max:a>=R.lo&&a<=R.hi;return{rg:String(sp),av:f(a,1),ps:ok?'Y':'N'}}
 function sfcSum(){const s=sfcS();let ent=0,y=0,nn=0;for(let ti=0;ti<8;ti++)for(let si=0;si<s.n;si++){for(let u=0;u<3;u++)if(isFinite(num(s.v[ti+'_'+si+'_'+u])))ent++;const g=sfcG(s,ti,si);if(g.ps=='Y')y++;else if(g.ps=='N')nn++}
  $('#sf_sum').innerHTML=`<span>${ent} of ${s.n*24} readings entered</span><span>Passed: ${y}</span><span>Failed: ${nn}</span><button id="sf_rg" class="sfb">${s.rg?'Hide range':'Show with range'}</button>`}
-function sfcMain(){const s=sfcS(),n=s.n;
+const dShort=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleDateString('en-GB',{month:'short'})+'-'+String(d.getFullYear()).slice(2)};
+function nmrView(s){const n=s.n,T=[5,10,15,20,25,30,35,40,45,50];
+ let b='';for(let si=0;si<n;si++){b+=`<tr><td class="sn">${esc(s.s[si])}</td>`+T.map(t=>{const ti=SFT.indexOf(t);return `<td class="av">${ti<0?'':sfcG(s,ti,si).av.replace(/^-$/,'')}</td>`}).join('')+'</tr>'}
+ const seg=`<div class="seg"><button data-nv="">SFC calculator</button><button data-nv="1" class="on">NMR log sheet</button></div>`;
+ $('#app').innerHTML=`${seg}<div class="card"><div class="cap">NMR RESULT LOGSHEET · FORM-MFSO-OP-QA-055 · Rev. 0 · Page 1 of 1</div><div class="sub">Date: <b>${dShort()}</b> (automatic) · Averages come from the SFC calculator.</div><div class="xs"><table class="sfc nr"><thead><tr><th>Sample ID</th>${T.map(t=>`<th>${t}°C</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div></div>`}
+function sfcMain(){const s=sfcS(),n=s.n;if(s.nv){nmrView(s);return}
  let t=`<div class="sf"><table class="sfc${s.rg?'':' nr'}"><thead><tr><th>Temp</th><th class="ty">Sample type</th><th>Sample name</th><th>Tube name</th><th>SFC result</th><th>Average</th><th>Passed?</th><th class="rgc">Range</th></tr></thead><tbody>`;
  for(let ti=0;ti<8;ti++)for(let si=0;si<n;si++){const p=sfProd(s,si),g=sfcG(s,ti,si);
   for(let u=0;u<3;u++){t+=`<tr class="${u==0?(si==0?'ts':'gs'):''}">`;
@@ -313,12 +330,16 @@ function sfcMain(){const s=sfcS(),n=s.n;
    t+=`<td class="tb">${esc(p.c)}${'ABC'[u]}</td><td><input class="q" id="q_${ti}_${si}_${u}" type="text" inputmode="decimal" enterkeyhint="next" value="${esc(s.v[ti+'_'+si+'_'+u]??'')}"></td>`;
    if(u==0)t+=`<td class="av" rowspan="3" id="av_${ti}_${si}">${g.av}</td><td class="pa" rowspan="3" id="ps_${ti}_${si}">${pill(g.ps)}</td><td class="rg rgc" rowspan="3">${esc(g.rg)}</td>`;
    t+='</tr>'}}
- $('#app').innerHTML=`<div class="card"><h3>Sample setup</h3><div class="sgw">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}<div class="sg3">${Array.from({length:n},(_,i)=>sl('f_s'+i,'Sample '+(i+1)+' · oil type',SFC.p.map(p=>p.c),s.s[i])).join('')}</div></div></div>
+ $('#app').innerHTML=`<div class="seg"><button data-nv="" class="on">SFC calculator</button><button data-nv="1">NMR log sheet</button></div><div class="card"><h3>Sample setup</h3><div class="sgw">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}<div class="sg3">${Array.from({length:n},(_,i)=>sl('f_s'+i,'Sample '+(i+1)+' · oil type',SFC.p.map(p=>p.c),s.s[i])).join('')}</div></div></div>
  <div class="card"><h3>SFC results</h3><div class="sub">Type the three tube readings (A, B, C) for each sample. Average, Passed? and Range fill in automatically.</div><div class="sfs" id="sf_sum"></div>${t}</tbody></table></div></div>`;sfcSum()}
 function sfcIn(e){const id=e.target.id||'',s=sfcS();
  if(id=='f_n'){s.n=+e.target.value;save_();sfcMain()}
  else if(/^f_s\d$/.test(id)){s.s[+id[3]]=e.target.value;save_();sfcMain()}
  else if(id[0]=='q'){const[,a,b,u]=id.split('_');s.v[a+'_'+b+'_'+u]=e.target.value;save_();const g=sfcG(s,+a,+b);$('#av_'+a+'_'+b).textContent=g.av;$('#ps_'+a+'_'+b).innerHTML=pill(g.ps);sfcSum()}}
+$('#app').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nv]');if(b&&tab=='sfc'){sfcS().nv=b.dataset.nv;save_();sfcMain()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k){(S.mo=S.mo||{})[t.dataset.k]=t.textContent;save_()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.k){e.preventDefault();e.target.blur()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ed]');if(!b)return;if(b.dataset.ed=='clr')S.mo={};else moEd=!moEd;save_();run()});
 $('#app').addEventListener('keydown',e=>{if(tab=='sfc'&&e.key=='Enter'&&e.target.classList&&e.target.classList.contains('q')){const q=[...document.querySelectorAll('.q')],i=q.indexOf(e.target);if(q[i+1]){e.preventDefault();q[i+1].focus()}}});
 const THEMES=[['cyan','Cyan'],['green','Green'],['orange','Orange'],['violet','Violet'],['rose','Rose']];
 function applyTheme(){const r=document.documentElement,m=S.mode=='light'?'light':'dark',t=S.theme||'cyan';r.dataset.mode=m;r.dataset.theme=t;$('#md').textContent=m=='light'?'Dark':'Light';
