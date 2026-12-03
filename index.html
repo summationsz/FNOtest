@@ -74,7 +74,7 @@ table.mo{width:100%;min-width:0;table-layout:fixed;color:var(--ink);font:clamp(1
 .mo .b{font-weight:700}.mo .pa{text-align:left}.mo .ce{text-align:center}
 .mo .sec,.mo .hd{text-align:center;font-weight:700;background:var(--tint);font-size:13px}
 .mo .sg{text-align:center;font-weight:700;border-bottom:0}.mo .sgn{height:44px;border-top:0;border-bottom:0}.mo .sgr{text-align:center;border-top:0}
-.mo td.ed{outline:0}.mo td.ed:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.mo td.tsel{padding:2px 4px}.mo select:disabled{opacity:1;-webkit-appearance:none;appearance:none;cursor:default;color:var(--ink);-webkit-text-fill-color:var(--ink)}.mo select{font:inherit;font-weight:600;text-align:center;text-align-last:center;padding:4px 2px;width:100%;color:var(--ink);background:transparent}.mo td.ed{outline:0}.mo td.ed:focus{box-shadow:inset 0 0 0 2px var(--acc)}
 .mo.on td.ed{background:var(--tint)}
 .edb.on{background:var(--btn)!important;border-color:var(--btn)!important;color:#fff!important}
 .sc{display:none}.sc.on{display:block}
@@ -185,17 +185,22 @@ const finB=R=>{const v=R.v,pc=R.k=='pc';
   r(e(),c('Volume'),c(f(R.V,1),'n'),c('L')),r(e(),c('SOUNDING','l'),c(f(R.B.fin.S,1),'gr'),c('cm'))])};
 const dateTxt=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-');
 const calcDoc=R=>`<div class="cap">${esc(R.p.c)} · ${esc(R.p.n)} · ${f(R.v.mt,2)} MT · ${R.v.tank} · ${dateTxt()}</div>`+initB(R)+(R.B?finB(R):'');
+const TKDB=[["T1", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T2", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T3", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T4", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T5", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T6", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["FT01", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT02", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT03", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["T201", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T202", "RBD POL 1.5R", "PREMIUM", "RBD POL 1.5R", "POL 2.5R", "POL 1.5R"], ["T203", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T204", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T205", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T206", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T101", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T102", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T104", "CNO", "", "CNO", "CNO", "CNO"], ["T110", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"], ["T111", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"]];
+const tkMatch=p=>{const q=p.toLowerCase();return TKDB.filter(t=>t.slice(1).some(a=>{a=String(a);const m=a.match(/^(\w+)\/(\w+) (.+)$/),al=m?[m[1]+' '+m[3],m[2]+' '+m[3]]:[a];return al.some(x=>x.toLowerCase().includes(q))}))};
 let moEd=false;
 const PEN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
-function mo(R,ed){const v=R.v,k=R.k,B=R.B||{},em=k!='po',O=(S.mo=S.mo||{}),X=5;ed=ed===undefined?moEd:ed;
- const E=(key,def,cl='',cs=1)=>{const val=O[key]!==undefined?O[key]:def,can=ed||def==='';return `<td class="${cl}${can?' ed':''}" colspan="${cs}" data-k="${key}"${can?' contenteditable="true"':''}>${esc(val)}</td>`};
+function mo(R,ed){const v=R.v,k=R.k,B=R.B||{},em=k!='po',O=(S.mo=S.mo||{}),X=5;const exp=ed===false;ed=ed===undefined?moEd:ed;
+ const E=(key,def,cl='',cs=1)=>{const val=O[key]!==undefined?O[key]:def,can=ed;return `<td class="${cl}${can?' ed':''}" colspan="${cs}" data-k="${key}"${can?' contenteditable="true"':''}>${esc(val)}</td>`};
  const L=(t,cl='b',cs=1)=>c(t,cl,cs);
  const wt=(lab,it)=>it&&it[0]!==''?lab+': '+it[0]+' cm @ '+it[1]+' ℃':'';
  const is=wt('IS',[f(R.tgt,1),f(v.tp0)]),sc=k=='pc'&&B.sec?wt('2S',[f(B.sec.S,1),f(B.sec.T)]):'',fs=B.fin?wt(em?'After DMG':'FS',[f(B.fin.S,1),f(B.fin.T)]):'';
  const fat=[['LF PST',R.pst,'T102',is],['POL 1.5R',R.pol,'T202',''],...(k=='pc'?[['CNO',R.cno,'T104',sc]]:[])];
  const add=em?[['DMG',R.dmg,'7115109061','04 June 2028',fs],['P6191',R.p61,'30780376 / 076122028','2028 03 16','']]:[];
  const q=x=>isFinite(x)?f(x):'';
- let h='';for(let i=0;i<9;i++){const a=fat[i];h+=r(a?L(a[0],'pa'):E('fp'+i,'','pa'),E('ft'+i,a?a[2]:'','ce'),E('fe'+i,'','ce'),a?E('fq'+i,q(a[1]),'ce'):E('fq'+i,'','ce'),E('fw'+i,a?a[3]:'','ce'))}
+ const TS=(key,part,def)=>{const val=O[key]!==undefined?O[key]:def,ms=tkMatch(part),opts=(ms.length?ms:TKDB).map(t=>[t[0],t[0]]);if(val&&!ms.some(t=>t[0]==val))opts.unshift([val,val]);
+  if(exp)return `<td class="ce" data-k="${key}">${esc(val)}</td>`;
+  return `<td class="ce tsel" data-k="${key}"><select data-k="${key}"${ed?'':' disabled'}><option value=""${val?'':' selected'}>Select tank</option>${opts.map(o=>`<option value="${esc(o[0])}"${o[0]==val?' selected':''}>${esc(o[1])}</option>`).join('')}</select></td>`};
+ let h='';for(let i=0;i<9;i++){const a=fat[i];const pn=O['fp'+i]!==undefined?O['fp'+i]:(a?a[0]:'');h+=r(a?(ed?E('fp'+i,a[0],'pa'):L(esc(pn),'pa')):E('fp'+i,'','pa'),pn.trim()?TS('ft'+i,pn.trim(),a?a[2]:''):E('ft'+i,'','ce'),E('fe'+i,'','ce'),a?E('fq'+i,q(a[1]),'ce'):E('fq'+i,'','ce'),E('fw'+i,a?a[3]:'','ce'))}
  let g='';for(let i=0;i<4;i++){const a=add[i];g+=r(a?L(a[0],'pa'):E('ap'+i,'','pa'),E('at'+i,a?a[2]:'','ce'),E('ae'+i,a?a[3]:'','ce'),a?E('aq'+i,q(a[1]),'ce'):E('aq'+i,'','ce'),E('aw'+i,a?a[4]:'','ce'))}
  let rw='';for(let i=0;i<3;i++)rw+=r(E('rp'+i,'','pa'),E('rt'+i,'','ce'),E('re'+i,'','ce'),E('rq'+i,'','ce'),E('rw'+i,'','ce'));
  const sg=r(...['Prepared by:','Weighed by:','Reviewed by:','Acknowledged by:','Checked & Returned by:'].map(x=>L(esc(x),'sg')))+r(...[0,1,2,3,4].map(i=>E('sn'+i,'','sgn')))+r(...['QA Analyst','Lab Tech/Prod Rep','QA Supervisor','Shift Operator','Line Inspector'].map(x=>L(x,'sgr')));
@@ -337,7 +342,8 @@ function sfcIn(e){const id=e.target.id||'',s=sfcS();
  else if(/^f_s\d$/.test(id)){s.s[+id[3]]=e.target.value;save_();sfcMain()}
  else if(id[0]=='q'){const[,a,b,u]=id.split('_');s.v[a+'_'+b+'_'+u]=e.target.value;save_();const g=sfcG(s,+a,+b);$('#av_'+a+'_'+b).textContent=g.av;$('#ps_'+a+'_'+b).innerHTML=pill(g.ps);sfcSum()}}
 $('#app').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nv]');if(b&&tab=='sfc'){sfcS().nv=b.dataset.nv;save_();sfcMain()}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k){(S.mo=S.mo||{})[t.dataset.k]=t.textContent;save_()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k){(S.mo=S.mo||{})[t.dataset.k]=t.tagName=='SELECT'?t.value:t.textContent;save_()}});
+document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&/^fp\d/.test(k)&&e.target.isContentEditable)run()});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.k){e.preventDefault();e.target.blur()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ed]');if(!b)return;if(b.dataset.ed=='clr')S.mo={};else moEd=!moEd;save_();run()});
 $('#app').addEventListener('keydown',e=>{if(tab=='sfc'&&e.key=='Enter'&&e.target.classList&&e.target.classList.contains('q')){const q=[...document.querySelectorAll('.q')],i=q.indexOf(e.target);if(q[i+1]){e.preventDefault();q[i+1].focus()}}});
