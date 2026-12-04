@@ -79,7 +79,7 @@ table.mo{width:100%;min-width:0;table-layout:fixed;color:var(--ink);font:14px Ar
 .edb.on{background:var(--btn)!important;border-color:var(--btn)!important;color:#fff!important}
 @media(max-width:720px){.w.wide{padding:10px 4px 30px}.paper{padding:4px}table.mo{font-size:10px}table.mo.nm{font-size:8.5px}.mo.nm td{padding:2px 1px}.mo.nm .mt{font-size:10px}.mo td{padding:3px 2px;height:24px;line-height:1.2;hyphens:auto}.mo .mt{font-size:11px}.mo .sec,.mo .hd{font-size:9.5px;letter-spacing:0}.mo .sgn{height:34px}.mo td.tsel{padding:0}.mo select{font-size:10px;padding:2px 0}}
 .stt{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:6px;font:600 14px Barlow,system-ui,sans-serif;color:#fff;background:var(--btn);border:1px solid var(--acc);border-radius:99px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}.stt.on{opacity:1;pointer-events:auto;transform:none}@media print{.stt{display:none!important}}
-.sc{display:none}.sc.on{display:block}
+.sc{display:none}.sc.on{display:block}.cd{margin-top:10px}.cd summary{cursor:pointer;font:600 14px Barlow,sans-serif;color:var(--ink);padding:4px 0}
 @media print{:root{--bg:#fff;--paper:#fff;--ink:#000;--mut:#333;--line:#ccc;--grid:#eef1f3;--mo:#fff;--acc:var(--ad);--tint:var(--tl);--btn:var(--ad);--okc:#1e7a1e}body{background:#fff;color:#000}.np,nav,h1,.seg{display:none!important}.w{padding:0;max-width:none}.sc{display:block!important}.sc+.sc{break-before:page}.paper{border:0;border-radius:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .sf{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 table.sfc{width:100%;min-width:780px;border-collapse:collapse;font:14px Barlow,sans-serif;color:var(--ink)}
@@ -181,10 +181,11 @@ const finB=R=>{const v=R.v,pc=R.k=='pc';
  return G([r(c('SECOND SOUNDING','ti',7)),r(c('AFTER DMG &amp; P6191','sb',7)),sp(),...inp(),sp(),
   r(e(),c('WEIGHT'),c(f(R.w,1),'tot'),c('kg')),r(e(),e(),e(),e(),c('Weight + POL','l'),c(f(R.t16),'n'),c('kg')),
   r(e(),c('TEMPERATURE','l'),c(f(R.Q17),'gr'),c('℃'),c('Density','l'),c(dd(R.dQ),'n'),e()),
-  r(e(),e(),c(f(R.Q18),'n'),c('L')),r(e(),c('SOUNDING','l'),c(f(R.Q19,1),'gr'),c('cm'))])
- +G([r(c('FINAL SOUNDING','ti',7)),r(c('COCONUT','sb',7)),sp(),
+  r(e(),e(),c(f(R.Q18),'n'),c('L')),r(e(),c('SOUNDING','l'),c(f(R.Q19,1),'gr'),c('cm'))])+'<!--S-->'+G([r(c('FINAL SOUNDING','ti',7)),r(c('COCONUT','sb',7)),sp(),
   r(e(),c('TEMPERATURE','l'),c(f(R.X12,2),'gr'),c('℃'),c('Density','l'),c(dd(R.dX),'n'),e()),
   r(e(),c('Volume'),c(f(R.V,1),'n'),c('L')),r(e(),c('SOUNDING','l'),c(f(R.B.fin.S,1),'gr'),c('cm'))])};
+const finSplit=R=>{const p=finB(R).split('<!--S-->');return p.length>1?{sec:p[0],fin:p[1]}:{fin:p[0]}};
+let cdo={};const cdet=(k,h)=>`<details class="cd" ${cdo[k]?'open':''} ontoggle="cdo['${k}']=this.open"><summary>Show calculation</summary>${h}</details>`;
 const dateTxt=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-');
 const calcDoc=R=>`<div class="cap">${esc(R.p.c)} · ${esc(R.p.n)} · ${f(R.v.mt,2)} MT · ${R.v.tank} · ${dateTxt()}</div>`+initB(R)+(R.B?finB(R):'');
 const TKDB=[["T1", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T2", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T3", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T4", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T5", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T6", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["FT01", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT02", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT03", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["T201", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T202", "RBD POL 1.5R", "PREMIUM", "RBD POL 1.5R", "POL 2.5R", "POL 1.5R"], ["T203", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T204", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T205", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T206", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T101", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T102", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T104", "CNO", "", "CNO", "CNO", "CNO"], ["T110", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"], ["T111", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"]];
@@ -233,7 +234,7 @@ function main(){
  $('#app').innerHTML=`<div class="card np"><h3>Production order</h3>${sl('f_prod','Product',prods().map(x=>[x.c,x.c+' — '+x.n]),st.prod)}
  <div class="row"><button id="add">+ Add product</button>${cu?'<button id="rm">Remove this product</button>':''}</div>
  ${adding?`<div class="addf g"><label>Code<div class="i"><input id="a_c" type="text"></div></label><label>Name<div class="i"><input id="a_n" type="text"></div></label>${sl('a_k','Formula',Object.keys(KN).map(k=>[k,KN[k]]),'po')}<div class="row"><button id="sv">Save product</button><button id="cx">Cancel</button></div></div>`:''}
- <div class="chip" id="chip"></div><div class="g">${sl('f_oil','Oil type',DC,st.oil)}${nf('f_pct','Percent','% PST',st.pct)}${nf('f_mt','Metric ton','MT',st.mt)}${nf('f_tp0','Initial temperature','℃',st.tp0)}${sl('f_tank','Source tank',tkOpts(),st.tank)}</div></div><div id="tg"></div><div class="card np"><h3>Actual sounding (from production)</h3><div class="sub">Type the actual sounding and temperature for production</div><div class="g" style="margin-top:10px">${nf('f_man','Sounding','cm',st.man)}${nf('f_mtp','Temperature','℃',st.mtp)}</div></div><div id="ag"></div>
+ <div class="chip" id="chip"></div><div class="g">${sl('f_oil','Oil type',DC,st.oil)}${nf('f_pct','Percent','%',st.pct)}${nf('f_mt','Metric ton','MT',st.mt)}${nf('f_tp0','Initial temperature','℃',st.tp0)}${sl('f_tank','Source tank',tkOpts(),st.tank)}</div></div><div id="tg"></div><div class="card np"><h3>Actual sounding (from production)</h3><div class="sub">Type the actual sounding and temperature for production</div><div class="g" style="margin-top:10px">${nf('f_man','Sounding','cm',st.man)}${nf('f_mtp','Temperature','℃',st.mtp)}</div></div><div id="ag"></div>
  <div class="card np"><h3>After DMG &amp; P6191 (from production)</h3><div class="g">${nf('f_s1','Sounding','cm',st.s1)}${nf('f_t1','Temperature','℃',st.t1)}</div></div>${pr(st.prod).k!='po'?`<div class="card np"><h3>Tank temperature</h3><div class="sub">Type the current temperature of each tank, as given by the plant</div><div class="g" style="margin-top:10px">${nf('f_tpl','POL 1.5R','℃',st.tpl)}${pr(st.prod).k=='pc'?nf('f_tcn','CNO','℃',st.tcn):''}</div></div>`:''}<div id="out"></div>`;run()}
 function run(){{const W=document.querySelector('.w');if(W)W.classList.toggle('wide',view=='o')}const st=S.f,p=pr(st.prod),k=p.k;$('#chip').textContent='Formula: '+KN[k]+' (automatic)';LR=null;$('#ag').innerHTML='';
  const P=x=>{const n=num(x);return n>0?n:NaN},man=P(st.man),mtp=P(st.mtp);
@@ -242,7 +243,7 @@ function run(){{const W=document.querySelector('.w');if(W)W.classList.toggle('wi
  if(!(isFinite(v.pct)&&isFinite(v.mt)&&isFinite(v.tp00))){$('#tg').innerHTML=hero('Target sounding · '+esc(p.n),{S:NaN,T:v.tp00,V:NaN},v,'<div class="sub" style="margin-top:8px">Enter the percent, metric ton and initial temperature to begin.</div>');$('#out').innerHTML='';return}
  const R=calc(v,k);R.p=p;
  $('#tg').innerHTML=hero('Target sounding · '+esc(p.n),{S:R.tgt0,T:v.tp00,V:R.vP},v);
- if(v.manual&&isFinite(R.tgt)&&isFinite(R.v0))$('#ag').innerHTML=hero('Actual sounding',{S:R.tgt,T:v.tp0,V:R.v0},v);
+ if(v.manual&&isFinite(R.tgt)&&isFinite(R.v0))$('#ag').innerHTML=hero('Actual sounding',{S:R.tgt,T:v.tp0,V:R.v0},v,cdet('a',initB(R)));
  const W=[];
  if(!isFinite(R.d0))W.push(`No ${v.oil} density in the table at ${f(v.tp0)} ℃. Pick another oil type or initial temperature.`);
  else if(!isFinite(R.tgt)||!isFinite(R.pol))W.push(v.manual?'Check the actual sounding and tank: the sounding is not in the tank table.':'Check the percent, metric ton and tank: the target sounding is outside the tank table.');
@@ -252,7 +253,7 @@ function run(){{const W=document.querySelector('.w');if(W)W.classList.toggle('wi
  if(!ok)R.B=null;
  let h='';
  if(isFinite(R.tgt)&&isFinite(R.pol)&&!R.B&&!W.length){const nS=!(isFinite(v.s1)&&isFinite(v.t1));h+=`<div class="card np sub">${nS?'Enter the sounding and temperature after DMG &amp; P6191 to finish the calculation.':'Enter the tank temperature'+(k=='pc'?'s (POL 1.5R and CNO)':' (POL 1.5R)')+' to finish the calculation.'}</div>`}
- if(R.B){if(R.B.sec)h+=hero('Second sounding (after POL 1.5R)',R.B.sec,v);h+=hero('Final sounding',R.B.fin,v)}
+ if(R.B){const fp=finSplit(R);if(R.B.sec)h+=hero('Second sounding (after POL 1.5R)',R.B.sec,v,cdet('s',fp.sec));h+=hero('Final sounding',R.B.fin,v,cdet('f',fp.fin))}
  h+=W.concat(R.warn).map(w=>`<div class="warn np">${w}</div>`).join('');
  if(isFinite(R.tgt)&&isFinite(R.pol)){LR=R;
  const SR=(l,H)=>{const o=H&&isFinite(H.S);return r(c(l,'wb'),c(o?f(H.S,1)+' cm':'—','vv'),c(o&&isFinite(H.T)?'@ '+tf(H.T)+' ℃':'','vv'))};
