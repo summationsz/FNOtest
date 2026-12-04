@@ -455,8 +455,8 @@ function navR(){const ism=inIsm(tab);if(ism&&!tab.startsWith('lg:'))S.last=tab;
  $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${tab=='eo'?'on':''}">EO Calculator</button>`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism);
  if(ism){const cb=curRec();sub.innerHTML=[['po','ICF Sounding Calculator'],['sfc','SFC Calculator'],['logs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
-  +(tab.startsWith('lg:')?'':`<button class="svb" data-sv="1">Save</button>${cb?`<span class="bchip">${esc(cb.batch)}<i data-detach="1" title="Start a new batch">✕</i></span>`:''}`)
-  +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')}
+  +(tab.startsWith('lg:')?'':`<button class="svb" data-sv="1">Save</button>`)
+  +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')+(cb&&!lt.includes(cb.id)?`<span class="bchip">${esc(cb.batch)}<i data-detach="1" title="Start a new batch">✕</i></span>`:'')}
  $('#mn').classList.toggle('act',tab=='tank'||tab=='den');$('#mm').classList.remove('on');$('#rs').disabled=!['po','sfc','tank','den'].includes(tab)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 const snapshot=()=>{const f=clone(Object.assign({},D,S.f)),p=pr(f.prod);return{bl:S.bl=='c'?'c':'r',f,c:clone(S.c),p:{c:p.c,n:p.n,k:p.k},mo:clone(S.mo||{}),sfc:clone(S.sfc||{}),nmr:clone(S.nmr||{})}};
