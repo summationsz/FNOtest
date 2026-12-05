@@ -39,7 +39,9 @@ select,option{background:var(--selbg);color:var(--selink)}.i.s{background:var(--
 .ro{border-color:var(--acc)}.rv{flex:1;font:700 17px Barlow;padding:9px 10px;color:var(--acc);font-variant-numeric:tabular-nums}
 .hero{display:flex;gap:16px;align-items:stretch}
 .gauge{width:26px;min-height:78px;border:2px solid var(--ink);border-radius:5px;position:relative;overflow:hidden;flex:none;background:var(--inp)}
-.gauge i{position:absolute;left:0;right:0;bottom:0;background:var(--oil);transition:height .25s}
+.gauge i{position:absolute;left:0;right:0;bottom:0;background:var(--oil);transition:height .9s cubic-bezier(.25,.7,.3,1)}.gauge i::after{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.4);animation:evw 1.6s ease-in-out infinite}
+.gauge .bub{width:4px;height:4px;animation:evb 2.2s ease-in infinite}.gauge .bub:nth-child(1){left:20%}.gauge .bub:nth-child(2){left:60%;animation-delay:.7s;width:3px;height:3px}.gauge .bub:nth-child(3){left:38%;animation-delay:1.3s}.gauge .bub:nth-child(4){left:75%;animation-delay:1.8s;width:3px;height:3px}
+@keyframes evw{50%{transform:translateY(1px) scaleX(.85);opacity:.55}}@media(prefers-reduced-motion:reduce){.gauge i::after,.gauge .bub{animation:none}.gauge i{transition:none}}
 .big{font:700 64px/0.95 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}.big small{font-size:24px;color:var(--mut);margin-left:4px}
 .sub{color:var(--mut);margin-top:6px}
 .warn{background:var(--warnbg);color:#fff;border-radius:8px;padding:9px 11px;margin-top:10px;font-size:14px}
@@ -127,10 +129,15 @@ nav.hid{display:none}#sub{border-bottom:1px solid var(--line);padding-bottom:8px
 @media print{.toast,.ov{display:none!important}}
 #mn{gap:8px;font-weight:700}.dlg .row button.dng{background:#c62828;border-color:#c62828;color:#fff;font-weight:700}
 .eot{width:100%;min-width:520px;border-collapse:collapse;font:600 15px Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}.eot th{font:600 12px Barlow;color:var(--mut);text-align:right;padding:4px 8px;border-bottom:1px solid var(--line)}.eot td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.eot th:first-child,.eot td:first-child{text-align:left;color:var(--mut)}
-.ev{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.evt{position:relative;width:110px;height:250px;border:3px solid var(--ink);border-radius:10px 10px 16px 16px;background:var(--inp);overflow:hidden;flex:none}.evt i{position:absolute;left:0;right:0;transition:height .3s,bottom .3s}.evt .e0{bottom:0;background:var(--oil)}.evt .e1{background:repeating-linear-gradient(45deg,var(--acc) 0 6px,transparent 6px 11px);border-top:2px solid var(--acc)}
+.ev{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.evt{position:relative;width:110px;height:250px;border:3px solid var(--ink);border-radius:10px 10px 16px 16px;background:var(--inp);overflow:hidden;flex:none}.evt i{position:absolute;left:0;right:0;transition:height .3s,bottom .3s}:root{--o0:#b5600c;--o1:#f4bd4a}.evt .e0{bottom:0;background:var(--o0)}.evt .e1{background:var(--o1)}.evt .e1::after{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.45);animation:evw 1.6s ease-in-out infinite}
 .evl{flex:1;min-width:230px;display:flex;flex-direction:column;gap:14px}.evl>div{display:flex;align-items:center;gap:12px}.evl b{display:block;font:700 28px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}.evl small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.sw{width:18px;height:18px;border-radius:5px;flex:none}
 :root{--rn:255,166,61;--rf:61,220,132}:root[data-theme=orange]{--rn:255,82,82}:root[data-theme=green]{--rf:255,214,10}
 .i.need{border-color:rgba(var(--rn),.7);box-shadow:0 0 0 2px rgba(var(--rn),.14)}.i.done{border-color:rgba(var(--rf),.7);box-shadow:0 0 0 2px rgba(var(--rf),.14)}.i.need:focus-within,.i.done:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px var(--tint)}
+@keyframes evf{from{height:0}to{height:var(--h)}}@keyframes evs{to{background-position:15.56px 0}}@keyframes evb{0%{bottom:-8px;opacity:0}15%{opacity:.85}100%{bottom:100%;opacity:0}}
+.evt .e0,.evt .e1{height:var(--h)}.evt .e1{overflow:hidden}.bub{position:absolute;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.75);bottom:-8px;opacity:0}.evt .bub{width:6px;height:6px;animation:evb 2.4s ease-in infinite}
+.evt.go .e0{animation:evf .8s ease-out both}.evt.go .e1{animation:evf 2.4s .8s cubic-bezier(.25,.7,.3,1) both}
+.evr{font:600 13px Barlow;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;padding:6px 12px}
+@media(prefers-reduced-motion:reduce){.evt.go .e0,.evt.go .e1,.evt .bub,.evt .e1::after{animation:none}}
 </style></head><body><div class="w">
 <h1><span>Fats and Oil</span><div class="hb"><div class="hr"><button id="md">Light</button><div class="th" id="th"></div><button id="rs" title="Resets this tab only">Reset</button></div><div class="mw"><button id="mn" aria-label="Tools" title="Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tools</button><div class="mm" id="mm"><button data-t="tank">Volume to Sounding</button><button data-t="den">Density to Temperature</button></div></div></div></h1>
 <nav id="nav"></nav><nav id="sub"></nav><div id="app"></div></div>
@@ -191,7 +198,8 @@ const sl=(id,l,o,val)=>`<label>${l}<div class="i s"><select id="${id}">${o.map(x
 const nf=(id,l,u,val,txt,ph)=>`<label>${l}<div class="i"><input id="${id}" type="text" ${txt?'':'inputmode="decimal"'} placeholder="${ph||''}" value="${esc(val)}"><span>${u||''}</span></div></label>`;
 const num=x=>parseFloat(String(x).replace(',','.'));
 const r=(...a)=>`<tr>${a.join('')}</tr>`,c=(t,cl='',cs=1)=>`<td class="${cl}" colspan="${cs}">${t}</td>`;
-const hero=(label,H,v,x='')=>{const pc=Math.max(0,Math.min(100,H.V/cap(v.tank)*100));return `<div class="card np"><div class="hero"><div class="gauge"><i style="height:${isFinite(pc)?pc:0}%"></i></div><div><div class="sub" style="margin-top:0">${label}</div><div class="big">${f(H.S,1)}<small>cm @ ${tf(H.T)} ℃</small></div><div class="sub">${isFinite(H.V)?f(H.V)+' L · '+f(pc)+'% of '+v.tank:'Waiting for input'}</div></div></div>${x}</div>`};
+const GP={},MAXKG=18000,pcs=p=>f(p,p<10?1:0);
+const hero=(label,H,v,x='')=>{const lo=/^(Target|Actual)/.test(label)?v.oil:'RBDPO',W=H.W!=null?H.W:H.V*dens(lo,H.T),pc=Math.max(0,Math.min(100,W/MAXKG*100)),to=isFinite(pc)?pc:0,pv=GP[label]??0;GP[label]=to;return `<div class="card np"><div class="hero"><div class="gauge"><i data-to="${to}" style="height:${pv}%"><b class="bub"></b><b class="bub"></b><b class="bub"></b><b class="bub"></b></i></div><div><div class="sub" style="margin-top:0">${label}</div><div class="big">${f(H.S,1)}<small>cm @ ${tf(H.T)} ℃</small></div><div class="sub">${isFinite(W)?f(H.V)+' L · '+f(W)+' kg · '+pcs(pc)+'% of 18 MT':'Waiting for input'}</div></div></div>${x}</div>`};
 const e=()=>c(''),sp=()=>r(c('&nbsp;','',7));
 const G=rows=>`<div class="xs"><div class="blkw"><table class="xl"><colgroup><col style="width:62px"><col style="width:132px"><col style="width:104px"><col style="width:44px"><col style="width:100px"><col style="width:100px"><col style="width:48px"></colgroup>${rows.join('')}</table></div></div>`;
 const initB=R=>{const v=R.v,cn=R.k=='pc',em=R.k!='po';
@@ -576,11 +584,13 @@ const eoTbl=R=>{const v=R.v,row=(l,s,t,V,d,W)=>`<tr><td>${l}</td><td>${isFinite(
  return `<div class="card np"><h3>Sounding results · ${v.tank}</h3><div class="xs"><table class="eot"><thead><tr><th></th><th>Sounding</th><th>Volume</th><th>RBDOL kg/L</th><th>Weight</th></tr></thead><tbody>${row('Initial',v.s0,v.t0,R.V0,R.d0,R.w0)}${row('Final',v.s1,v.t1,R.V1,R.d1,R.w1)}</tbody></table></div></div>`};
 const eoAdd=R=>`<div class="card np"><h3>Oil added</h3><div class="big">${R.ok?f(R.add,1):'—'}<small>kg</small></div><div class="sub">${R.ok?f(R.addV)+' L added to '+R.v.tank+' ('+f(R.w0,1)+' → '+f(R.w1,1)+' kg)':'Enter both soundings and temperatures to see the oil added'}</div>
  <h3>Vitamin A required</h3><div class="big">${R.ready?f(R.vit,3):'—'}<small>kg</small></div><div class="sub">38 ppm of the oil added${R.ready?' · '+f(R.vit*1000,1)+' g':''}</div></div>`;
-const eoViz=R=>{if(!R.ok0)return'';const v=R.v,C=R.c,p0=Math.min(100,R.V0/C*100),k=R.ready,p1=k?Math.min(100,R.V1/C*100):p0,pa=Math.max(0,p1-p0),sw=x=>`<span class="sw" style="background:${x}"></span>`;
- return `<div class="card np"><h3>Tank view · ${v.tank}</h3><div class="ev"><div class="evt"><i class="e1" style="bottom:${p0}%;height:${pa}%"></i><i class="e0" style="height:${p0}%"></i></div>
- <div class="evl"><div>${sw('var(--oil)')}<span><b>${f(R.w0)} kg</b><small>Initial · ${f(v.s0,1)} cm @ ${tf(v.t0)} ℃ · ${f(R.V0)} L</small></span></div>
- ${k?`<div>${sw('var(--acc)')}<span><b>+ ${f(R.add)} kg</b><small>Added · ${f(R.addV)} L</small></span></div><div>${sw('var(--mut)')}<span><b>${f(R.w1)} kg</b><small>Final · ${f(v.s1,1)} cm @ ${tf(v.t1)} ℃ · ${f(R.V1)} L · ${f(p1)}% full</small></span></div>`:'<div><span><small>Enter the final sounding to see the oil added</small></span></div>'}
+let eoLastR=null,eoWasReady=false;
+const eoViz=(R,go)=>{if(!R.ok0)return'';eoLastR=R;const v=R.v,C=R.c,p0=Math.min(100,R.V0/C*100),k=R.ready,p1=k?Math.min(100,R.V1/C*100):p0,pa=Math.max(0,p1-p0),sw=x=>`<span class="sw" style="background:${x}"></span>`;
+ return `<div class="card np" id="eo_viz"><div class="lgh"><h3 style="margin:0;padding:0;border:0">Tank view · ${v.tank}</h3>${k?'<button class="evr" data-eplay="1">▶ Replay</button>':''}</div><div class="ev" style="margin-top:12px"><div class="evt${go&&k?' go':''}"><i class="e1" style="bottom:${p0}%;--h:${pa}%"><b class="bub" style="left:16%"></b><b class="bub" style="left:44%;animation-delay:.8s"></b><b class="bub" style="left:68%;animation-delay:1.5s"></b><b class="bub" style="left:84%;animation-delay:2s"></b></i><i class="e0" style="--h:${p0}%"></i></div>
+ <div class="evl"><div>${sw('var(--o0)')}<span><b>${f(R.w0)} kg</b><small>Initial · ${f(v.s0,1)} cm @ ${tf(v.t0)} ℃ · ${f(R.V0)} L</small></span></div>
+ ${k?`<div>${sw('var(--o1)')}<span><b>+ <span class="evn" data-to="${R.add}">${f(R.add)}</span> kg</b><small>Added · ${f(R.addV)} L</small></span></div><div>${sw('var(--mut)')}<span><b>${f(R.w1)} kg</b><small>Final · ${f(v.s1,1)} cm @ ${tf(v.t1)} ℃ · ${f(R.V1)} L · ${pcs(p1)}% full (${f(C)} L tank)</small></span></div>`:'<div><span><small>Enter the final sounding to see the oil added</small></span></div>'}
  </div></div></div>`};
+function eoCount(root){(root||document).querySelectorAll('.evt.go').forEach(t=>{const n=t.closest('.card').querySelector('.evn');if(!n)return;const to=+n.dataset.to,t0=performance.now()+800,D=2400;n.textContent='0';const st=now=>{const p=Math.max(0,Math.min(1,(now-t0)/D)),q=1-Math.pow(1-p,3);n.textContent=f(to*q);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 const eoCalcDoc=R=>{const v=R.v,blk=(ti,s,t,V,d,W)=>[r(c(ti,'ti',7)),sp(),r(e(),c('Sounding','l'),c(f(s,1),'bx'),c('cm'),c('Volume','l'),c(f(V),'n'),c('L')),r(e(),c('Temperature','l'),c(f(t),'bx'),c('℃'),c('RBDOL','l'),c(dd(d),'n'),c('kg/L')),sp(),r(e(),c('WEIGHT'),c(f(W,1),'tot'),c('kg'))];
  return `<div class="cap">PACIFIC SUNRISE · ${v.tank} · ${esc(v.src)} · ${dateTxt(eoDate())}</div>`+G(blk('INITIAL SOUNDING',v.s0,v.t0,R.V0,R.d0,R.w0))+G(blk('FINAL SOUNDING',v.s1,v.t1,R.V1,R.d1,R.w1))
  +G([r(c('OIL ADDED','ti',7)),sp(),r(e(),c('Final','l'),c(f(R.w1,1),'n'),c('kg')),r(e(),c('Initial','l'),c(f(R.w0,1),'n'),c('kg')),sp(),r(e(),c('ADDED'),c(f(R.add,1),'tot'),c('kg')),sp(),r(e(),c('VITAMIN A','l'),c(f(R.vit,3),'gr'),c('kg'),c('38 ppm','l'))])
@@ -611,12 +621,13 @@ function eoMain(){const st=eoS(),cb=eoCurBatch();
  <div class="card np"><h3>Initial sounding</h3><div class="g">${nf('e_s0','Sounding','cm',st.s0)}${nf('e_t0','Temperature','℃',st.t0)}</div></div>
  <div class="card np"><h3>Final sounding</h3><div class="g">${nf('e_s1','Sounding','cm',st.s1)}${nf('e_t1','Temperature','℃',st.t1)}</div></div><div id="eo_out"></div>`;eoRun()}
 function eoRun(){const out=$('#eo_out');if(!out)return;const R=eoCalc(eoS());LR=null;let h='';
- if(R.ok0)h+=eoTbl(R);h+=eoAdd(R)+eoViz(R)+R.warn.map(w=>`<div class="warn np">${w}</div>`).join('');
+ const go=R.ready&&!eoWasReady;eoWasReady=R.ready;
+ if(R.ok0)h+=eoTbl(R);h+=eoAdd(R)+eoViz(R,go)+R.warn.map(w=>`<div class="warn np">${w}</div>`).join('');
  if(R.ready){LR=R;
   h+=`<div class="seg"><button data-ev="o" class="${eoView=='o'?'on':''}">Manufacturing order</button><button data-ev="c" class="${eoView=='c'?'on':''}">Calculation</button><button class="edb ${eoEd?'on':''}" data-eed="1" title="Edit the manufacturing order">${PEN}Edit</button>${eoEd?'<button data-eed="clr">Clear edits</button>':''}</div>
   <div class="sc ${eoView=='o'?'on':''}"><div class="paper">${eoMo(R)}</div></div><div class="sc ${eoView=='c'?'on':''}"><div class="paper">${eoCalcDoc(R)}</div></div>
   <div class="card np"><h3>Save</h3><div class="row sv"><div class="i s"><select id="sv_fmt"><option value="pdf"${fmt=='pdf'?' selected':''}>PDF</option><option value="xlsx"${fmt=='xlsx'?' selected':''}>Excel</option></select></div><button class="go" id="sv_go">Save</button></div><div class="sub" id="sv_msg">${esc(msg)}</div></div>`}
- out.innerHTML=h}
+ out.innerHTML=h;if(go)eoCount(out)}
 function eoIn(e){const id=e.target.id||'';if(!/^e_/.test(id))return;S.e=Object.assign({},EDEF,S.e);S.e[id.slice(2)]=e.target.value;save_();eoRun()}
 const eoSnap=()=>({e:clone(eoS()),emo:clone(S.emo||{})});
 function eoDoSave(batch){const now=new Date().toISOString(),sn=eoSnap();let rec=eoCurRec();
@@ -634,16 +645,16 @@ function eoLogsList(){const q=eoQ.trim().toLowerCase(),L=eoLogs().slice().sort((
  $('#elg_l').innerHTML=L.length?L.map(l=>`<div class="lg" data-elg="${l.id}"><div><b>${esc(l.batch)}</b><div class="sub">${esc(l.prod||'')} · ${esc(l.tank||'')}${l.addKg!=null?' · +'+f(l.addKg)+' kg':''} · ${stamp(l.upd||l.at)}</div></div><div class="row"><button data-elg="${l.id}">Open</button><button data-eld="${l.id}">Delete</button></div></div>`).join(''):'<div class="sub" style="margin-top:10px">No saved logs yet. Press Save to add the first one.</div>'}
 function eoLogMain(id){const rec=eoLogs().find(x=>x.id==id);if(!rec){tab='elogs';main();return}
  const body=eoWith(rec,()=>{const R=eoCalc(eoS());let h='';
-  if(R.ok0){h+=eoTbl(R)+eoAdd(R)+eoViz(R)+R.warn.map(w=>`<div class="warn">${w}</div>`).join('');
+  if(R.ok0){h+=eoTbl(R)+eoAdd(R)+eoViz(R,true)+R.warn.map(w=>`<div class="warn">${w}</div>`).join('');
    if(R.ready)h+=`<div class="seg"><button data-elv="o" class="${eoLv=='o'?'on':''}">Manufacturing order</button><button data-elv="c" class="${eoLv=='c'?'on':''}">Calculation</button></div><div class="sc ${eoLv=='o'?'on':''}"><div class="paper">${eoMo(R,false)}</div></div><div class="sc ${eoLv=='c'?'on':''}"><div class="paper">${eoCalcDoc(R)}</div></div>`}
   else h+='<div class="card sub">No calculation was saved in this log.</div>';return h});
- $('#app').innerHTML=`<div class="card"><div class="lgh"><div><div class="big sm">${esc(rec.batch)}</div><div class="sub">${esc(rec.prod||'')} · ${esc(rec.tank||'')}</div><div class="sub">Saved ${stamp(rec.at)}${rec.upd?' · updated '+stamp(rec.upd):''}</div></div><div class="row"><button class="go" data-elo="${id}">Open in calculator</button><button data-eld="${id}">Delete</button></div></div></div>${body}`}
+ $('#app').innerHTML=`<div class="card"><div class="lgh"><div><div class="big sm">${esc(rec.batch)}</div><div class="sub">${esc(rec.prod||'')} · ${esc(rec.tank||'')}</div><div class="sub">Saved ${stamp(rec.at)}${rec.upd?' · updated '+stamp(rec.upd):''}</div></div><div class="row"><button class="go" data-elo="${id}">Open in calculator</button><button data-eld="${id}">Delete</button></div></div></div>${body}`;eoCount($('#app'))}
 const eoOpenLog=id=>{if(!eoLt.includes(id))eoLt.push(id);tab='el:'+id;main()};
 const eoCloseLog=id=>{eoLt=eoLt.filter(x=>x!=id);if(tab=='el:'+id)tab='elogs';main()};
 function eoLoad(id){const rec=eoLogs().find(x=>x.id==id);if(!rec)return;S.e=Object.assign({},EDEF,clone(rec.e));S.emo=clone(rec.emo)||{};S.ecur=rec.id;tab='eo';save_();main();toast('Loaded '+rec.batch)}
 function eoDelLog(id){S.elogs=eoLogs().filter(x=>x.id!=id);eoLt=eoLt.filter(x=>x!=id);if(S.ecur==id)S.ecur=null;save_();if(tab=='el:'+id)tab='elogs';main();toast('Log deleted')}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;let x;
- const hit=q('[data-elx],[data-edet],[data-esv],[data-eld],[data-elo],[data-elg],[data-elv],[data-ev],[data-eed]');if(!hit)return;
+ const hit=q('[data-elx],[data-edet],[data-esv],[data-eld],[data-elo],[data-elg],[data-elv],[data-ev],[data-eed],[data-eplay]');if(!hit)return;
  e.stopPropagation();if(!q('.mw'))$('#mm').classList.remove('on');
  if(x=q('[data-elx]')){eoCloseLog(x.dataset.elx);return}
  if(q('[data-edet]')){S.ecur=null;S.e=Object.assign({},EDEF,S.e,{ref:''});save_();navR();eoRefresh();return}
@@ -652,6 +663,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
  if(x=q('[data-elo]')){eoLoad(x.dataset.elo);return}
  if(x=q('[data-elg]')){eoOpenLog(x.dataset.elg);return}
  if(x=q('[data-elv]')){eoLv=x.dataset.elv;main();return}
+ if(q('[data-eplay]')){const o=$('#eo_viz');if(o&&eoLastR){o.outerHTML=eoViz(eoLastR,true);eoCount($('#app'))}return}
  if(x=q('[data-ev]')){eoView=x.dataset.ev;eoRun();return}
  if(x=q('[data-eed]')){if(x.dataset.eed=='clr')S.emo={};else eoEd=!eoEd;save_();eoRun();return}},true);
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ek!==undefined){(S.emo=S.emo||{})[t.dataset.ek]=t.tagName=='SELECT'?t.value:t.textContent;save_()}else if(t.id=='elg_q'){eoQ=t.value;eoLogsList()}});
@@ -664,7 +676,8 @@ document.addEventListener('click',e=>{const t=e.target;if(t.id=='md'){S.mode=S.m
 {if(S.f&&S.f.tank&&!['T-001','T-002'].includes(S.f.tank))S.f.tank='T-002';if(S.c&&S.c.tank&&!['T-001','T-002'].includes(S.c.tank))S.c.tank='T-002'}
 const NEEDSKIP=/^(f_man|f_mtp|c_man|c_mtp|c_prod|a_c|a_n|lg_q|elg_q|bn_in|e_ref)$/;
 function markReq(){document.querySelectorAll('#app input[type=text]').forEach(i=>{const w=i.closest('.i');if(!w||w.classList.contains('ro')||NEEDSKIP.test(i.id)||i.classList.contains('q'))return;{const e0=!i.value.trim();w.classList.toggle('need',e0);w.classList.toggle('done',!e0)}})}
-new MutationObserver(markReq).observe($('#app'),{childList:true,subtree:true});
+const gaugeAnim=()=>document.querySelectorAll('.gauge i[data-to]').forEach(i=>{if(i.dataset.a)return;i.dataset.a=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.height=i.dataset.to+'%'}))});
+new MutationObserver(()=>{markReq();gaugeAnim()}).observe($('#app'),{childList:true,subtree:true});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#app'))markReq()});
-applyTheme();main();markReq();
+applyTheme();main();markReq();gaugeAnim();
 </script></body></html>
