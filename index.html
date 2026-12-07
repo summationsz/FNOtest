@@ -680,37 +680,119 @@ const gaugeAnim=()=>document.querySelectorAll('.gauge i[data-to]').forEach(i=>{i
 new MutationObserver(()=>{markReq();gaugeAnim()}).observe($('#app'),{childList:true,subtree:true});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#app'))markReq()});
 
-/* ---------- Shared logs: every user, phone and PC sees the same saved logs ---------- */
-const SH={db:null,w:true,state:'conn',pend:{logs:{},elogs:{}},local:null,t:null};
-const shTxt=()=>({off:'Logs are saved on this device only.',conn:'Connecting to shared logs…',slow:'Shared logs are not reachable yet. Showing what is on this device.',err:'Shared logs are unavailable. Showing what is on this device.',live:'Shared with everyone: all users see these logs.',ro:'View only: you can read the shared logs but not save new ones.'})[SH.state]||'';
+/* ---------- Shared logs via GitHub: every device reads and writes one repository ---------- */
+const GH_DEFAULT={repo:'',branch:'main'}; /* optional: set repo:'owner/name' so people only paste the token */
+const GHK='ghcfg1',sleep=ms=>new Promise(r=>setTimeout(r,ms));
+S.gsha=S.gsha||{};S.gq=S.gq||{};
+const ghCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(GHK)||'null')||{}}catch(e){}return{repo:c.repo||GH_DEFAULT.repo,branch:c.branch||GH_DEFAULT.branch,token:c.token||''}};
+const SH={cfg:null,on:false,w:true,state:'off',halt:false,busy:false,etag:'',p:Promise.resolve(),t:null};
+const shTxt=()=>({off:'Logs are saved on this device only. Tap here to connect to the shared GitHub repo.',conn:'Connecting to GitHub…',live:'Shared with everyone through GitHub. Tap for settings.',ro:'View only: this token can read the shared logs but not save new ones.',auth:'GitHub rejected the access token. Tap here to update it.',norepo:'GitHub repo not found. Tap here to check the repo name and token.',err:'GitHub is not reachable. Showing what is on this device; will retry.'})[SH.state]||'';
 const shStat=()=>document.querySelectorAll('[data-shst]').forEach(x=>{x.textContent=shTxt()});
-const shPack=r=>({json:JSON.stringify(r),upd:String(r.upd||r.at||'')});
-let shP=Promise.resolve();
-const shRun=async()=>{for(const col of['logs','elogs'])for(const id of Object.keys(SH.pend[col])){if(!SH.db)return;try{await SH.db.collection(col).doc(id).set(shPack(SH.pend[col][id]));delete SH.pend[col][id]}catch(e){}}};
-const shFlush=()=>shP=shP.then(shRun,shRun);
-async function shareSet(col,rec){SH.pend[col][rec.id]=clone(rec);if(!SH.db)return;await shFlush();if(SH.pend[col][rec.id])toast('Could not reach shared logs. Kept on this device.')}
-function shareDel(col,id){delete SH.pend[col][id];if(SH.db)SH.db.collection(col).doc(id).delete().catch(()=>toast('Could not delete from shared logs.'))}
-function shSnap(col,snap){
- if(snap.metadata&&snap.metadata.fromCache)return;
- clearTimeout(SH.t);SH.state=SH.w?'live':'ro';
- const m={};snap.docs.forEach(d=>{try{const x=JSON.parse(d.data().json);if(x&&x.id)m[x.id]=x}catch(e){}});
- const flag='mig_'+col;
- if(!S[flag]){S[flag]=true;((SH.local&&SH.local[col])||[]).forEach(x=>{if(x&&x.id&&!m[x.id])SH.pend[col][x.id]=clone(x)})}
- Object.values(SH.pend[col]).forEach(p=>{const o=m[p.id];if(!o||String(p.upd||p.at||'')>String(o.upd||o.at||''))m[p.id]=clone(p)});
- const arr=Object.values(m);if(col=='logs')S.logs=arr;else S.elogs=arr;
- save_();navR();shStat();
- if(tab=='logs'&&$('#lg_l'))logsList();else if(tab=='elogs'&&$('#elg_l'))eoLogsList();
- shFlush()}
+const shUi=()=>{navR();shStat();if(tab=='logs'&&$('#lg_l'))logsList();else if(tab=='elogs'&&$('#elg_l'))eoLogsList()};
+const b64=s=>{let t='';new TextEncoder().encode(s).forEach(c=>t+=String.fromCharCode(c));return btoa(t)};
+const gh=(path,o)=>{o=o||{};const c=SH.cfg;return fetch('https://api.github.com/repos/'+c.repo+path,{method:o.method||'GET',cache:'no-store',headers:Object.assign({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},o.headers||{}),body:o.body?JSON.stringify(o.body):undefined})};
+const qs=ref=>'?ref='+encodeURIComponent(SH.cfg.branch);
+async function ghPut(path,rec){
+ const c=SH.cfg;
+ for(let n=0;n<4;n++){
+  const b={message:(S.gsha[path]?'Update ':'Add ')+path,content:b64(JSON.stringify(rec)),branch:c.branch};if(S.gsha[path])b.sha=S.gsha[path];
+  const r=await gh('/contents/'+path,{method:'PUT',body:b});
+  if(r.ok){S.gsha[path]=(await r.json()).content.sha;return}
+  if(r.status==409||r.status==422){await sleep(300*(n+1)+Math.random()*400);const g=await gh('/contents/'+path+qs());if(g.ok)S.gsha[path]=(await g.json()).sha;else if(g.status==404)delete S.gsha[path];continue}
+  throw{status:r.status}}
+ throw{status:409}}
+async function ghDel(path){
+ for(let n=0;n<3;n++){
+  let sha=S.gsha[path];
+  if(!sha){const g=await gh('/contents/'+path+qs());if(g.status==404)return;if(!g.ok)throw{status:g.status};sha=(await g.json()).sha}
+  const r=await gh('/contents/'+path,{method:'DELETE',body:{message:'Delete '+path,sha,branch:SH.cfg.branch}});
+  if(r.ok||r.status==404){delete S.gsha[path];return}
+  if(r.status==409||r.status==422){delete S.gsha[path];await sleep(300*(n+1)+Math.random()*400);continue}
+  throw{status:r.status}}
+ throw{status:409}}
+async function shPush(){
+ if(!SH.on||!SH.w)return;
+ for(const k of Object.keys(S.gq)){
+  const [col,id]=k.split('/'),path=k+'.json';
+  try{
+   if(S.gq[k]=='del')await ghDel(path);
+   else{const rec=((col=='logs'?S.logs:S.elogs)||[]).find(x=>x.id==id);if(rec)await ghPut(path,rec)}
+   delete S.gq[k];
+  }catch(e){
+   const s=e&&e.status;
+   if(s==401){SH.state='auth';SH.halt=true}else if(s==403||s==404){SH.w=false;SH.state='ro'}else SH.state='err';
+   shStat();break}}
+ save_()}
+const shFlush=()=>SH.p=SH.p.then(shPush,shPush);
+async function shareSet(col,rec){S.gq[col+'/'+rec.id]='put';save_();if(!SH.on)return;if(!SH.w){toast('View only: not saved to GitHub.');return}await shFlush();if(S.gq[col+'/'+rec.id])toast('Could not reach GitHub. Kept on this device and will retry.')}
+function shareDel(col,id){S.gq[col+'/'+id]='del';save_();if(SH.on&&SH.w)shFlush()}
+async function shPull(){
+ if(!SH.on||SH.busy)return;SH.busy=true;
+ try{
+  const r=await gh('/git/trees/'+encodeURIComponent(SH.cfg.branch)+'?recursive=1',{headers:SH.etag?{'If-None-Match':SH.etag}:{}});
+  if(r.status==304){if(SH.state!='live'&&SH.state!='ro'){SH.state=SH.w?'live':'ro';shStat()}return}
+  let tree=[];
+  if(r.status==401){SH.state='auth';SH.halt=true;SH.on=false;shStat();return}
+  if(r.ok){const j=await r.json();SH.etag=r.headers.get('ETag')||'';tree=j.tree||[]}
+  else if(r.status!=404&&r.status!=409)throw{status:r.status};
+  const remote={};tree.forEach(t=>{if(t.type=='blob'&&/^(logs|elogs)\/[\w-]+\.json$/.test(t.path))remote[t.path]=t.sha});
+  const have={logs:{},elogs:{}},out={logs:{},elogs:{}},jobs=[],gs=S.gsha;let changed=false;
+  (S.logs||[]).forEach(x=>have.logs[x.id]=x);(S.elogs||[]).forEach(x=>have.elogs[x.id]=x);
+  for(const p in remote){
+   const col=p.split('/')[0],id=p.split('/')[1].slice(0,-5),cur=have[col][id],q=S.gq[col+'/'+id];
+   if(q=='del'){gs[p]=remote[p];continue}
+   if(q=='put'&&cur){out[col][id]=cur;gs[p]=remote[p];continue}
+   if(cur&&gs[p]===remote[p])out[col][id]=cur;else jobs.push([p,col,id])}
+  for(const col of['logs','elogs'])for(const id in have[col]){
+   const p=col+'/'+id+'.json',k=col+'/'+id;if(remote[p]||S.gq[k]=='del')continue;
+   if(S.gq[k]=='put'||!gs[p]){out[col][id]=have[col][id];S.gq[k]='put';delete gs[p]}else changed=true}
+  const get=async([p,col,id])=>{const rr=await gh('/git/blobs/'+remote[p],{headers:{Accept:'application/vnd.github.raw+json'}});if(!rr.ok)throw{status:rr.status};
+   const x=JSON.parse(await rr.text());if(x&&typeof x=='object'){x.id=id;out[col][id]=x;gs[p]=remote[p];changed=true}};
+  for(let i=0;i<jobs.length;i+=6)await Promise.all(jobs.slice(i,i+6).map(get));
+  for(const p of Object.keys(gs))if(!remote[p])delete gs[p];
+  S.logs=Object.values(out.logs);S.elogs=Object.values(out.elogs);
+  SH.state=SH.w?'live':'ro';save_();if(changed)shUi();else shStat();
+  shFlush();
+ }catch(e){SH.etag='';SH.state='err';shStat()}
+ finally{SH.busy=false}}
 async function shInit(){
- for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
- if(!(window.claude&&window.claude.use)){SH.state='off';shStat();return}
- let db=null;try{db=await window.claude.use('db')}catch(e){}
- if(!db){SH.state='off';shStat();return}
- try{const u=await window.claude.use('user');if(u&&u.can){SH.w=(await u.can('data.write'))!==false}}catch(e){}
- SH.db=db;SH.local={logs:clone(S.logs||[]),elogs:clone(S.elogs||[])};
- SH.t=setTimeout(()=>{if(SH.state=='conn'){SH.state='slow';shStat()}},10000);
- ['logs','elogs'].forEach(col=>{try{db.collection(col).onSnapshot(s=>shSnap(col,s),()=>{SH.state='err';shStat()})}catch(e){SH.state='err';shStat()}});
- shStat()}
+ SH.cfg=ghCfg();SH.on=false;SH.halt=false;SH.etag='';
+ if(!SH.cfg.repo||!SH.cfg.token){SH.state='off';shStat();return}
+ SH.state='conn';shStat();
+ try{
+  const r=await gh('');
+  if(r.status==401){SH.state='auth';SH.halt=true;shStat();return}
+  if(r.status==403||r.status==404){SH.state='norepo';SH.halt=true;shStat();return}
+  if(!r.ok)throw{};
+  const j=await r.json();SH.w=!!(j.permissions&&j.permissions.push);SH.on=true;
+ }catch(e){SH.state='err';shStat();return}
+ await shPull();
+}
+function shTick(){if(document.hidden||SH.halt||!SH.cfg||!SH.cfg.repo||!SH.cfg.token)return;if(!SH.on){if(!SH.busy){SH.busy=true;shInit().finally(()=>SH.busy=false)}}else{shPull();shFlush()}}
+document.addEventListener('visibilitychange',shTick);window.addEventListener('online',shTick);
+setInterval(shTick,30000);
+{const st=document.createElement('style');st.textContent='[data-shst]{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}';document.head.appendChild(st)}
+function ghModal(){
+ if(document.getElementById('ghm'))return;
+ const c=ghCfg(),d=document.createElement('div');d.id='ghm';
+ d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto';
+ d.innerHTML='<div class="card" style="max-width:440px;width:100%;margin:0"><h3>Shared logs on GitHub</h3><div class="sub" style="margin:0 0 12px">Logs are saved as small files in one GitHub repository, so every phone and PC sees the same ones.</div>'
+ +'<label>Repository (owner/name)<div class="i"><input id="gh_r" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="your-name/fats-oil-logs"></div></label>'
+ +'<label style="margin-top:10px">Branch<div class="i"><input id="gh_b" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></div></label>'
+ +'<label style="margin-top:10px">Access token<div class="i"><input id="gh_t" type="password" autocomplete="off" spellcheck="false"></div></label>'
+ +'<div class="sub" style="font-size:13px">Use a fine-grained token for this one repository with Contents: Read and write. It is kept on this device only.</div>'
+ +'<div class="row" style="flex-wrap:wrap"><button class="go" id="gh_s">Save and connect</button><button id="gh_x">Cancel</button><button id="gh_d" style="margin-left:auto">Disconnect</button></div></div>';
+ document.body.appendChild(d);
+ const $g=id=>d.querySelector('#'+id);$g('gh_r').value=c.repo;$g('gh_b').value=c.branch;$g('gh_t').placeholder=c.token?'Saved on this device. Leave blank to keep it.':'github_pat_…';
+ const close=()=>d.remove();$g('gh_x').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});
+ $g('gh_s').onclick=()=>{
+  const repo=$g('gh_r').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''),br=$g('gh_b').value.trim()||'main',tok=$g('gh_t').value.trim()||c.token;
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){toast('Enter the repository as owner/name.');return}
+  if(!tok){toast('Paste the access token.');return}
+  try{localStorage.setItem(GHK,JSON.stringify({repo,branch:br,token:tok}))}catch(e){toast('This browser blocked saving the settings.');return}
+  close();SH.busy=false;shInit().then(()=>{if(SH.state=='live')toast('Connected to shared logs.')})};
+ $g('gh_d').onclick=()=>{try{const x=ghCfg();localStorage.setItem(GHK,JSON.stringify({repo:x.repo,branch:x.branch,token:''}))}catch(e){}SH.on=false;SH.cfg=ghCfg();SH.state='off';shStat();close();toast('Disconnected. Logs stay on this device.')}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-shst]'))ghModal()});
 shInit();
 applyTheme();main();markReq();gaugeAnim();
 </script></body></html>
