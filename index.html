@@ -139,8 +139,9 @@ nav.hid{display:none}#sub{border-bottom:1px solid var(--line);padding-bottom:8px
 .evr{font:600 13px Barlow;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;padding:6px 12px}
 @media(prefers-reduced-motion:reduce){.evt.go .e0,.evt.go .e1,.evt .bub,.evt .e1::after{animation:none}}
 .cfx{display:flex;align-items:center;gap:10px;flex:none;padding:0 4px}.cfx div{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.cfx b{font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.07em;color:var(--ink)}.cfx small{font-size:12px;font-weight:600;color:var(--acc);margin-top:2px}.cfx i{font-style:normal;cursor:pointer;opacity:.7;font-size:15px}
+.eot.tg{min-width:0}.tg th:last-child,.tg td:last-child{text-align:left;color:var(--ink)}.tg td:first-child{color:var(--ink)}
 </style></head><body><div class="w">
-<h1><span>Fats and Oil</span><div class="hb"><div class="hr"><button id="md">Light</button><div class="th" id="th"></div><button id="rs" title="Resets this tab only">Reset</button></div><div class="mw"><button id="mn" aria-label="Tools" title="Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tools</button><div class="mm" id="mm"><button data-t="tank">Volume to Sounding</button><button data-t="den">Density to Temperature</button></div></div></div></h1>
+<h1><span>Fats and Oil</span><div class="hb"><div class="hr"><button id="md">Light</button><div class="th" id="th"></div><button id="rs" title="Resets this tab only">Reset</button></div><div class="mw"><button id="mn" aria-label="Tools" title="Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tools</button><div class="mm" id="mm"><button data-t="tank">Volume to Sounding</button><button data-t="den">Density to Temperature</button><button data-t="guide">Tank guide</button></div></div></div></h1>
 <nav id="nav"></nav><nav id="sub"></nav><div id="app"></div></div>
 <div class="toast" id="toast"></div><div class="ov" id="ov"></div>
 <button class="stt" id="stt" aria-label="Scroll to top"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>Scroll to top</button>
@@ -229,7 +230,7 @@ const finSplit=R=>{const p=finB(R).split('<!--S-->');return p.length>1?{sec:p[0]
 let cdo={};const cdet=(k,h)=>`<details class="cd" ${cdo[k]?'open':''} ontoggle="cdo['${k}']=this.open"><summary>Show calculation</summary>${h}</details>`;
 const dateTxt=d=>(d?new Date(d):new Date()).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-');
 const calcDoc=R=>R.k=='eo'?eoCalcDoc(R):R.k=='cu'?ccDoc(R):`<div class="cap">${esc(R.p.c)} · ${esc(R.p.n)} · ${f(R.v.mt,2)} MT · ${R.v.tank} · ${dateTxt(S.vd)}</div>`+initB(R)+(R.B?finB(R):'');
-const TKDB=[["T1", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T2", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T3", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T4", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T5", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T6", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["FT01", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT02", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT03", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["T201", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T202", "RBD POL 1.5R", "PREMIUM", "RBD POL 1.5R", "POL 2.5R", "POL 1.5R"], ["T203", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T204", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T205", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T206", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T101", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T102", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T104", "CNO", "", "CNO", "CNO", "CNO"], ["T110", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"], ["T111", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"]];
+const TKDB=[["T1", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T2", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T3", "Pacific Sunrice DF POL", "", "EO DF POL", "EO DF POL", "EO DF POL"], ["T4", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T5", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["T6", "SF POL", "", "EO SF POL", "EO SF POL", "EO SF POL"], ["FT01", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT02", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["FT03", "Flavored", "", "Flavored", "Flavored", "Flavored"], ["T201", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T202", "RBD POL 1.5R", "PREMIUM", "RBD POL 1.5R", "POL 2.5R", "POL 1.5R"], ["T203", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T204", "RBD POL 2.5R SF", "Regular", "RBD POL 2.5R", "POL 2.5R", "POL 2.5R"], ["T205", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T206", "RBD PO", "", "RBD PO", "RBD PO", "RBD PO"], ["T101", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T102", "LF/SF PST", "", "LF/SF PST", "LF PST", "SF PST"], ["T104", "CNO", "", "CNO", "CNO", "CNO"], ["T110", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"], ["T111", "Double Frac POL 1.5R", "", "DF POL 1.5R", "DF POL 1.5R", "DF POL 1.5R"], ["T106", "Change Over", "", "Change Over", "Change Over", "Change Over"]];
 const tkMatch=p=>{const q=p.toLowerCase();return TKDB.filter(t=>t.slice(1).some(a=>{a=String(a);const m=a.match(/^(\w+)\/(\w+) (.+)$/),al=m?[m[1]+' '+m[3],m[2]+' '+m[3]]:[a];return al.some(x=>x.toLowerCase().includes(q))}))};
 let moEd=false;
 const PEN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
@@ -259,7 +260,7 @@ function mo(R,ed){if(R.k=='eo')return eoMo(R,ed);const v=R.v,k=R.k,B=R.B||{},em=
  +r(L('PARTICULARS','hd'),L('TANK / BATCH / LOT NO.','hd'),L('EXPIRATION DATE','hd'),L('QUANTITY REQUIRED','hd'),L('QUANTITY WEIGHED','hd'))
  +r(L('FAT / OIL RAW MATERIALS','sec',X))+h+r(L('INGREDIENTS &amp; ADDITIVES','sec',X))+g+r(L('REPROCESS/REWORK','sec',X))+rw+r(c('&nbsp;','',X))+sg+'</table>'}
 const tkOpts=()=>['T-001','T-002'].map(t=>[t,t]);
-const tkList=()=>S.ctx=='eo'?[['T1-EO','Filling Tank-01'],['T2-EO','Filling Tank-02'],['T3-EO','Filling Tank-03']]:[['T-001','T-001'],['T-002','T-002']];
+const tkList=()=>[['T1-EO','T1'],['T2-EO','T2'],['T3-EO','T3'],['T-001','T001'],['T-002','T002']];
 const tkCur=()=>{const l=tkList();return l.some(x=>x[0]==S.u.tank)?S.u.tank:l[0][0]};
 const tkInfo=t=>TK[t]?`Gauging height ${TK[t].gh} · Shell height ${TK[t].sh} · Capacity ${f(cap(t))} L`:'No sounding table for this tank yet.';
 const EX={tank:{html:()=>`<div class="card">${sl('f_tank','Tank database',tkList(),tkCur())}<div class="sub" id="tk_info"></div></div>
@@ -267,6 +268,9 @@ const EX={tank:{html:()=>`<div class="card">${sl('f_tank','Tank database',tkList
  ${nf('f_s','Sounding','cm',S.u.s??'')}<label>Sounding to volume<div class="i ro"><div class="rv" id="r_s2v">—</div><span>L</span></div></label></div></div>`,
  upd:()=>{const t=tkCur(),V=num(S.u.v??''),s=num(S.u.s??'');$('#tk_info').textContent=tkInfo(t);$('#r_v2s').textContent=TK[t]?f(snd(t,V),1):'—';$('#r_s2v').textContent=TK[t]?f(vol(t,s),2):'—'}},
  den:{o:()=>[sl('f_oil','Product',DC,S.u.oil||'RBDPO'),nf('f_t','Temperature','℃',S.u.t??'')],out:()=>{const t=num(S.u.t??'');return `<h3>Density</h3><div class="res">${f(dens(S.u.oil||'RBDPO',t),4)} kg/L</div><div class="sub">Whole degrees come straight from the table; decimals are interpolated.</div>`}}};
+const TG=[['T1','EO DF POL'],['T2','EO DF POL'],['T3','EO DF POL'],['T4','EO SF POL'],['T5','EO SF POL'],['T6','EO SF POL'],['FT01','Flavored'],['FT02','Flavored'],['FT03','Flavored'],['T201','POL 2.5R'],['T202','POL 1.5R'],['T203','POL 2.5R'],['T204','POL 2.5R'],['T205','RBD PO'],['T206','RBD PO'],['T101','LF PST / SF PST'],['T102','LF PST / SF PST'],['T104','CNO'],['T110','DF POL 1.5R'],['T111','DF POL 1.5R'],['T106','Change Over']];
+EX.guide={html:()=>`<div class="card">${nf('f_gq','Search','',S.u.gq??'',1,'Tank or product, e.g. T110 or CNO')}<div class="xs" style="margin-top:12px"><table class="eot tg"><thead><tr><th>Tank</th><th>Product</th></tr></thead><tbody id="tg_b"></tbody></table></div></div>`,
+ upd:()=>{const q=String(S.u.gq??'').trim().toLowerCase();$('#tg_b').innerHTML=TG.slice().sort((x,y)=>(/^FT/.test(x[0])-/^FT/.test(y[0]))||(parseInt(x[0].replace(/\D/g,''),10)-parseInt(y[0].replace(/\D/g,''),10))).filter(x=>!q||x.join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${x[0]}</b></td><td>${esc(x[1])}</td></tr>`).join('')||'<tr><td colspan="2">No match</td></tr>'}};
 let LR=null,fmt='pdf',msg='';
 function main(){
  {const W=document.querySelector('.w');if(W&&W.classList)W.classList.toggle('wide',tab=='sfc'||tab=='eo'||tab.startsWith('el:'))}
@@ -288,9 +292,9 @@ function run(){{const W=document.querySelector('.w');if(W)W.classList.toggle('wi
  const P=x=>{const n=num(x);return n>0?n:NaN},man=P(st.man),mtp=P(st.mtp);
  const v={tank:st.tank,oil:st.oil,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),tpol:k=='po'?P(st.t1):P(st.tpl),tc:P(st.tcn),manual:isFinite(man),man,pn:st.pn||'POL 1.5R'};
  if(!TK[v.tank]){$('#tg').innerHTML=`<div class="card np warn">No sounding table for ${v.tank} yet. Pick a tank that has data (T-001 or T-002).</div>`;$('#out').innerHTML='';return}
- if(!(isFinite(v.pct)&&isFinite(v.mt)&&isFinite(v.tp00))){$('#tg').innerHTML=hero('Target sounding · '+esc(p.n),{S:NaN,T:v.tp00,V:NaN},v,'<div class="sub" style="margin-top:8px">Enter the percent, metric ton and initial temperature to begin.</div>');$('#out').innerHTML='';return}
+ const skipT=v.manual&&isFinite(v.tp0);if(!(isFinite(v.mt)&&(skipT||(isFinite(v.pct)&&isFinite(v.tp00))))){$('#tg').innerHTML=hero('Target sounding · '+esc(p.n),{S:NaN,T:v.tp00,V:NaN},v,'<div class="sub" style="margin-top:8px">Enter the percent, metric ton and initial temperature, or skip them by typing the actual sounding and temperature.</div>');$('#out').innerHTML='';return}
  const R=calc(v,k);R.p=p;
- $('#tg').innerHTML=hero('Target sounding · '+esc(p.n),{S:R.tgt0,T:v.tp00,V:R.vP},v);
+ $('#tg').innerHTML=skipT&&!isFinite(R.tgt0)?'':hero('Target sounding · '+esc(p.n),{S:R.tgt0,T:v.tp00,V:R.vP},v);
  if(v.manual&&isFinite(R.tgt)&&isFinite(R.v0))$('#ag').innerHTML=hero('Actual sounding',{S:R.tgt,T:v.tp0,V:R.v0},v,cdet('a',initB(R)));
  const W=[];
  if(!isFinite(R.d0))W.push(`No ${v.oil} density in the table at ${f(v.tp0)} ℃. Pick another oil type or initial temperature.`);
@@ -448,8 +452,8 @@ function crun(){{const W=document.querySelector('.w');if(W)W.classList.toggle('w
  const nm=(st.prod||'').trim()||'Custom blend',p={c:nm,n:nm},rp=100-(P(st.pct)||0)-(C.dmg+C.p61)-st.oils.slice(0,N-1).reduce((a,o)=>a+(P(o.p)||0),0);
  {const q=$('#c_rest');if(q)q.textContent=isFinite(P(st.pct))?f(rp,2):'—'}
  if(!TK[v.tank]){$('#tg').innerHTML=`<div class="card np warn">No sounding table for ${v.tank} yet. Pick a tank that has data (T-001 or T-002).</div>`;$('#out').innerHTML='';return}
- if(!(isFinite(v.pct)&&isFinite(v.mt)&&isFinite(v.tp00))){$('#tg').innerHTML=hero('Target sounding · '+esc(nm),{S:NaN,T:v.tp00,V:NaN},v,'<div class="sub" style="margin-top:8px">Enter the percent, metric ton and initial temperature to begin.</div>');$('#out').innerHTML='';return}
- const R=ccalc(v);R.p=p;$('#tg').innerHTML=hero('Target sounding · '+esc(nm),{S:R.tgt0,T:v.tp00,V:R.vP},v);
+ const skipT=v.manual&&isFinite(v.tp0);if(!(isFinite(v.mt)&&(skipT||(isFinite(v.pct)&&isFinite(v.tp00))))){$('#tg').innerHTML=hero('Target sounding · '+esc(nm),{S:NaN,T:v.tp00,V:NaN},v,'<div class="sub" style="margin-top:8px">Enter the percent, metric ton and initial temperature, or skip them by typing the actual sounding and temperature.</div>');$('#out').innerHTML='';return}
+ const R=ccalc(v);R.p=p;$('#tg').innerHTML=skipT&&!isFinite(R.tgt0)?'':hero('Target sounding · '+esc(nm),{S:R.tgt0,T:v.tp00,V:R.vP},v);
  if(v.manual&&isFinite(R.tgt)&&isFinite(R.v0))$('#ag').innerHTML=hero('Actual sounding',{S:R.tgt,T:v.tp0,V:R.v0},v,cdet('ca',initB(R)));
  const W=[];if(!isFinite(R.d0))W.push(`No ${v.oil} density in the table at ${f(v.tp0)} ℃. Pick another oil type or initial temperature.`);else if(!isFinite(R.tgt)||!isFinite(R.pst))W.push(v.manual?'Check the actual sounding and tank: the sounding is not in the tank table.':'Check the percent, metric ton and tank: the target sounding is outside the tank table.');
  let h='';
@@ -471,7 +475,7 @@ $('#app').addEventListener('click',e=>{const x=e.target.closest?e.target.closest
  if(x.dataset.cv){view=x.dataset.cv;crun()}else if(x.id=='c_add'){S.c.oils.push({n:'POL 1.5R',p:'',t:''});save_();cmain()}else if(x.dataset.crm!==undefined){S.c.oils.splice(+x.dataset.crm,1);save_();cmain()}});
 
 const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
-const PGT={tank:'<div class="pt">Volume to Sounding</div>',den:'<div class="pt">Density to Temperature</div>'};
+const PGT={guide:'<div class="pt">Tank guide</div>',tank:'<div class="pt">Volume to Sounding</div>',den:'<div class="pt">Density to Temperature</div>'};
 let lt=[],lview='o',lq='',lgArm=null,bnPre='',bnKind='';
 const inIsm=t=>t=='po'||t=='sfc'||t=='logs'||t=='slogs'||t.startsWith('lg:')||t.startsWith('sl:');
 const logs=()=>S.logs=S.logs||[];
@@ -495,7 +499,7 @@ function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')
   +(sb&&onS&&!slt.includes(sb.id)?`<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(sb.batch)}</small></div><i data-sdetach="1" title="Start a new SFC log">✕</i></span>`:'')}else if(eo){const cb=eoCurRec();sub.innerHTML=[['eo','Pacific Sunrise'],['elogs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab.startsWith('el:')?'':`<button class="svb" data-esv="1">Save</button>`)
   +`<span class="sp"></span>`+eoLt.map(id=>{const l=eoLogs().find(x=>x.id==id);return l?`<button data-t="el:${id}" class="${tab=='el:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-elx="${id}">✕</i></button>`:''}).join('')+(cb&&!eoLt.includes(cb.id)?`<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(cb.batch)}</small></div><i data-edet="1" title="Start a new batch">✕</i></span>`:'')}
- $('#mn').classList.toggle('act',tab=='tank'||tab=='den');$('#mm').classList.remove('on');$('#rs').disabled=!['po','sfc','tank','den','eo'].includes(tab)}
+ $('#mn').classList.toggle('act',tab=='tank'||tab=='den'||tab=='guide');$('#mm').classList.remove('on');$('#rs').disabled=!['po','sfc','tank','den','eo'].includes(tab)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 const snapshot=()=>{const f=clone(Object.assign({},D,S.f)),p=pr(f.prod);return{bl:S.bl=='c'?'c':'r',f,c:clone(S.c),p:{c:p.c,n:p.n,k:p.k},mo:clone(S.mo||{})}};
 const refresh=()=>{if(tab=='po')main();else if(tab=='logs')logsMain()};
@@ -514,11 +518,11 @@ function withSnap(rec,fn){const o={mo:S.mo,sfc:S.sfc,nmr:S.nmr,cur:S.cur,f:S.f,c
 function logR(rec){const P=x=>{const n=num(x);return n>0?n:NaN};
  if(rec.bl=='c'){const st=Object.assign(cdef(),S.c),N=st.oils.length,man=P(st.man),mtp=P(st.mtp);
   const v={tank:st.tank,oil:st.oil,fn:st.fn,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),manual:isFinite(man),man,pn:st.oils[N-1].n,oils:st.oils.map(o=>({n:o.n,p:P(o.p),t:P(o.t)}))};
-  if(!(isFinite(v.pct)&&isFinite(v.mt)&&isFinite(v.tp00))||!TK[v.tank])return null;
+  if(!(isFinite(v.mt)&&((v.manual&&isFinite(v.tp0))||(isFinite(v.pct)&&isFinite(v.tp00))))||!TK[v.tank])return null;
   const R=ccalc(v),nm=(st.prod||'').trim()||'Custom blend';R.p={c:nm,n:nm};return R}
  const st=Object.assign({},D,S.f),p=rec.p,k=p.k,man=P(st.man),mtp=P(st.mtp);
  const v={tank:st.tank,oil:st.oil,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),tpol:k=='po'?P(st.t1):P(st.tpl),tc:P(st.tcn),manual:isFinite(man),man,pn:st.pn||'POL 1.5R'};
- if(!(isFinite(v.pct)&&isFinite(v.mt)&&isFinite(v.tp00))||!TK[v.tank])return null;
+ if(!(isFinite(v.mt)&&((v.manual&&isFinite(v.tp0))||(isFinite(v.pct)&&isFinite(v.tp00))))||!TK[v.tank])return null;
  const R=calc(v,k);R.p=p;if(R.B&&Object.values(R.B).some(x=>!isFinite(x.S)||!isFinite(x.T)))R.B=null;return R}
 const repH=R=>{const v=R.v,SR=(l,H)=>{const o=H&&isFinite(H.S);return r(c(l,'wb'),c(o?f(H.S,1)+' cm':'—','vv'),c(o&&isFinite(H.T)?'@ '+tf(H.T)+' ℃':'','vv'))};
  const rows=[SR('Target',{S:R.tgt0,T:v.tp00}),SR('Actual',v.manual?{S:R.tgt,T:v.tp0}:null)];
