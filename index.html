@@ -281,6 +281,7 @@ function main(){
  if(tab=='slogs'){slogsMain();return}if(tab.startsWith('sl:')){slogMain(tab.slice(3));return}
  if(tab=='logs'){logsMain();return}
  if(tab.startsWith('lg:')){logMain(tab.slice(3));return}
+ if(tab=='adv'){advMain();return}
  if(tab=='sfc'){sfcMain();return}
  if(EX[tab]){if(EX[tab].html){$('#app').innerHTML=PGT[tab]+EX[tab].html();EX[tab].upd();return}$('#app').innerHTML=`${PGT[tab]}<div class="card"><div class="g">${EX[tab].o().join('')}</div></div><div class="card" id="out">${EX[tab].out()}</div>`;return}
  if(tab=='po'&&S.bl=='c'){cmain();return}
@@ -494,7 +495,7 @@ $('#app').addEventListener('click',e=>{const x=e.target.closest?e.target.closest
 const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
 const PGT={guide:'<div class="pt">Tank guide</div>',tank:'<div class="pt">Volume to Sounding</div>',den:'<div class="pt">Density to Temperature</div>'};
 let lt=[],lview='o',lq='',lgArm=null,bnPre='',bnKind='';
-const inIsm=t=>t=='po'||t=='sfc'||t=='logs'||t=='slogs'||t.startsWith('lg:')||t.startsWith('sl:');
+const inIsm=t=>t=='po'||t=='sfc'||t=='adv'||t=='logs'||t=='slogs'||t.startsWith('lg:')||t.startsWith('sl:');
 const logs=()=>S.logs=S.logs||[];
 const slogs=()=>S.slogs=S.slogs||[];
 const sfcCurRec=()=>slogs().find(x=>x.id==S.scur);
@@ -508,7 +509,7 @@ function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')
  $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism&&!eo);
  if(ism){const cb=curRec(),sb=sfcCurRec(),onI=tab=='po'||tab=='logs'||tab.startsWith('lg:'),onS=tab=='sfc'||tab=='slogs'||tab.startsWith('sl:');
-  sub.innerHTML=[['po','ICF Sounding Calculator'],['sfc','SFC Calculator'],['logs','ICF Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
+  sub.innerHTML=[['po','ICF Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ICF Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab=='po'?`<button class="svb" data-sv="1">Save</button>`:tab=='sfc'?`<button class="svb" data-ssv="1">Save</button>`:'')
   +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')
   +slt.map(id=>{const l=slogs().find(x=>x.id==id);return l?`<button data-t="sl:${id}" class="${tab=='sl:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-slx="${id}">✕</i></button>`:''}).join('')
@@ -982,4 +983,4 @@ let linked=false;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 shInit().then(()=>{if(linked)toast(SH.state=='live'?'Connected to shared logs.':'Setup link applied, but GitHub could not be reached yet.')});
 applyTheme();main();markReq();gaugeAnim();
-</script></body></html>
+</script><script src="sfc-advisor.js"></script></body></html>
