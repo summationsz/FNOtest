@@ -781,10 +781,12 @@ function ghModal(){
  +'<label style="margin-top:10px">Branch<div class="i"><input id="gh_b" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></div></label>'
  +'<label style="margin-top:10px">Access token<div class="i"><input id="gh_t" type="password" autocomplete="off" spellcheck="false"></div></label>'
  +'<div class="sub" style="font-size:13px">Use a fine-grained token for this one repository with Contents: Read and write. It is kept on this device only.</div>'
- +'<div class="row" style="flex-wrap:wrap"><button class="go" id="gh_s">Save and connect</button><button id="gh_x">Cancel</button><button id="gh_d" style="margin-left:auto">Disconnect</button></div></div>';
+ +'<div class="row" style="flex-wrap:wrap"><button class="go" id="gh_s">Save and connect</button><button id="gh_x">Cancel</button>'+(c.token?'<button id="gh_l">Copy setup link</button>':'')+'<button id="gh_d" style="margin-left:auto">Disconnect</button></div></div>';
  document.body.appendChild(d);
  const $g=id=>d.querySelector('#'+id);$g('gh_r').value=c.repo;$g('gh_b').value=c.branch;$g('gh_t').placeholder=c.token?'Saved on this device. Leave blank to keep it.':'github_pat_…';
- const close=()=>d.remove();$g('gh_x').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});
+ const close=()=>d.remove();$g('gh_x').onclick=close;
+ if($g('gh_l'))$g('gh_l').onclick=async()=>{const u=location.origin+location.pathname+'#setup='+b64(JSON.stringify({r:c.repo,b:c.branch,t:c.token})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  try{await navigator.clipboard.writeText(u);toast('Setup link copied. Anyone with it can read and save logs, so send it privately.')}catch(e){window.prompt('Copy this setup link and send it privately:',u)}};d.addEventListener('click',e=>{if(e.target===d)close()});
  $g('gh_s').onclick=()=>{
   const repo=$g('gh_r').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''),br=$g('gh_b').value.trim()||'main',tok=$g('gh_t').value.trim()||c.token;
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){toast('Enter the repository as owner/name.');return}
@@ -793,6 +795,12 @@ function ghModal(){
   close();SH.busy=false;shInit().then(()=>{if(SH.state=='live')toast('Connected to shared logs.')})};
  $g('gh_d').onclick=()=>{try{const x=ghCfg();localStorage.setItem(GHK,JSON.stringify({repo:x.repo,branch:x.branch,token:''}))}catch(e){}SH.on=false;SH.cfg=ghCfg();SH.state='off';shStat();close();toast('Disconnected. Logs stay on this device.')}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-shst]'))ghModal()});
-shInit();
+let linked=false;
+{const m=/^#setup=([\w-]+)$/.exec(location.hash);
+ if(m){try{const bin=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const j=JSON.parse(new TextDecoder().decode(u));
+  if(j&&/^[\w.-]+\/[\w.-]+$/.test(j.r||'')&&j.t){localStorage.setItem(GHK,JSON.stringify({repo:j.r,branch:j.b||'main',token:j.t}));linked=true}}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+shInit().then(()=>{if(linked)toast(SH.state=='live'?'Connected to shared logs.':'Setup link applied, but GitHub could not be reached yet.')});
 applyTheme();main();markReq();gaugeAnim();
 </script></body></html>
