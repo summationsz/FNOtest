@@ -13,7 +13,7 @@ const SEEDS=()=>[
  mkRec('VSH003 corr 1','VSH003-01',NaN,388.6,45,{'LF PST':2096},[62.1,52.2,40.2,26.0,15.3,8.6,2.9],[62.4,53.9,42.3,27.9,15.7,9.0,3.0]),
  mkRec('VSH003 corr 2','VSH003-01',NaN,339.2,52,{'LF PST':2049},[62.4,53.9,42.3,27.9,15.7,9.0,3.0],[64.8,55.0,43.8,28.4,17.6,10.4,4.1]),
  mkRec('OLX#68','OLX005-04TM',16100,0,0,{'RBD POL':2079},[63.9,52.0,39.8,26.1,15.1,9.1,3.5],[59.9,49.7,37.4,23.7,14.1,7.6,2.4])];
-const ad=()=>{const a=S.adv=S.adv||{};if(a.tol===undefined)Object.assign(a,{tol:'0.2',cap:'18000',me:'1.5',ffa:'',ffm:'0.005',sample:0,prod:'',tank:'',sb:'',st:'',M:'',pn:'',ov:{},ob:'min',sz:'0',mn:'4',req:'95',k:'0.256',mk:'50',stp:'10',learn:true,ot:{}});a.prev=!!a.prev;a.sync=a.sync!==false;if(!a.hist)a.hist=[];SEEDS().forEach(r=>{if(isFinite(r.M)&&!a.hist.some(h=>h.id==r.id))a.hist.push(r)});return a};
+const ad=()=>{const a=S.adv=S.adv||{};if(a.tol===undefined)Object.assign(a,{tol:'0.2',cap:'18000',me:'1.5',ffa:'',ffm:'0.005',sample:0,prod:'',tank:'',sb:'',st:'',M:'',pn:'',ov:{},ob:'min',sz:'0',mn:'4',req:'95',k:'0.256',mk:'50',stp:'10',learn:true,ot:{}});a.prev=!!a.prev;a.sync=a.sync!==false;if(!a.hist)a.hist=[];a.hist.forEach(h=>{h.before=pad((h.before||[]).map(v=>v==null||v===''?NaN:+v));h.after=pad((h.after||[]).map(v=>v==null||v===''?NaN:+v))});SEEDS().forEach(r=>{if(isFinite(r.M)&&!a.hist.some(h=>h.id==r.id))a.hist.push(r)});return a};
 const N=x=>{const n=parseFloat(String(x).replace(',','.'));return n};
 /* random + model */
 let seed=7;const rn=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},gau=()=>Math.sqrt(-2*Math.log(rn()+1e-12))*Math.cos(6.2831853*rn());
