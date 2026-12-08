@@ -384,7 +384,7 @@ $('#app').addEventListener('click',e=>{const t=e.target,id=t.id,b=t.dataset.v;
  else if(id=='sv'){const c1=$('#a_c').value.trim(),n1=$('#a_n').value.trim();if(!c1||!n1)return;S.cp.push({c:c1,n:n1,k:$('#a_k').value});S.f.prod=c1;adding=0;save_();main()}
  else if(id=='rm'){S.cp=S.cp.filter(x=>x.c!=S.f.prod);S.f.prod='VMV';save_();main()}});
 
-$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo'].includes(tab))return;msg='';adding=0;if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
+$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;msg='';adding=0;if(tab=='adv'){const hs=(S.adv||{}).hist;S.adv=hs?{hist:hs}:{}}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
 const SFT=SFC.t,pill=p=>p=='Y'?'<span class="pl y">Y</span>':p=='N'?'<span class="pl n">N</span>':p;
 const sfRg=s=>{if(s==null||s===''||s===0||s==='0')return null;s=String(s).trim();if(/max/i.test(s)){const m=parseFloat(s.replace(/max/i,'').replace(',',''));return isFinite(m)?{max:m}:null}
  const p=s.split('-');if(p.length<2)return null;const lo=parseFloat(p[0]),hi=parseFloat(p[1]);return isFinite(lo)&&isFinite(hi)?{lo,hi}:null};
@@ -517,7 +517,7 @@ function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')
   +(sb&&onS&&!slt.includes(sb.id)?`<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(sb.batch)}</small></div><i data-sdetach="1" title="Start a new SFC log">✕</i></span>`:'')}else if(eo){const cb=eoCurRec();sub.innerHTML=[['eo','Pacific Sunrise'],['elogs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab.startsWith('el:')?'':`<button class="svb" data-esv="1">Save</button>`)
   +`<span class="sp"></span>`+eoLt.map(id=>{const l=eoLogs().find(x=>x.id==id);return l?`<button data-t="el:${id}" class="${tab=='el:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-elx="${id}">✕</i></button>`:''}).join('')+(cb&&!eoLt.includes(cb.id)?`<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(cb.batch)}</small></div><i data-edet="1" title="Start a new batch">✕</i></span>`:'')}
- $('#mn').classList.toggle('act',tab=='tank'||tab=='den'||tab=='guide');$('#mm').classList.remove('on');$('#rs').disabled=!['po','sfc','tank','den','eo'].includes(tab)}
+ $('#mn').classList.toggle('act',tab=='tank'||tab=='den'||tab=='guide');$('#mm').classList.remove('on');$('#rs').disabled=!['po','sfc','tank','den','eo','adv'].includes(tab)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 const snapshot=()=>{const f=clone(Object.assign({},D,S.f)),p=pr(f.prod);return{bl:S.bl=='c'?'c':'r',f,c:clone(S.c),p:{c:p.c,n:p.n,k:p.k},mo:clone(S.mo||{})}};
 const refresh=()=>{if(tab=='po')main();else if(tab=='logs')logsMain()};
