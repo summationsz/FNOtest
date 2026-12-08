@@ -197,7 +197,7 @@ try{const j=JSON.parse(localStorage.getItem('ism4'));if(j)S=Object.assign(S,j);e
 const save_=()=>{try{localStorage.setItem('ism4',JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const prods=()=>[...PRODUCTS,...S.cp],pr=c=>prods().find(p=>p.c==c)||PRODUCTS[0];
-const TABS=[['po','ICF Sounding Calculator'],['sfc','SFC Calculator'],['tank','Tank lookup'],['den','Density']];
+const TABS=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['tank','Tank lookup'],['den','Density']];
 const sl=(id,l,o,val)=>`<label>${l}<div class="i s"><select id="${id}">${o.map(x=>{const a=Array.isArray(x)?x:[x,x];return `<option value="${esc(a[0])}"${a[0]==val?' selected':''}>${esc(a[1])}</option>`}).join('')}</select></div></label>`;
 const nf=(id,l,u,val,txt,ph)=>`<label>${l}<div class="i"><input id="${id}" type="text" ${txt?'':'inputmode="decimal"'} placeholder="${ph||''}" value="${esc(val)}"><span>${u||''}</span></div></label>`;
 const num=x=>parseFloat(String(x).replace(',','.'));
@@ -384,7 +384,7 @@ $('#app').addEventListener('click',e=>{const t=e.target,id=t.id,b=t.dataset.v;
  else if(id=='sv'){const c1=$('#a_c').value.trim(),n1=$('#a_n').value.trim();if(!c1||!n1)return;S.cp.push({c:c1,n:n1,k:$('#a_k').value});S.f.prod=c1;adding=0;save_();main()}
  else if(id=='rm'){S.cp=S.cp.filter(x=>x.c!=S.f.prod);S.f.prod='VMV';save_();main()}});
 
-$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;msg='';adding=0;if(tab=='adv'){const hs=(S.adv||{}).hist;S.adv=hs?{hist:hs}:{}}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
+$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
 const SFT=SFC.t,pill=p=>p=='Y'?'<span class="pl y">Y</span>':p=='N'?'<span class="pl n">N</span>':p;
 const sfRg=s=>{if(s==null||s===''||s===0||s==='0')return null;s=String(s).trim();if(/max/i.test(s)){const m=parseFloat(s.replace(/max/i,'').replace(',',''));return isFinite(m)?{max:m}:null}
  const p=s.split('-');if(p.length<2)return null;const lo=parseFloat(p[0]),hi=parseFloat(p[1]);return isFinite(lo)&&isFinite(hi)?{lo,hi}:null};
@@ -509,7 +509,7 @@ function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')
  $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism&&!eo);
  if(ism){const cb=curRec(),sb=sfcCurRec(),onI=tab=='po'||tab=='logs'||tab.startsWith('lg:'),onS=tab=='sfc'||tab=='slogs'||tab.startsWith('sl:');
-  sub.innerHTML=[['po','ICF Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ICF Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
+  sub.innerHTML=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ICF Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab=='po'?`<button class="svb" data-sv="1">Save</button>`:tab=='sfc'?`<button class="svb" data-ssv="1">Save</button>`:'')
   +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')
   +slt.map(id=>{const l=slogs().find(x=>x.id==id);return l?`<button data-t="sl:${id}" class="${tab=='sl:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-slx="${id}">✕</i></button>`:''}).join('')
