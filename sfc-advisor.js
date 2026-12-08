@@ -4,26 +4,25 @@
 /*CSS*/
 (function(){if(document.getElementById('av_css'))return;const st=document.createElement('style');st.id='av_css';st.textContent=`
 html body .w:has(.avroot){max-width:1320px}
-.avopt{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0 4px;cursor:pointer}
+.avopt{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0 2px;cursor:pointer}
 .avopt:hover,.avopt.sel{border-color:var(--acc)}
-.avh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.avn{font:700 18px Barlow,sans-serif;min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
-.avc{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:220px}
-.avchip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font:500 17px Barlow,sans-serif;white-space:nowrap}
+.avh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.avn{font:700 16px Barlow,sans-serif;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.avc{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:200px}
+.avchip{padding:3px 12px;border-radius:999px;border:1px solid var(--line);font:500 16px Barlow,sans-serif;white-space:nowrap}
 .avchip b{font-weight:700}
-.avb{display:flex;gap:20px;flex-wrap:wrap;font:600 16px Barlow,sans-serif}
-.avfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 24px;margin-top:18px}
-.avfl,.avl span{font:600 12px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.avfv{font:700 19px Barlow,sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
-.avl{margin-top:16px;font:500 16px/1.55 Barlow,sans-serif}
-.avl span{display:block;margin-bottom:2px}
-.avs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:18px}
-.avsc{border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center}
+.avb{display:flex;gap:16px;flex-wrap:wrap;font:600 15px Barlow,sans-serif}
+.avfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 20px;margin-top:10px}
+.avfl,.avl span{font:600 11px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.avfv{font:700 17px Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.avl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 24px;margin-top:10px}
+.avl{font:500 15px/1.35 Barlow,sans-serif}
+.avl span{display:block}
+.avs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin-top:10px}
+.avsc{border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center;line-height:1.15}
 .avsc.bad{border-color:#ff6b6b}.avsc.bad .avsv{color:#ff6b6b}
-.avst{font:600 12px Barlow,sans-serif;color:var(--mut)}
-.avsv{font:700 21px Barlow,sans-serif;font-variant-numeric:tabular-nums}
-.avsw{font:500 11px Barlow,sans-serif;color:var(--mut)}
-.avtip{margin-top:12px;font:500 12px Barlow,sans-serif;color:var(--mut)}
+.avst,.avsw{font:500 11px Barlow,sans-serif;color:var(--mut)}
+.avsv{font:700 18px Barlow,sans-serif;font-variant-numeric:tabular-nums}
 .avdet{margin:0 0 10px}
 .avbase{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
 `;document.head.appendChild(st)})();
@@ -251,8 +250,8 @@ function sectHtml(R,key,E,a){const ffa=N(a.ffa),ffm=isFinite(N(a.ffm))?N(a.ffm):
   chips=c.g.map((g,x)=>g>0?`<span class="avchip"><b>${esc(R.use[x].n)}${CAL.nrec[R.use[x].n]?'':'*'}</b> &nbsp;${f0(g)} kg</span>`:'').join('');
   return `<div class="avopt" data-av="${key}:${i}"><div class="avh"><div class="avn">${i+1}</div><div class="avc">${chips}</div><div class="avb"><span style="color:${okc}"><b>${c.ok}/${R.nt}</b> temps OK</span><span style="color:${c.P>=R.REQ?'var(--okc)':'#ff6b6b'}">P(all pass) <b>${Math.round(c.P*100)}%</b></span></div></div>`
   +`<div class="avfg">${fact('Total added',f0(c.tot)+' kg')}${anyLeft?fact('Move out first',c.left>1?f0(c.left)+' kg':'none'):''}${fact('New batch',f0(Nw)+' kg')}${isFinite(T0v)?fact('Target final sounding',fsTxt(c)):''}${hasEm?fact('DMG / P6191',(c.tot/EMF*0.008).toFixed(1)+' / '+(c.tot/EMF*0.002).toFixed(1)+' kg'):''}${isFinite(ffa)?fact('FFA after',fa.toFixed(4)+(fa>ffm+1e-12?' ✗':' ✓'),fa>ffm+1e-12?'#ff6b6b':'var(--okc)'):''}${fact('Expected temps OK',c.E.toFixed(1)+' of '+R.nt)}</div>`
-  +`<div class="avl"><span>Added to the batch</span>${esc(bt.add)}</div>${baseOf(a)?`<div class="avl"><span>Blend after correction</span>${esc(bt.fin)}</div>`:''}`
-  +`<div class="avs">${cols.map(j=>`<div class="avsc${okAt(c.m[j],E.rg[j],tol)?'':' bad'}"><div class="avst">${TL[j]}°C</div><div class="avsv">${c.m[j].toFixed(1)}</div><div class="avsw">${rgTxt(E.rg[j])}</div></div>`).join('')}</div><div class="avtip">Click for the mixing steps and the blend math</div></div><div class="avdet" id="av_d${key}_${i}"></div>`}).join('')+tail}
+  +`<div class="avl2"><div class="avl"><span>Added to the batch</span>${esc(bt.add)}</div>${baseOf(a)?`<div class="avl"><span>Blend after correction</span>${esc(bt.fin)}</div>`:''}</div>`
+  +`<div class="avs">${cols.map(j=>`<div class="avsc${okAt(c.m[j],E.rg[j],tol)?'':' bad'}"><div class="avst">${TL[j]}°C</div><div class="avsv">${c.m[j].toFixed(1)}</div><div class="avsw">${rgTxt(E.rg[j])}</div></div>`).join('')}</div></div><div class="avdet" id="av_d${key}_${i}"></div>`}).join('')+tail}
 function run_(){const a=ad(),E=eff(a),R18=recommend(a,E,{cap:18000,auto:true,key:'18'}),R100=recommend(a,E,{cap:100000,auto:false,key:'100'}),R=R100;LAST={a,E,R,RS:{'18':R18,'100':R100}};const ffa=N(a.ffa),hasEm=R.EMF<1,any=R18.res.length||R100.res.length;
  $('#av_m').textContent=any?`Two ways to correct this batch: A keeps it in an 18 MT tank (moving some out first if needed), B uses the 100 MT tank. Click an option for the mixing steps. ${hasEm?'DMG and P6191 are added at 0.8% and 0.2% of the added mass. ':''}${isFinite(ffa)?'FFA after assumes the added oils carry about 0% FFA (dilution only).':''}`:'';
  $('#av_adv').innerHTML=R.adv?'<b>Direction (which way each failed temp must move):</b><br>'+R.adv:'';{const an=$('#av_an');if(an)an.innerHTML=anHtml(a,E,R)}
