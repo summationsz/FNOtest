@@ -528,7 +528,12 @@ function markAdv(){if(typeof tab=='undefined'||tab!='adv')return;const root=docu
   const w=el.closest('.i')||el;if(w.classList.contains('ro'))return;let skip=false;const m=/^av_s(\d+)$/.exec(id);if(m&&rg){const j=TL.findIndex(t=>String(t)==m[1]);if(j>=0&&rg.some(Boolean)&&!rg[j])skip=true}
   if(skip){w.classList.remove('need','done');return}
   const e0=!String(el.value==null?'':el.value).trim();w.classList.toggle('need',e0);w.classList.toggle('done',!e0)})}
-{const _al=applyLocks;applyLocks=function(){const r=_al.apply(this,arguments);try{markAdv()}catch(e){}return r}}
+/* a loaded saved log makes the advisor view-only until Edit (top right) is pressed, same as the ISM and SFC calculators */
+function advLock(){if(typeof tab=='undefined'||tab!='adv')return;const root=document.getElementById('av_pg_adv');if(!root)return;const old=document.getElementById('av_lockn');if(old)old.remove();
+ let on=false;try{on=!!((S.lock&&S.cur&&curRec())||(S.slock&&S.scur&&sfcCurRec()))}catch(e){}if(!on)return;let filled=false;try{const E=eff(ad());filled=isFinite(E.M)||E.vals.some(isFinite)}catch(e){}if(!filled)return;
+ root.insertAdjacentHTML('afterbegin','<div class="sub" id="av_lockn" style="margin:0 0 8px">Viewing a saved log. Press Edit (top right) to change it. Edit unlocks the ISM Sounding Calculator, SFC Calculator and SFC Correction Advisor.</div>');
+ root.querySelectorAll('input,select').forEach(x=>{if(x.id=='av_top'||x.id=='av_ord')return;x.disabled=true});root.querySelectorAll('[data-avsave],#av_basereset').forEach(x=>{x.disabled=true})}
+{const _al=applyLocks;applyLocks=function(){const r=_al.apply(this,arguments);try{markAdv()}catch(e){}try{advLock()}catch(e){}return r}}
 document.addEventListener('input',()=>{try{markAdv()}catch(e){}});document.addEventListener('change',()=>{try{markAdv()}catch(e){}});document.addEventListener('paste',()=>setTimeout(()=>{try{markAdv()}catch(e){}},60));
 try{new MutationObserver(()=>{try{markAdv()}catch(e){}}).observe($('#app'),{childList:true,subtree:true})}catch(e){}
 window.advReset=function(){const o=S.adv||{},k={tol:o.tol,me:o.me,ffm:o.ffm};S.adv=undefined;const a=ad();Object.keys(k).forEach(x=>{if(k[x]!==undefined)a[x]=k[x]});save_()};
