@@ -514,7 +514,7 @@ function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')
  $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism&&!eo);
  if(ism){const cb=curRec(),sb=sfcCurRec(),onI=tab=='po'||tab=='logs'||tab.startsWith('lg:'),onS=tab=='sfc'||tab=='slogs'||tab.startsWith('sl:');
-  sub.innerHTML=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ICF Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
+  sub.innerHTML=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ISM Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab=='po'?`<button class="svb" data-sv="1">Save</button>`:tab=='sfc'?`<button class="svb" data-ssv="1">Save</button>`:'')
   +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')
   +slt.map(id=>{const l=slogs().find(x=>x.id==id);return l?`<button data-t="sl:${id}" class="${tab=='sl:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-slx="${id}">✕</i></button>`:''}).join('')
@@ -526,10 +526,17 @@ function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 const snapshot=()=>{const f=clone(Object.assign({},D,S.f)),p=pr(f.prod);return{bl:S.bl=='c'?'c':'r',f,c:clone(S.c),p:{c:p.c,n:p.n,k:p.k},mo:clone(S.mo||{})}};
 const refresh=()=>{if(tab=='po')main();else if(tab=='logs')logsMain()};
-function doSave(batch){const now=new Date().toISOString(),sn=snapshot();let rec=curRec();
+function doSave0(batch,link){const now=new Date().toISOString(),sn=snapshot();let rec=curRec();
  if(rec)Object.assign(rec,sn,{upd:now});else{rec=Object.assign({id:'L'+Date.now().toString(36),batch,at:now},sn);logs().push(rec);S.cur=rec.id}
  rec.prod=rec.bl=='c'?(((rec.c||{}).prod||'').trim()||'Custom blend'):rec.p.c+' — '+rec.p.n;rec.mt=rec.bl=='c'?(rec.c||{}).mt:rec.f.mt;
- shareSet('logs',rec);save_();toast('Saved '+rec.batch);navR();refresh()}
+ let ls='';if(link){try{rec.adv=window.advLinkSave?window.advLinkSave(rec):null}catch(er){rec.adv=null}if(rec.adv)ls=rec.adv.status=='saved'?' and linked to the SFC Correction Advisor':' and linked (waiting for the correction results)'}
+ shareSet('logs',rec);save_();toast('Saved '+rec.batch+ls);navR();refresh()}
+let lkBatch;
+function askLink(batch){ovMode='lk';lkBatch=batch;const rc=curRec(),on=!!(rc&&rc.adv&&rc.adv.linked);
+ $('#ov').innerHTML=`<div class="dlg"><h3>Save to Logs</h3><div class="px" style="padding:6px 0">${esc(batch||(rc?rc.batch:''))}</div><label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="lk_cb" style="width:auto"${on?' checked':''}>Link SFC Correction Advisor</label><div class="sub" style="margin:0 0 12px">If ticked, the advisor's batch record (production data, SFC values and the correction done) is also saved to the advisor's History. If not, only this log is saved.</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button class="go" id="lk_ok">Save</button></div></div>`;$('#ov').classList.add('on')}
+function doSave(batch){askLink(batch)}
+document.addEventListener('click',e=>{const b=e.target.closest?e.target.closest('#lk_ok'):null;if(!b)return;const cb=document.getElementById('lk_cb'),lk=!!(cb&&cb.checked),bt=lkBatch;bnClose();doSave0(bt,lk)});
+
 const bnErr=(suf,kind)=>{suf=String(suf).trim();const full=(kind=='eo'?eoPre():ismPre())+suf;return !suf?'Type the batch number first.':(kind=='eo'?eoLogs():logs()).some(l=>l.batch.toLowerCase()==full.toLowerCase())?full+' is already saved. Use another number, or open it from Logs.':''};
 function askBatch(suf,err){bnKind='';ovMode='bn';bnPre=ismPre();
  $('#ov').innerHTML=`<div class="dlg"><h3>Save to Logs</h3><div class="sub">Type the batch number for this manufacturing order.</div><div class="i" style="margin:12px 0 6px"><div class="px">${bnPre}</div><input id="bn_in" type="text" placeholder="152" autocomplete="off" value="${esc(suf||'')}"></div><div class="sub" id="bn_pv" style="margin:0 0 8px">${esc(bnPre+(suf||''))}</div><div class="warn" id="bn_er" style="display:${err?'block':'none'}">${esc(err||'')}</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button class="go" id="bn_ok">Save</button></div></div>`;
@@ -574,7 +581,7 @@ function askDel(id,kind){const rec=(kind=='eo'?eoLogs():kind=='sfc'?slogs():logs
  $('#ov').innerHTML=`<div class="dlg"><h3>Delete log</h3><div class="sub" style="color:var(--ink)">Are you sure you want to delete this file?</div><div class="px" style="padding:10px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 10px">This cannot be undone.</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button class="dng" id="dl_ok">Delete</button></div></div>`;$('#ov').classList.add('on')}
 function delLog(id){shareDel('logs',id);S.logs=logs().filter(x=>x.id!=id);lt=lt.filter(x=>x!=id);if(S.cur==id)S.cur=null;save_();if(tab=='lg:'+id)tab='logs';main();toast('Log deleted')}
 function loadLog(id){const rec=logs().find(x=>x.id==id);if(!rec)return;if(rec.p&&!prods().some(x=>x.c==rec.p.c))S.cp.push({...rec.p});
- S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.mo=clone(rec.mo)||{};S.cur=rec.id;S.lock=true;tab='po';save_();main();toast('Loaded '+rec.batch)}
+ S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.mo=clone(rec.mo)||{};S.cur=rec.id;S.lock=true;try{if(rec.adv&&rec.adv.state){S.adv=clone(rec.adv.state)}else if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('Loaded '+rec.batch)}
 /* a loaded saved log is view-only until Edit is pressed */
 function applyLock(){const app=$('#app');if(app&&tab=='sfc'&&S.scur&&S.slock&&sfcCurRec()){if(!document.getElementById('lockn'))app.insertAdjacentHTML('afterbegin','<div class="sub" id="lockn" style="margin:0 0 8px">Viewing saved SFC log '+esc(sfcCurRec().batch)+'. Press Edit (top right) to change it.</div>');app.querySelectorAll('input,select').forEach(x=>{x.disabled=true});return}
  if(!app||tab!='po'||!S.cur||!S.lock||!curRec())return;if(!document.getElementById('lockn'))app.insertAdjacentHTML('afterbegin','<div class="sub" id="lockn" style="margin:0 0 8px">Viewing saved log '+esc(curRec().batch)+'. Press Edit (top right) to change it.</div>');
