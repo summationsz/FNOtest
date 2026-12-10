@@ -390,9 +390,10 @@ $('#app').addEventListener('click',e=>{const t=e.target,id=t.id,b=t.dataset.v;
  else if(id=='sv'){const c1=$('#a_c').value.trim(),n1=$('#a_n').value.trim();if(!c1||!n1)return;S.cp.push({c:c1,n:n1,k:$('#a_k').value});S.f.prod=c1;adding=0;save_();main()}
  else if(id=='rm'){S.cp=S.cp.filter(x=>x.c!=S.f.prod);S.f.prod='VMV';save_();main()}});
 
-$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null;S.lock=false;S.mo={}}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null;S.slock=false}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
+const rsDo=()=>{msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null;S.lock=false;S.mo={}}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null;S.slock=false}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
+$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;if((tab=='po'||tab=='adv')&&curRec()){askSaveFirst('ism',rsDo);return}if(tab=='sfc'&&sfcCurRec()){askSaveFirst('sfc',rsDo);return}rsDo()};
 const SFT=SFC.t,pill=p=>p=='Y'?'<span class="pl y">Y</span>':p=='N'?'<span class="pl n">N</span>':p;
-const sfRg=s=>{if(s==null||s===''||s===0||s==='0')return null;s=String(s).trim();if(/max/i.test(s)){const m=parseFloat(s.replace(/max/i,'').replace(',',''));return isFinite(m)?{max:m}:null}
+const sfRg=s=>{if(s==null||s==='')return null;if(s===0||s==='0')return{lo:0,hi:0};s=String(s).trim();if(/max/i.test(s)){const m=parseFloat(s.replace(/max/i,'').replace(',',''));return isFinite(m)?{max:m}:null}
  const p=s.split('-');if(p.length<2)return null;const lo=parseFloat(p[0]),hi=parseFloat(p[1]);return isFinite(lo)&&isFinite(hi)?{lo,hi}:null};
 const sfcS=()=>{const s=S.sfc=S.sfc||{};s.n=s.n||1;s.s=s.s||[];for(let i=0;i<6;i++)if(!s.s[i])s.s[i]=SFC.p[0].c;s.v=s.v||{};s.cn=s.cn||[];return s};
 const sfProd=(s,si)=>s.s[si]=='Custom'?{c:(s.cn&&s.cn[si])||'Custom',type:'Custom',r:{}}:SFC.p.find(x=>x.c==s.s[si])||SFC.p[0];
@@ -540,6 +541,7 @@ function doSave0(batch,link){const now=new Date().toISOString(),sn=snapshot();le
  if(rec)Object.assign(rec,sn,{upd:now});else{rec=Object.assign({id:'L'+Date.now().toString(36),batch,at:now},sn);logs().push(rec);S.cur=rec.id}
  rec.prod=rec.bl=='c'?(((rec.c||{}).prod||'').trim()||'Custom blend'):rec.p.c+' — '+rec.p.n;rec.mt=rec.bl=='c'?(rec.c||{}).mt:rec.f.mt;
  let ls='';if(link){try{rec.adv=window.advLinkSave?window.advLinkSave(rec):null}catch(er){rec.adv=null}if(rec.adv)ls=rec.adv.status=='saved'?' and linked to the SFC Correction Advisor':' and linked (waiting for the correction results)'}
+ try{const sn=window.advSfcSnap?window.advSfcSnap():null;if(sn){rec.advSfc=sn;if(!ls)ls=' with the advisor SFC data'}}catch(er){}
  if(Object.values((S.sfc&&S.sfc.v)||{}).some(x=>isFinite(num(x)))){rec.sfc=clone(S.sfc);rec.nmr=clone(S.nmr||{})}
  shareSet('logs',rec);save_();toast('Saved '+rec.batch+ls);navR();refresh()}
 let lkBatch;
@@ -593,20 +595,20 @@ function askDel(id,kind){const rec=(kind=='eo'?eoLogs():kind=='sfc'?slogs():logs
  $('#ov').innerHTML=`<div class="dlg"><h3>Delete log</h3><div class="sub" style="color:var(--ink)">Are you sure you want to delete this file?</div><div class="px" style="padding:10px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 10px">This cannot be undone.</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button class="dng" id="dl_ok">Delete</button></div></div>`;$('#ov').classList.add('on')}
 function delLog(id){shareDel('logs',id);S.logs=logs().filter(x=>x.id!=id);lt=lt.filter(x=>x!=id);if(S.cur==id)S.cur=null;save_();if(tab=='lg:'+id)tab='logs';main();toast('Log deleted')}
 function loadLog(id){const rec=logs().find(x=>x.id==id);if(!rec)return;if(rec.p&&!prods().some(x=>x.c==rec.p.c))S.cp.push({...rec.p});
- S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.mo=clone(rec.mo)||{};S.cur=rec.id;S.lock=false;try{if(rec.adv&&rec.adv.state){S.adv=clone(rec.adv.state)}else if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('Loaded '+rec.batch)}
+ S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.mo=clone(rec.mo)||{};S.cur=rec.id;S.lock=false;try{if(rec.adv&&rec.adv.state){S.adv=clone(rec.adv.state)}else{if(window.advReset)advReset();if(rec.advSfc&&window.advLoadSfc)window.advLoadSfc(rec.advSfc)}}catch(er){}tab='po';save_();main();toast('Loaded '+rec.batch)}
 
 /* Load popup: tick where the saved log should be loaded, then every box is filled and stays editable */
 let ldId=null,ldKind='';
 const hasSfc=r=>Object.values((r&&r.sfc&&r.sfc.v)||{}).some(x=>isFinite(num(x)));
 function askLoad(id,kind){const rec=(kind=='sfc'?slogs():logs()).find(x=>x.id==id);if(!rec)return;ldId=id;ldKind=kind;ovMode='ld';
- const has={ism:kind=='ism',sfc:hasSfc(rec),adv:kind=='ism'&&!!(rec.adv&&rec.adv.state)},
+ const has={ism:kind=='ism',sfc:hasSfc(rec),adv:kind=='ism'&&!!((rec.adv&&rec.adv.state)||rec.advSfc)},
  row=(k,t)=>`<label style="display:flex;gap:10px;align-items:center;margin:10px 0;color:var(--ink)${has[k]?'':';opacity:.45'}"><input type="checkbox" class="ld_cb" data-ldk="${k}" style="width:auto" ${has[k]?'checked':'disabled'}><span>${t}</span>${has[k]?'':'<span class="sub" style="margin:0 0 0 auto;font-size:12px">not in this log</span>'}</label>`;
  $('#ov').innerHTML=`<div class="dlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Load in:</h3><button id="bn_cx" title="Close" aria-label="Close" style="background:var(--inp);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;font:700 16px Barlow">✕</button></div><div class="px" style="padding:8px 0 2px">${esc(rec.batch)}</div>${row('ism','ISM Sounding Calculator')}${row('sfc','SFC Calculator')}${row('adv','SFC Correction Advisor')}<div class="sub" style="margin:0 0 12px">Every box is filled in from the log and stays editable.</div><div class="row" style="justify-content:flex-end"><button class="go" id="ld_ok"${has.ism||has.sfc||has.adv?'':' disabled'}>Load</button></div></div>`;$('#ov').classList.add('on')}
 document.addEventListener('change',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('ld_cb')){const b=document.getElementById('ld_ok');if(b)b.disabled=!document.querySelector('.ld_cb:checked')}});
 function doLoad(){if(ldKind=='hist'){doHistLoad();return}const kind=ldKind,rec=(kind=='sfc'?slogs():logs()).find(x=>x.id==ldId);if(!rec)return;const on=k=>{const c=document.querySelector('.ld_cb[data-ldk="'+k+'"]');return !!(c&&c.checked&&!c.disabled)},I=on('ism'),F=on('sfc'),A=on('adv');if(!I&&!F&&!A)return;bnClose();let first='',names=[];
  if(I){if(rec.p&&!prods().some(x=>x.c==rec.p.c))S.cp.push({...rec.p});S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.mo=clone(rec.mo)||{};S.cur=rec.id;S.lock=false;first=first||'po';names.push('ISM Sounding Calculator')}
  if(F){S.sfc=clone(rec.sfc)||{};S.nmr=clone(rec.nmr)||{};S.scur=kind=='sfc'?rec.id:null;S.slock=false;first=first||'sfc';names.push('SFC Calculator')}
- if(A){try{S.adv=clone(rec.adv.state)}catch(er){}first=first||'adv';names.push('SFC Correction Advisor')}
+ if(A){try{if(rec.adv&&rec.adv.state)S.adv=clone(rec.adv.state);else if(rec.advSfc&&window.advLoadSfc){if(window.advReset)advReset();window.advLoadSfc(rec.advSfc)}}catch(er){}first=first||'adv';names.push('SFC Correction Advisor')}
  tab=first;save_();main();toast('Loaded '+rec.batch+' in '+names.join(', '))}
 /* Edit load (History & Analytics): load one history record into the tabs that are ticked */
 function askHistLoad(hid){const h=(S.hlogs||[]).find(x=>x.id==hid);if(!h)return;const lr=h.link?logs().find(x=>x.id==h.link):null;ldId=hid;ldKind='hist';ovMode='ld';
@@ -634,7 +636,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
  if(q('#dl_ok')){const d=delId;bnClose();(delKind=='eo'?eoDelLog:delKind=='sfc'?sfcDelLog:delLog)(d);return}
  if(x=q('[data-lx]')){closeLog(x.dataset.lx);return}
  if(q('[data-unlock]')){S.lock=false;save_();navR();if(tab=='po')main();return}
- if(q('[data-detach]')){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};try{if(window.advReset)advReset()}catch(er){}save_();navR();refresh();return}
+ if(q('[data-detach]')){askSaveFirst('ism',()=>{S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};try{if(window.advReset)advReset()}catch(er){}save_();navR();refresh()});return}
  if(q('[data-sv]')){ismSaveClick();return}
  if(x=q('[data-ld]')){askDel(x.dataset.ld);return}
  if(x=q('[data-lo]')){askLoad(x.dataset.lo,'ism');return}
@@ -772,6 +774,13 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
   if(k=='eo'){S.ecur=null;S.e=Object.assign({},EDEF,S.e,{ref:''});save_();navR();askEBatch('','')}
   else if(k=='sfc'){S.scur=null;save_();navR();askSfcName((sfcS().lk&&sfcS().bc)||String((S.nmr||{}).cal||'').trim(),'')}
   else{S.cur=null;if(S.f)S.f.ref='';if(S.c)S.c.ref='';save_();navR();askBatch()}}},true);
+/* Leaving a file (the X on CURRENT FILE, or Reset): ask first whether to save it */
+let qsNext=null,qsKind='';
+function askSaveFirst(kind,next){const rec=kind=='sfc'?sfcCurRec():curRec();if(!rec){next();return}qsKind=kind;qsNext=next;ovMode='qs';
+ $('#ov').innerHTML=`<div class="dlg"><h3>Save existing logs?</h3><div class="sub" style="color:var(--ink)">This file is open:</div><div class="px" style="padding:8px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 12px">Save your changes to it before you leave it?</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button id="qs_no">No</button><button class="go" id="qs_yes">Yes</button></div></div>`;$('#ov').classList.add('on')}
+document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;const y=q('#qs_yes'),n=q('#qs_no');if(!y&&!n)return;const k=qsKind,nx=qsNext;qsNext=null;bnClose();
+ if(y){try{if(k=='sfc')sfcDoSave();else{const r=curRec();doSave0(r?r.batch:'',!!(r&&r.adv&&r.adv.linked)||tab=='adv')}}catch(er){}}
+ if(nx)nx()},true);
 function ismSaveClick(){if(curRec()){askSaveMode('ism');return}const st=S.bl=='c'?(S.c||{}):(S.f||{}),suf=String(st.ref||'').trim();bnPre=ismPre();const er=bnErr(suf,'');if(!er){doSave(ismPre()+suf);return}askBatch(suf,suf?er:'')}
 
 /* ---------- SFC logs: separate save system, freehand name ---------- */
@@ -803,7 +812,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
  if(q('#sn_ok')){sfcOk();return}
  if(x=q('[data-slx]')){sfcCloseLog(x.dataset.slx);return}
  if(q('[data-sunlock]')){S.slock=false;save_();navR();if(tab=='sfc')main();return}
- if(q('[data-sdetach]')){S.scur=null;S.slock=false;S.sfc={};S.nmr={};save_();navR();if(tab=='sfc')main();return}
+ if(q('[data-sdetach]')){askSaveFirst('sfc',()=>{S.scur=null;S.slock=false;S.sfc={};S.nmr={};save_();navR();if(tab=='sfc')main()});return}
  if(q('[data-ssv]')){sfcSaveClick();return}
  if(x=q('[data-sld]')){askDel(x.dataset.sld,'sfc');return}
  if(x=q('[data-slo]')){askLoad(x.dataset.slo,'sfc');return}
@@ -1042,4 +1051,4 @@ let linked=false;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 shInit().then(()=>{if(linked)toast(SH.state=='live'?'Connected to shared logs.':'Setup link applied, but GitHub could not be reached yet.')});
 applyTheme();main();markReq();gaugeAnim();
-</script><script src="sfc-advisor.js?v=20261210f"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261211a"></script></body></html>
