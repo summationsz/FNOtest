@@ -419,7 +419,9 @@ function nmrView(s,ret){const n=s.n,T=[5,10,15,20,25,30,35,40,45,50],O=(S.nmr=S.
  +r(c('&nbsp;','',X))+r(c('SAMPLE ID','hd'),...T.map(t=>c(t+'°C','hd')))+b+'</table>';
  if(ret)return tb;
  $('#app').innerHTML=`${seg}<div class="card"><div class="paper">${tb}</div><div class="sub">Date is automatic (today). Type the Calibration name directly; it is saved with the log. Sample averages come from the SFC calculator. Press Edit to change any other cell.</div></div>`}
-function sfcMain(){const s=sfcS(),n=s.n;if(s.nv){nmrView(s);return}
+/* "Link with ISM Sounding Calc?": the batch code and Sample 1 oil type follow the ISM file that is open */
+function sfcLinkSync(s){if(!s.lk)return null;const r=curRec();if(!r)return null;s.bc=r.batch;const pc=(r.p&&r.p.c)||'';if(SFC.p.some(p=>p.c==pc))s.s[0]=pc;return r}
+function sfcMain(){const s=sfcS(),n=s.n;if(s.nv){nmrView(s);return}const lkr=sfcLinkSync(s);
  let t=`<div class="sf"><table class="sfc${s.rg?'':' nr'}"><thead><tr><th>Temp</th><th class="ty">Sample type</th><th>Sample name</th><th>Tube name</th><th>SFC result</th><th>Average</th><th>Passed?</th><th class="rgc">Range</th></tr></thead><tbody>`;
  for(let ti=0;ti<8;ti++)for(let si=0;si<n;si++){const p=sfProd(s,si),g=sfcG(s,ti,si);
   for(let u=0;u<3;u++){t+=`<tr class="${u==0?(si==0?'ts':'gs'):''}">`;
@@ -428,10 +430,11 @@ function sfcMain(){const s=sfcS(),n=s.n;if(s.nv){nmrView(s);return}
    t+=`<td class="tb"><span data-sn="${si}">${esc(p.c)}</span>${'ABC'[u]}</td><td><input class="q" id="q_${ti}_${si}_${u}" type="text" inputmode="decimal" enterkeyhint="next" value="${esc(s.v[ti+'_'+si+'_'+u]??'')}"></td>`;
    if(u==0)t+=`<td class="av" rowspan="3" id="av_${ti}_${si}">${g.av}</td><td class="pa" rowspan="3" id="ps_${ti}_${si}">${pill(g.ps)}</td><td class="rg rgc" rowspan="3">${esc(g.rg)}</td>`;
    t+='</tr>'}}
- $('#app').innerHTML=`<div class="seg"><button data-nv="" class="on">SFC calculator</button><button data-nv="1">NMR log sheet</button></div><div class="card"><h3>Sample setup</h3><div style="max-width:420px;margin:0 0 12px"><label>Batch code<div class="i"><input id="f_bc" type="text" autocomplete="off" placeholder="FAD-B#012" value="${esc(s.bc||'')}"></div></label></div><div class="sgw">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}<div class="sg3">${Array.from({length:n},(_,i)=>`<div>${sl('f_s'+i,'Sample '+(i+1)+' · oil type',[...SFC.p.map(p=>p.c),'Custom'],s.s[i])}${s.s[i]=='Custom'?`<div class="i" style="margin-top:6px"><input id="f_c${i}" type="text" placeholder="Type sample name" autocomplete="off" value="${esc(s.cn[i]||'')}"></div>`:''}</div>`).join('')}</div></div></div>
- <div class="card"><h3>SFC results</h3><div class="sub">Type the three tube readings (A, B, C) for each sample. Average, Passed? and Range fill in automatically.</div><div class="sfs" id="sf_sum"></div>${t}</tbody></table></div></div>`;sfcSum()}
+ $('#app').innerHTML=`<div class="seg"><button data-nv="" class="on">SFC calculator</button><button data-nv="1">NMR log sheet</button></div><div class="card"><h3>Sample setup</h3><div style="max-width:420px;margin:0 0 12px"><label>Batch code<div class="i"><input id="f_bc" type="text" autocomplete="off" placeholder="FAD-B#012" value="${esc(s.bc||'')}"${lkr?' readonly':''}></div></label><label style="display:flex;gap:8px;align-items:center;margin:10px 0 0;font-weight:600"><input type="checkbox" id="f_lk" style="width:auto"${s.lk?' checked':''}>Link with ISM Sounding Calc?</label>${s.lk?`<div class="sub" style="margin:4px 0 0">${lkr?'Linked to ISM file '+esc(lkr.batch)+' · '+esc((lkr.p&&lkr.p.c)||'')+'. Batch code and Sample 1 follow it.':'No ISM file is open yet. Save the ISM Sounding Calc to a log and this will follow it.'}</div>`:''}</div><div class="sgw">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}<div class="sg3">${Array.from({length:n},(_,i)=>`<div>${sl('f_s'+i,'Sample '+(i+1)+' · oil type',[...SFC.p.map(p=>p.c),'Custom'],s.s[i])}${s.s[i]=='Custom'?`<div class="i" style="margin-top:6px"><input id="f_c${i}" type="text" placeholder="Type sample name" autocomplete="off" value="${esc(s.cn[i]||'')}"></div>`:''}</div>`).join('')}</div></div></div>
+ <div class="card"><h3>SFC results</h3><div class="sub">Type the three tube readings (A, B, C) for each sample. Average, Passed? and Range fill in automatically.</div><div class="sfs" id="sf_sum"></div>${t}</tbody></table></div></div>`;sfcSum();if(lkr){const x=$('#f_s0');if(x)x.disabled=true}}
 function sfcIn(e){const id=e.target.id||'',s=sfcS();
  if(id=='f_bc'){s.bc=e.target.value;save_()}
+ else if(id=='f_lk'){s.lk=e.target.checked;save_();sfcMain()}
  else if(id=='f_n'){s.n=+e.target.value;save_();sfcMain()}
  else if(/^f_s\d$/.test(id)){s.s[+id[3]]=e.target.value;save_();sfcMain();if(e.target.value=='Custom'){const c=$('#f_c'+id[3]);if(c)c.focus()}}
  else if(/^f_c\d$/.test(id)){const i=+id[3];s.cn[i]=e.target.value;save_();document.querySelectorAll('[data-sn="'+i+'"]').forEach(x=>x.textContent=sfProd(s,i).c)}
@@ -767,7 +770,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
  if(q('#sm_up')){const k=smKind;bnClose();k=='eo'?eoDoSave():k=='sfc'?sfcDoSave():doSave();return}
  if(q('#sm_new')){const k=smKind;bnClose();
   if(k=='eo'){S.ecur=null;S.e=Object.assign({},EDEF,S.e,{ref:''});save_();navR();askEBatch('','')}
-  else if(k=='sfc'){S.scur=null;save_();navR();askSfcName(String((S.nmr||{}).cal||'').trim(),'')}
+  else if(k=='sfc'){S.scur=null;save_();navR();askSfcName((sfcS().lk&&sfcS().bc)||String((S.nmr||{}).cal||'').trim(),'')}
   else{S.cur=null;if(S.f)S.f.ref='';if(S.c)S.c.ref='';save_();navR();askBatch()}}},true);
 function ismSaveClick(){if(curRec()){askSaveMode('ism');return}const st=S.bl=='c'?(S.c||{}):(S.f||{}),suf=String(st.ref||'').trim();bnPre=ismPre();const er=bnErr(suf,'');if(!er){doSave(ismPre()+suf);return}askBatch(suf,suf?er:'')}
 
@@ -777,7 +780,7 @@ function askSfcName(pre,err){ovMode='sn';
  $('#ov').classList.add('on');setTimeout(()=>{const i=$('#sn_in');if(i&&i.focus){i.focus();try{i.select()}catch(_){}}},30)}
 function sfcOk(){const name=($('#sn_in').value||'').trim(),er=!name?'Type a name first.':slogs().some(l=>l.batch.toLowerCase()==name.toLowerCase())?name+' is already saved. Use another name, or open it from SFC Logs.':'';
  if(er){const b=$('#sn_er');b.textContent=er;b.style.display='block';return}bnClose();sfcDoSave(name)}
-function sfcSaveClick(){if(sfcCurRec()){askSaveMode('sfc');return}askSfcName(String((S.nmr||{}).cal||'').trim(),'')}
+function sfcSaveClick(){if(sfcCurRec()){askSaveMode('sfc');return}askSfcName((sfcS().lk&&sfcS().bc)||String((S.nmr||{}).cal||'').trim(),'')}
 function sfcDoSave(name){const now=new Date().toISOString(),s=sfcS(),sn={sfc:clone(S.sfc||{}),nmr:clone(S.nmr||{})};let rec=sfcCurRec();
  if(rec)Object.assign(rec,sn,{upd:now});else{rec=Object.assign({id:'S'+Date.now().toString(36),batch:name,at:now},sn);slogs().push(rec);S.scur=rec.id}
  rec.prod=Array.from({length:s.n},(_,i)=>sfProd(s,i).c).join(', ');
@@ -1039,4 +1042,4 @@ let linked=false;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 shInit().then(()=>{if(linked)toast(SH.state=='live'?'Connected to shared logs.':'Setup link applied, but GitHub could not be reached yet.')});
 applyTheme();main();markReq();gaugeAnim();
-</script><script src="sfc-advisor.js?v=20261210e"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261210f"></script></body></html>
