@@ -47,6 +47,9 @@ const DT={'SF PST':50,'LF PST':50,'RBD PO':50,'CNO':30,'EO SF POL':34,'RBD POL':
 const ext=p=>{const a=p[6],b=p[5],e=a>0.3&&b>0.3?a*(a/b):a*0.5;return p.concat([Math.max(0,Math.round(e*10)/10)])};
 const pad=a=>a.concat(Array(NT).fill(NaN)).slice(0,NT);
 const mkRec=(id,prod,M,sb,st,oils,bef,aft)=>{if(!isFinite(M)){try{M=Math.round(vol('T-002',sb)*dens('RBDPO',st))}catch(e){M=NaN}}return{id:'seed-'+slug(id),name:id,prod,M,before:pad(bef),oils,after:pad(aft),seed:1,src:'training',ts:0}};
+const NOTE_B009='logbook VMV B#009: IS 262.5 @65; SF PST 10751 + CHANGE OVER 5249 (total 16000 kg); FS 392.4 @58; correction +POL 1.5R 2844 kg @52C; previous tank 58C 16 MT (used FS); FS after 461.4 @52; total now 18844 kg',
+ NOTE_B018='logbook VSH003 B#018: IS 149 @55; SF PST 6274 @55 + CHANGE OVER 9748 @49 (total 16022 kg); FS 390.3 @49; correction +SF PST 2300 kg @55C; previous tank 49C 16 MT (used FS); FS after 447.8 @50; total now 18322 kg',
+ NOTE_B006='logbook VMV B#006: IS 252.4 @66; SF PST 10340 @66 + POL 1.5R 5660 @30 (total 16000 kg); FS 391 @53; correction +SF PST 1000 kg @55C; previous tank 53C 16 MT (used FS); FS after 415.9 @53.1 (calculated here, not in the logbook); total now 17000 kg. The 10C value after (59.5) looks like a typo: please check the logbook';
 const SEEDS0=()=>[
  mkRec('OLX#086','OLX005-04TM',12573,0,0,{'LF PST':3392},[44.6,33.3,20.1,9.9,5.1,1.3,0.2],[53.4,44.8,32.8,19.2,11.5,5.7,1.2]),
  mkRec('OLX B#046','OLX005-04TM',NaN,390.3,56,{'RBD PO':1000},[50.7,40.2,28.6,16.4,9.4,4.5,0.4],[51.9,42.7,31.4,19.2,11.5,6.2,1.6]),
@@ -54,15 +57,21 @@ const SEEDS0=()=>[
  mkRec('VSH003 corr 2','VSH003-01',NaN,339.2,52,{'LF PST':2049},[62.4,53.9,42.3,27.9,15.7,9.0,3.0],[64.8,55.0,43.8,28.4,17.6,10.4,4.1]),
  mkRec('OLX#68','OLX005-04TM',16100,0,0,{'RBD POL':2079},[63.9,52.0,39.8,26.1,15.1,9.1,3.5],[59.9,49.7,37.4,23.7,14.1,7.6,2.4]),
  mkRec('VMV001 B#008 corr 1','VMV001-08',16000,0,0,{'SF PST':1915},[64.6,57.4,47.3,33.0,21.9,12.7,6.7],[66.1,58.7,48.9,34.6,23.6,14.6,8.2,4.6]),
- mkRec('VMV 001 B#008 corr SF PST 1000','VMV001-08',16002,0,0,{'SF PST':1000},[63.8,53.9,47.7,34.6,24.0,15.2,8.4,4.5],[59.5,54.2,47.9,35.1,24.4,15.8,8.9,5.2]),
+ Object.assign(mkRec('VMV 001 B#008 corr SF PST 1000','VMV001-08',16000,0,0,{'SF PST':1000},[63.8,53.9,47.7,34.6,24.0,15.2,8.4,4.5],[59.5,54.2,47.9,35.1,24.4,15.8,8.9,5.2]),{oilT:55,note:NOTE_B006}),
  mkRec('VMV B#12','VMV003-01TM',15729,0,0,{'RBD POL':2071},[70.1,64.1,55.1,42.1,30.4,20.3,14.4,8.7],[67.8,60.8,51.2,37.5,26.1,16.9,10.9,5.9]),
- Object.assign(mkRec('EFX-B#014','EFX004-04TM',16000,0,0,{'RBD POL':1980},[65.1,49.7,31.0,20.7,15.0,9.0,7.0],[60.8,44.9,28.0,18.2,12.7,6.8,4.9]),{oilT:34,note:'IS 189.1 @52; LF PST 7910, POL 1.5R 2230, CNO 5600, DMG 128, P6191 32 (total 16 MT); after DMG & P6191 192.3 @55; FS 387.8 @42; oil temps POL 1.5R 32, CNO 28; correction +POL 1.5R 1980 kg @34C; previous tank 46C 16 MT; FS after 438.1 @45'})];
+ Object.assign(mkRec('EFX-B#014','EFX004-04TM',16000,0,0,{'RBD POL':1980},[65.1,49.7,31.0,20.7,15.0,9.0,7.0],[60.8,44.9,28.0,18.2,12.7,6.8,4.9]),{oilT:34,note:'IS 189.1 @52; LF PST 7910, POL 1.5R 2230, CNO 5600, DMG 128, P6191 32 (total 16 MT); after DMG & P6191 192.3 @55; FS 387.8 @42; oil temps POL 1.5R 32, CNO 28; correction +POL 1.5R 1980 kg @34C; previous tank 46C 16 MT; FS after 438.1 @45'}),
+ Object.assign(mkRec('VMV B#009','VMV003-01TM',16000,0,0,{'RBD POL':2844},[67.7,61.2,53.4,42.0,29.1,20.7,13.9,8.7],[64.5,56.8,46.9,34.6,22.9,15.5,9.1,4.9]),{oilT:52,note:NOTE_B009}),
+ Object.assign(mkRec('VSH-B#018','VSH003-01',16022,0,0,{'SF PST':2300},[58.0,49.3,37.6,25.6,15.6,8.1,2.8],[58.3,52.0,41.3,27.6,18.1,10.5,4.6]),{oilT:55,note:NOTE_B018})];
 const slug=x=>String(x||'').trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const SEEDS=()=>SEEDS0().map((r,i)=>(r.ord=i,r));
 const HL=()=>S.hlogs=S.hlogs||[];
 const ad=()=>{const a=S.adv=S.adv||{};if(a.tol===undefined)Object.assign(a,{tol:'0.2',cap:'100000',v2:1,me:'1.5',ffa:'',ffm:'0.005',sample:0,prod:'',tank:'100',sb:'',st:'',M:'',pn:'',ov:{},ob:'min',sz:'0',mn:'3',dp:'0.1',mxp:'35',lv:'',kmin:'40',v3:1,v4:1,v5:1,req:'95',k:'0.256',mk:'50',stp:'10',learn:true,ot:{}});if(!a.v2){a.v2=1;a.tank='100';a.cap='100000'}if(!a.v3){a.v3=1;a.mn='3';a.dp=a.dp||'0.1'}if(!a.v4){a.v4=1;a.sync=true;a.mxp='35';a.lv=a.lv||''}if(!a.v5){a.v5=1;a.kmin=a.kmin||'40'}if(!a.v6){a.v6=1;a.runs='1000';a.ord='eff'}a.prev=!!a.prev;a.sync=a.sync!==false;{const d=Object.getOwnPropertyDescriptor(a,'hist');if(d&&Array.isArray(d.value)){const old=d.value;delete a.hist;old.forEach(h=>{const nm=h.name||h.id;if(!HL().some(x=>(x.name||x.id)==nm))HL().push(Object.assign({},h,{name:nm,id:(h.seed?'seed-':'u-')+slug(nm)+(h.seed?'':'-'+Date.now().toString(36)),src:h.seed?'training':'practical'}))})}
  if(!Object.getOwnPropertyDescriptor(a,'hist'))Object.defineProperty(a,'hist',{get:HL,set:v=>{S.hlogs=v},enumerable:false,configurable:true})}
  const gone=S.hgone=S.hgone||[],sd=SEEDS();HL().forEach(h=>{if(!h.name)h.name=h.id;h.oils=h.oils||{};h.before=pad((h.before||[]).map(v=>v==null||v===''?NaN:+v));h.after=pad((h.after||[]).map(v=>v==null||v===''?NaN:+v));if(h.ord===undefined){const q=sd.find(x=>x.name==h.name);if(q)h.ord=q.ord}});
+ HL().forEach(h=>{const nm=h.name||h.id;if(!h.oils)return;
+  if(nm=='VMV B#009'&&h.oils['RBD POL']===900){h.oils={'RBD POL':2844};h.M=16000;h.oilT=52;h.note=NOTE_B009;delete h.pred0}
+  if(nm=='VSH-B#018'&&h.oils['SF PST']===2400){h.oils={'SF PST':2300};h.M=16022;h.oilT=55;h.note=NOTE_B018;delete h.pred0}
+  if(h.seed&&nm=='VMV 001 B#008 corr SF PST 1000'&&h.M==16002){h.M=16000;h.oilT=55;h.note=NOTE_B006}});
  sd.forEach(r=>{if(isFinite(r.M)&&!gone.includes(r.name)&&!HL().some(h=>(h.name||h.id)==r.name))HL().push(r)});HL().forEach(h=>{if(h.seed&&h.name=='VMV B#12'){h.prod='VMV003-01TM';h.after[5]=16.9}});return a};
 const N=x=>{const n=parseFloat(String(x).replace(',','.'));return n};
 /* random + model */
