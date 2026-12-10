@@ -476,9 +476,9 @@ function histUI(a,E){const box=$('#av_hp');if(!box)return;ZC={};const v=a.hv=Obj
   recs.forEach(h=>{o+=`<tr data-hr="${esc(h.id)}" style="cursor:pointer"><td><b>${esc(h.name||h.id)}</b></td><td>${dstr(h.ts)||'—'}</td><td>${isP(h)?'practical':'training'}</td><td>${esc(h.prod)}</td><td>${esc(h.tank||'')}</td><td>${isFinite(h.M)?Math.round(h.M):''}</td><td style="text-align:left">${Object.entries(h.oils||{}).map(([n,kg])=>esc(n)+' '+kg).join(' + ')}</td><td>${h.oilT==null?'':h.oilT}</td><td>${h.ffa==null?'':h.ffa}</td>${h.before.map(x=>`<td>${f1(x)}</td>`).join('')}${h.after.map(x=>`<td>${f1(x)}</td>`).join('')}<td>${f1(rmsOfRec(h))}</td><td style="text-align:left;white-space:normal">${esc(h.note||'')}</td></tr>`;if(v.open==h.id)o+=detailRow(v,h,predOf(h),27)});
   o+='</table></div><div class="sub">Scroll sideways for every column. Click a row to edit it.</div>'
  }else{o+=valBar();
-  o+=`<div class="xs"><table class="eot"><tr><th>Name</th><th>Date</th><th>Product</th><th>Batch kg</th><th style="text-align:left">Added</th><th>Error rms</th><th>Source</th></tr>`;
-  if(!recs.length)o+='<tr><td colspan="7" style="text-align:left">No records in this view.</td></tr>';
-  recs.forEach(h=>{o+=`<tr data-hr="${esc(h.id)}" style="cursor:pointer"><td><b>${esc(h.name||h.id)}</b></td><td>${dstr(h.ts)||'—'}</td><td>${esc(h.prod)}</td><td>${isFinite(h.M)?Math.round(h.M):''}</td><td style="text-align:left;white-space:normal">${oilTxt(h)}</td><td>${f1(rmsOfRec(h))}</td><td>${isP(h)?'practical':'training'}</td></tr>`;if(v.open==h.id)o+=detailRow(v,h,predOf(h),7)});
+  o+=`<div class="xs"><table class="eot"><tr><th>Name</th><th>Date</th><th>Product</th><th>Batch kg</th><th style="text-align:left">Added</th><th>Error rms</th><th>Source</th><th></th></tr>`;
+  if(!recs.length)o+='<tr><td colspan="8" style="text-align:left">No records in this view.</td></tr>';
+  recs.forEach(h=>{o+=`<tr data-hr="${esc(h.id)}" style="cursor:pointer"><td><b>${esc(h.name||h.id)}</b></td><td>${dstr(h.ts)||'—'}</td><td>${esc(h.prod)}</td><td>${isFinite(h.M)?Math.round(h.M):''}</td><td style="text-align:left;white-space:normal">${oilTxt(h)}</td><td>${f1(rmsOfRec(h))}</td><td>${isP(h)?'practical':'training'}</td><td><button data-hload="${esc(h.id)}">Edit load</button></td></tr>`;if(v.open==h.id)o+=detailRow(v,h,predOf(h),8)});
   o+='</table></div>'}
  box.innerHTML=o}
 function histSave(rec){try{if(typeof shareSet=='function')shareSet('hlogs',rec)}catch(e){}save_()}
@@ -495,7 +495,8 @@ function histImport(a,txt){let j=null;try{const m=/=== JSON START ===\s*([\s\S]*
  return 'Loaded: '+add+' new, '+upd+' updated.'}
 const histDl=(name,txt)=>{const u=URL.createObjectURL(new Blob([txt],{type:'text/plain'})),el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();setTimeout(()=>{URL.revokeObjectURL(u);el.remove()},600)};
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#av_hp'))return;const a=ad(),v=a.hv=Object.assign(HV0(),a.hv||{});let el;grabH(v);
- if(el=t.closest('[data-hs]'))v.src=el.dataset.hs;else if(el=t.closest('[data-hg]'))v.grp=el.dataset.hg;else if(el=t.closest('[data-hm]'))v.mode=el.dataset.hm;else if(el=t.closest('[data-hv]'))v.val=el.dataset.hv;
+ if(el=t.closest('[data-hload]')){if(window.askHistLoad)window.askHistLoad(el.dataset.hload);return}
+ else if(el=t.closest('[data-hs]'))v.src=el.dataset.hs;else if(el=t.closest('[data-hg]'))v.grp=el.dataset.hg;else if(el=t.closest('[data-hm]'))v.mode=el.dataset.hm;else if(el=t.closest('[data-hv]'))v.val=el.dataset.hv;
  else if(el=t.closest('[data-hr]')){v.open=v.open==el.dataset.hr?'':el.dataset.hr;v.edit=null;v.delp='';v.eon=''}
  else if(t.id=='av_hedt'){v.eon=v.eon==v.open?'':v.open}
  else if(t.id=='av_hnew')v.form=v.form?null:newForm(a,eff(a));
