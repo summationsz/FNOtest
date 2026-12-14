@@ -119,7 +119,7 @@ h1{align-items:flex-start}.hb{flex-direction:column;align-items:flex-end;gap:8px
 .mm button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:7px;font:600 14px Barlow}.mm button:hover{background:var(--tint)}
 #rs:disabled{opacity:.4;cursor:default}
 nav.hid{display:none}#sub{border-bottom:1px solid var(--line);padding-bottom:8px;align-items:center}#sub button{font:600 13px Barlow;padding:6px 12px;flex:none}
-#sub .sp{flex:1}#sub .svb{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;padding:6px 20px}
+#sub .sp{flex:1}nav .sp{flex:1}nav button.cnb{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}#sub .svb{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700;padding:6px 20px}
 #sub .lx{font-style:normal;margin-left:8px;opacity:.7}#sub .bchip{display:flex;align-items:center;flex:none;padding:3px 10px;border-radius:99px;background:var(--tint);font-size:13px;font-weight:600}#sub .bchip i{font-style:normal;margin-left:7px;cursor:pointer;opacity:.7}
 .pt{font:700 22px 'Barlow Condensed',sans-serif;margin:4px 2px 12px}
 .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:80;padding:16px}.ov.on{display:flex}
@@ -390,7 +390,7 @@ $('#app').addEventListener('click',e=>{const t=e.target,id=t.id,b=t.dataset.v;
  else if(id=='sv'){const c1=$('#a_c').value.trim(),n1=$('#a_n').value.trim();if(!c1||!n1)return;S.cp.push({c:c1,n:n1,k:$('#a_k').value});S.f.prod=c1;adding=0;save_();main()}
  else if(id=='rm'){S.cp=S.cp.filter(x=>x.c!=S.f.prod);S.f.prod='VMV';save_();main()}});
 
-const rsDo=()=>{msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null;S.lock=false;S.mo={}}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null;S.slock=false}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main()};
+const rsDo=()=>{msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null;S.lock=false;S.mo={}}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null;S.slock=false}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main();markClean()};
 $('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;if((tab=='po'||tab=='adv')&&curRec()){askSaveFirst('ism',rsDo);return}if(tab=='sfc'&&sfcCurRec()){askSaveFirst('sfc',rsDo);return}rsDo()};
 const SFT=SFC.t,pill=p=>p=='Y'?'<span class="pl y">Y</span>':p=='N'?'<span class="pl n">N</span>':p;
 const sfRg=s=>{if(s==null||s==='')return null;if(s===0||s==='0')return{lo:0,hi:0};s=String(s).trim();if(/max/i.test(s)){const m=parseFloat(s.replace(/max/i,'').replace(',',''));return isFinite(m)?{max:m}:null}
@@ -522,7 +522,7 @@ const logbookNo=()=>{const cu=S.bl=='c',st=cu?(S.c||{}):Object.assign({},D,S.f||
 const lbF=(id,st,cu)=>`<label>Logbook number<div class="i"><div class="px" id="${id}_px">${esc(lbPx(st,cu))}</div><input id="${id}" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="008" value="${esc(st.lb||'')}"></div></label>`;
 const stamp=d=>{const x=new Date(d);return dateTxt(d)+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')&&!tab.startsWith('sl:'))S.last=tab;if(ism)S.ctx='ism';if(eo)S.ctx='eo';
- $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>`;
+ $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>${ism?'<span class="sp"></span><button id="cnb" class="cnb" type="button">+ Create New Blend</button>':''}`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism&&!eo);
  if(ism){const cb=curRec(),sb=sfcCurRec(),onI=tab=='po'||tab=='adv'||tab=='logs'||tab.startsWith('lg:'),onS=tab=='sfc'||tab=='slogs'||tab.startsWith('sl:');
   sub.innerHTML=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ISM Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
@@ -636,7 +636,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
  if(q('#dl_ok')){const d=delId;bnClose();(delKind=='eo'?eoDelLog:delKind=='sfc'?sfcDelLog:delLog)(d);return}
  if(x=q('[data-lx]')){closeLog(x.dataset.lx);return}
  if(q('[data-unlock]')){S.lock=false;save_();navR();if(tab=='po')main();return}
- if(q('[data-detach]')){askSaveFirst('ism',()=>{S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};try{if(window.advReset)advReset()}catch(er){}save_();navR();refresh()});return}
+ if(q('[data-detach]')){askSaveFirst('ism',()=>{S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};try{if(window.advReset)advReset()}catch(er){}save_();navR();refresh();markClean()});return}
  if(q('[data-sv]')){ismSaveClick();return}
  if(x=q('[data-ld]')){askDel(x.dataset.ld);return}
  if(x=q('[data-lo]')){askLoad(x.dataset.lo,'ism');return}
@@ -776,7 +776,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.close
   else{S.cur=null;if(S.f)S.f.ref='';if(S.c)S.c.ref='';save_();navR();askBatch()}}},true);
 /* Leaving a file (the X on CURRENT FILE, or Reset): ask first whether to save it */
 let qsNext=null,qsKind='';
-function askSaveFirst(kind,next){const rec=kind=='sfc'?sfcCurRec():curRec();if(!rec){next();return}qsKind=kind;qsNext=next;ovMode='qs';
+function askSaveFirst(kind,next){const rec=kind=='sfc'?sfcCurRec():curRec();if(!rec||(kind!='sfc'&&!isDirty())){next();return}qsKind=kind;qsNext=next;ovMode='qs';
  $('#ov').innerHTML=`<div class="dlg"><h3>Save existing logs?</h3><div class="sub" style="color:var(--ink)">This file is open:</div><div class="px" style="padding:8px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 12px">Save your changes to it before you leave it?</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button id="qs_no">No</button><button class="go" id="qs_yes">Yes</button></div></div>`;$('#ov').classList.add('on')}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;const y=q('#qs_yes'),n=q('#qs_no');if(!y&&!n)return;const k=qsKind,nx=qsNext;qsNext=null;bnClose();
  if(y){try{if(k=='sfc')sfcDoSave();else{const r=curRec();doSave0(r?r.batch:'',!!(r&&r.adv&&r.adv.linked)||tab=='adv')}}catch(er){}}
@@ -1051,4 +1051,23 @@ let linked=false;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 shInit().then(()=>{if(linked)toast(SH.state=='live'?'Connected to shared logs.':'Setup link applied, but GitHub could not be reached yet.')});
 applyTheme();main();markReq();gaugeAnim();
-</script><script src="sfc-advisor.js?v=20261214a"></script></body></html>
+
+/* v28: unsaved-change tracking, save prompts and + Create New Blend */
+let BASE_SIG='';
+const SIG_SKIP=['hist','hv','ah','page','sugc','hid','otab','mtab','top','ord','last'];
+const sigNow=()=>{try{return JSON.stringify([S.f,S.c,S.bl,S.mo,S.sfc,S.nmr,S.adv],(k,v)=>SIG_SKIP.includes(k)?undefined:v)}catch(e){return''}};
+const markClean=ms=>{setTimeout(()=>{BASE_SIG=sigNow()},ms===undefined?900:ms)};
+const isDirty=()=>BASE_SIG!==''&&sigNow()!==BASE_SIG;
+const needSave=()=>!!curRec()&&isDirty();
+{const _ds=doSave0;doSave0=function(){const r=_ds.apply(this,arguments);markClean(400);return r};
+ const _ll=loadLog;loadLog=function(id){if(needSave()){askSaveFirst('ism',()=>{_ll(id);markClean()});return}const r=_ll.apply(this,arguments);markClean();return r};
+ const _al=askLoad;askLoad=function(){if(needSave()){const A=arguments;askSaveFirst('ism',()=>_al.apply(null,A));return}return _al.apply(this,arguments)};
+ const _ah=askHistLoad;askHistLoad=function(){if(needSave()){const A=arguments;askSaveFirst('ism',()=>_ah.apply(null,A));return}return _ah.apply(this,arguments)};
+ window.askHistLoad=askHistLoad;
+ const _dl=doLoad;doLoad=function(){const r=_dl.apply(this,arguments);markClean();return r};
+ const _dh=doHistLoad;doHistLoad=function(){const r=_dh.apply(this,arguments);markClean();return r}}
+window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue='';return ''}});
+function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};S.sfc={};S.nmr={};S.scur=null;S.slock=false;msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('All clear. Ready for a new blend');markClean()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cnb');if(!b)return;if(needSave())askSaveFirst('ism',newBlendGo);else newBlendGo()},true);
+markClean(1500);
+</script><script src="sfc-advisor.js?v=20261214b"></script></body></html>
