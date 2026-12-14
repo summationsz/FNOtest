@@ -116,6 +116,31 @@ nav.hid{display:none}#sub{border-bottom:1px solid var(--line);padding-bottom:8px
 .cfx{display:flex;align-items:center;gap:10px;flex:none;padding:0 4px}.cfx div{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.cfx b{font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.07em;color:var(--ink)}.cfx small{font-size:12px;font-weight:600;color:var(--acc);margin-top:2px}.cfx i{font-style:normal;cursor:pointer;opacity:.7;font-size:15px}
 .g3{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;align-items:end}.g3 input,.g3 select{font-size:16px}@media(max-width:560px){.g3{gap:6px}.g3 label{font-size:12px}.g3 .i span{display:none}}
 .eot.tg{min-width:0}.tg th:last-child,.tg td:last-child{text-align:left;color:var(--ink)}.tg td:first-child{color:var(--ink)}
+
+/* Shortening Specifications: products across, parameters down (same layout as the Excel sheet), no sideways scrolling */
+@media screen and (min-width:721px){.w.xwide{max-width:1280px}}
+.spx{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font:600 14.5px Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.spx th,.spx td{padding:10px 4px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);overflow-wrap:anywhere;line-height:1.25}
+.spx tr>*:last-child{border-right:0}.spx tbody tr:last-child>*{border-bottom:0}
+.spx .spx-cn{background:var(--card);border-bottom-color:var(--line)}
+.spx .spx-gt{background:var(--btn);color:#fff;font:700 12.5px Barlow;letter-spacing:.05em;text-transform:uppercase;padding:9px 4px;border-right-color:rgba(255,255,255,.35)}
+.spx .spx-lab{width:118px;text-align:left;padding-left:14px;font-weight:700;background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.spx .spx-pc{font:700 13.5px Barlow;background:color-mix(in srgb,var(--acc) 24%,var(--card));padding:11px 4px}
+.spx .spx-sec th{background:var(--btn);color:#fff;text-align:left;font:700 12.5px Barlow;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px}
+.spx tbody tr:not(.spx-sec):nth-child(even) td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.spx tbody tr:not(.spx-sec):hover td{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.spx tbody tr:not(.spx-sec):hover .spx-lab{background:color-mix(in srgb,var(--acc) 34%,var(--card))}
+.spx td.spx-h1{background:rgba(168,184,92,.20)!important}.spx td.spx-h2{background:rgba(70,150,235,.22)!important}
+.spx th.spx-h1{background:rgba(168,184,92,.50)}.spx th.spx-h2{background:rgba(70,150,235,.50)}
+.spx-nv{opacity:.35}
+.spx-m{display:none}
+@media screen and (max-width:720px){.spx-d{display:none}.spx-m{display:grid;gap:10px}
+.spx-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.spx-ch{display:flex;flex-direction:column;gap:2px;padding:9px 12px;background:var(--btn);color:#fff}.spx-ch b{font:700 16px Barlow}.spx-ch span{font:600 12px Barlow;opacity:.9}
+.spx-card.spx-h1 .spx-ch{box-shadow:inset 0 -4px 0 rgba(168,184,92,.9)}.spx-card.spx-h2 .spx-ch{box-shadow:inset 0 -4px 0 rgba(70,150,235,.9)}
+.spx-cm{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}.spx-cm>div{padding:8px 12px;font:700 15px Barlow}.spx-cm>div+div{border-left:1px solid var(--line)}
+.spx-cg{display:grid;grid-template-columns:repeat(4,1fr)}.spx-cg>div{padding:7px 4px;text-align:center;font:700 14px Barlow;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.spx-cg>div:nth-child(4n){border-right:0}.spx-cg>div:nth-last-child(-n+4){border-bottom:0}
+.spx-card small{display:block;font:600 11px Barlow;color:var(--mut);margin-bottom:1px}}
 </style></head><body><div class="w">
 <h1><span>Fats and Oil</span><div class="hb"><div class="hr"><button id="md">Light</button><div class="th" id="th"></div><button id="rs" title="Resets this tab only">Reset</button></div><div class="mw"><button id="mn" aria-label="Tools" title="Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tools</button><div class="mm" id="mm"><button data-t="tank">Volume to Sounding</button><button data-t="den">Density to Temperature</button><button data-t="guide">Tank guide</button><button data-t="spec">Shortening Specifications</button></div></div></div></h1>
 <nav id="nav"></nav><nav id="sub"></nav><div id="app"></div></div>
@@ -169,7 +194,10 @@ const dtk=n=>n=='POL 1.5R'?'T202':n=='CNO'?'T104':n=='LF PST'?'T102':((tkMatch(n
 const D={ap:'',fn:'LF PST',ref:'',lb:'',prod:'VMV',oil:'RBDPO',pct:'',mt:'',tp0:'',tank:'T-002',man:'',mtp:'',s1:'',t1:'',tpl:'',tcn:'',pn:'POL 1.5R'};
 let tab='po',view='o',adding=0,S={f:{},cp:[],u:{},logs:[]};
 try{const j=JSON.parse(localStorage.getItem('ism4'));if(j)S=Object.assign(S,j);else{const o=JSON.parse(localStorage.getItem('ism3'));if(o&&o.cp)S.cp=o.cp}}catch(e){}
-const save_=()=>{try{localStorage.setItem('ism4',JSON.stringify(S))}catch(e){}};
+/* save_ is debounced: the whole state (all logs + advisor history) used to be stringified and written on EVERY keystroke, which was the typing lag. It now writes once, 600 ms after the last change, and always flushes when the tab is hidden or closed. */
+let _svT=0,_svD=0;const flush_=()=>{clearTimeout(_svT);_svT=0;if(!_svD)return;_svD=0;try{localStorage.setItem('ism4',JSON.stringify(S))}catch(e){}};
+const save_=()=>{_svD=1;clearTimeout(_svT);_svT=setTimeout(flush_,600)};
+window.addEventListener('pagehide',flush_);window.addEventListener('beforeunload',flush_);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush_()});
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const prods=()=>[...PRODUCTS,...S.cp],pr=c=>prods().find(p=>p.c==c)||PRODUCTS[0];
 const TABS=[['po','ISM Sounding Calculator'],['tank','Tank lookup'],['den','Density']];
@@ -257,11 +285,21 @@ const TG=[['T1','EO DF POL'],['T2','EO DF POL'],['T3','EO DF POL'],['T4','EO SF 
 EX.guide={html:()=>`<div class="card">${nf('f_gq','Search','',S.u.gq??'',1,'Tank or product, e.g. T110 or CNO')}<div class="xs" style="margin-top:12px"><table class="eot tg"><thead><tr><th>Tank</th><th>Product</th></tr></thead><tbody id="tg_b"></tbody></table></div></div>`,
  upd:()=>{const q=String(S.u.gq??'').trim().toLowerCase();$('#tg_b').innerHTML=TG.slice().sort((x,y)=>(/^FT/.test(x[0])-/^FT/.test(y[0]))||(parseInt(x[0].replace(/\D/g,''),10)-parseInt(y[0].replace(/\D/g,''),10))).filter(x=>!q||x.join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${x[0]}</b></td><td>${esc(x[1])}</td></tr>`).join('')||'<tr><td colspan="2">No match</td></tr>'}};
 const sfcCell=x=>x===null||x===undefined||x===''?'—':typeof x=='number'?String(x):String(x).replace(/,\s*max/i,' max');
-EX.spec={html:()=>`<div class="card">${nf('f_sq','Search','',S.u.sq??'',1,'Product or type, e.g. VSH005 or Dairy')}<div class="sub" style="margin-top:8px">SFC (solid fat content, %) window for each product at each temperature, with the iodine value (IV) and slip point (SP, ℃).</div><div class="xs" style="margin-top:12px"><table class="eot sp"><thead><tr><th style="text-align:left">Product</th><th style="text-align:left">Type</th><th>IV</th><th>SP ℃</th>${SFC.t.map(t=>`<th>${t}℃</th>`).join('')}</tr></thead><tbody id="sp_b"></tbody></table></div></div>`,
- upd:()=>{const q=String(S.u.sq??'').trim().toLowerCase();$('#sp_b').innerHTML=SFC.p.filter(x=>x.r&&Object.keys(x.r).length).filter(x=>!q||(x.c+' '+(x.type||'')).toLowerCase().includes(q)).map(x=>`<tr><td style="text-align:left"><b>${esc(x.c)}</b></td><td style="text-align:left">${esc(x.type||'')}</td><td>${esc(sfcCell(x.iv))}</td><td>${esc(sfcCell(x.sp))}</td>${SFC.t.map(t=>`<td>${esc(sfcCell(x.r[t]))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${4+SFC.t.length}">No match</td></tr>`}};
+const SPH={'VMV003-01TM':1,'VSH005-01':2};
+EX.spec={html:()=>`<div class="card">${nf('f_sq','Search','',S.u.sq??'',1,'Product or type, e.g. VSH005 or Dairy')}<div class="sub" style="margin-top:8px">SFC (solid fat content, %) window for each product at each temperature, with the iodine value (IV) and slip point (SP, ℃).</div><div id="sp_w" style="margin-top:14px"></div></div>`,
+ upd:()=>{const q=String(S.u.sq??'').trim().toLowerCase(),w=$('#sp_w');if(!w)return;
+  const P=SFC.p.filter(x=>x.r&&Object.keys(x.r).length).filter(x=>!q||(x.c+' '+(x.type||'')).toLowerCase().includes(q)),T=SFC.t;
+  if(!P.length){w.innerHTML='<div class="sub">No match</div>';return}
+  const v=s=>{const t=sfcCell(s);return t=='—'?'<span class="spx-nv">—</span>':esc(t)},hc=x=>SPH[x.c]?' spx-h'+SPH[x.c]:'',td=(x,s)=>`<td class="${hc(x).trim()}">${v(s)}</td>`;
+  const G=[];P.forEach(x=>{const g=G[G.length-1];if(g&&g.t==(x.type||''))g.n++;else G.push({t:x.type||'',n:1})});
+  const tb=`<table class="spx"><thead><tr><th class="spx-cn"></th>${G.map(g=>`<th colspan="${g.n}" class="spx-gt">${esc(g.t)}</th>`).join('')}</tr><tr><th class="spx-lab">Product</th>${P.map(x=>`<th class="spx-pc${hc(x)}">${esc(x.c)}</th>`).join('')}</tr></thead><tbody>`
+   +`<tr><th class="spx-lab">Iodine Value</th>${P.map(x=>td(x,x.iv)).join('')}</tr><tr><th class="spx-lab">Slip Point ℃</th>${P.map(x=>td(x,x.sp)).join('')}</tr>`
+   +`<tr class="spx-sec"><th colspan="${P.length+1}">SFC %</th></tr>${T.map(t=>`<tr><th class="spx-lab">${t} ℃</th>${P.map(x=>td(x,x.r[t])).join('')}</tr>`).join('')}</tbody></table>`;
+  const cd=P.map(x=>`<div class="spx-card${hc(x)}"><div class="spx-ch"><b>${esc(x.c)}</b><span>${esc(x.type||'')}</span></div><div class="spx-cm"><div><small>Iodine Value</small>${v(x.iv)}</div><div><small>Slip Point ℃</small>${v(x.sp)}</div></div><div class="spx-cg">${T.map(t=>`<div><small>${t} ℃</small>${v(x.r[t])}</div>`).join('')}</div></div>`).join('');
+  w.innerHTML=`<div class="spx-d">${tb}</div><div class="spx-m">${cd}</div>`}};
 let LR=null,fmt='pdf',msg='';
 function main(){
- {const W=document.querySelector('.w');if(W&&W.classList)W.classList.toggle('wide',tab=='eo'||tab.startsWith('el:'))}
+ {const W=document.querySelector('.w');if(W&&W.classList)W.classList.toggle('wide',tab=='eo'||tab.startsWith('el:'));W.classList.toggle('xwide',tab=='spec')}
  navR();
  if(tab=='eo'){eoMain();return}if(tab=='elogs'){eoLogsMain();return}if(tab.startsWith('el:')){eoLogMain(tab.slice(3));return}
  if(tab=='logs'){logsMain();return}
