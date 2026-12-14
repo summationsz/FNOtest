@@ -79,37 +79,12 @@ table.mo{width:100%;min-width:0;table-layout:fixed;color:var(--ink);font:14px Ar
 .mo td.tsel{padding:2px 4px}.mo select:disabled{opacity:1;-webkit-appearance:none;appearance:none;cursor:default;color:var(--ink);-webkit-text-fill-color:var(--ink)}.mo select{font:inherit;font-weight:600;text-align:center;text-align-last:center;padding:4px 2px;width:100%;color:var(--ink);background:transparent}.mo td.ed{outline:0}.mo td.ed:focus{box-shadow:inset 0 0 0 2px var(--acc)}
 .mo.on td.ed{background:var(--tint)}
 .edb.on{background:var(--btn)!important;border-color:var(--btn)!important;color:#fff!important}
-@media(max-width:720px){.w.wide{padding:10px 4px 30px}.paper{padding:4px}table.mo{font-size:10px}table.mo.nm{font-size:8.5px}.mo.nm td{padding:2px 1px}.mo.nm .mt{font-size:10px}.mo td{padding:3px 2px;height:24px;line-height:1.2;hyphens:auto}.mo .mt{font-size:11px}.mo .sec,.mo .hd{font-size:9.5px;letter-spacing:0}.mo .sgn{height:34px}.mo td.tsel{padding:0}.mo select{font-size:10px;padding:2px 0}}
+@media(max-width:720px){.w.wide{padding:10px 4px 30px}.paper{padding:4px}table.mo{font-size:10px}.mo td{padding:3px 2px;height:24px;line-height:1.2;hyphens:auto}.mo .mt{font-size:11px}.mo .sec,.mo .hd{font-size:9.5px;letter-spacing:0}.mo .sgn{height:34px}.mo td.tsel{padding:0}.mo select{font-size:10px;padding:2px 0}}
 .stt{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:6px;font:600 14px Barlow,system-ui,sans-serif;color:#fff;background:var(--btn);border:1px solid var(--acc);border-radius:99px;padding:10px 16px;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}.stt.on{opacity:1;pointer-events:auto;transform:none}@media print{.stt{display:none!important}}
 .sc{display:none}.sc.on{display:block}.cd{margin-top:10px}.cd summary{cursor:pointer;font:600 14px Barlow,sans-serif;color:var(--ink);padding:4px 0}
 @media print{:root{--bg:#fff;--paper:#fff;--ink:#000;--mut:#333;--line:#ccc;--grid:#eef1f3;--mo:#fff;--acc:var(--ad);--tint:var(--tl);--btn:var(--ad);--okc:#1e7a1e}body{background:#fff;color:#000}.np,nav,h1,.seg{display:none!important}.w{padding:0;max-width:none}.sc{display:block!important}.sc+.sc{break-before:page}.paper{border:0;border-radius:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.sf{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table.sfc{width:100%;min-width:780px;border-collapse:collapse;font:14px Barlow,sans-serif;color:var(--ink)}
-.sfc th{background:var(--tint);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 9px;text-align:left;border-bottom:2px solid var(--acc);white-space:nowrap}
-.sfc td{padding:5px 9px;border-top:1px solid var(--line);vertical-align:middle}
-.sfc tr.gs td,.sfc tr.ts td{border-top:2px solid var(--line)}.sfc tr.ts td{border-top:3px solid var(--acc)}
-.sfc td.tp{font:700 26px 'Barlow Condensed',sans-serif;color:var(--acc);text-align:center;width:70px;border-right:1px solid var(--line)}.sfc td.tp small{font-size:13px;color:var(--mut);margin-left:2px}
-.sfc td.ty{color:var(--mut);font-size:12px;max-width:130px}.sfc td.sn{font-weight:700}.sfc td.tb{color:var(--mut);white-space:nowrap}
-.sfc td.av{font:700 18px Barlow;text-align:center;font-variant-numeric:tabular-nums}.sfc td.pa{text-align:center}.sfc td.rg{text-align:center;color:var(--mut);white-space:nowrap}
-.sfc input.q{width:88px;background:var(--inp);border:1px solid var(--line);border-radius:7px;padding:6px 8px;font:600 15px Barlow;text-align:center;color:var(--ink)}
-.sfc input.q:focus{border-color:var(--acc);box-shadow:0 0 0 2px var(--tint)}
-.pl{display:inline-block;min-width:30px;padding:3px 9px;border-radius:99px;font-weight:700;color:#fff}.pl.y{background:#1e7a1e}.pl.n{background:#c62828}
-.sfs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.sfs span{padding:3px 11px;border-radius:99px;background:var(--tint);color:var(--ink);font-size:13px;font-weight:600}
-.sfc.nr .rgc{display:none}.sfc.nr{min-width:640px}
-.sfb{background:var(--btn);color:#fff;border:0;border-radius:99px;padding:4px 14px;font:700 13px Barlow,sans-serif}
 .w.wide{max-width:980px}
-table.sfc,table.sfc.nr{min-width:0;font-size:15px}
-.sfc th{font-size:12px;padding:11px 10px}.sfc td{padding:6px 10px}
-.sfc td.tp{font-size:30px;width:80px}.sfc td.tp small{font-size:14px}
-.sfc td.ty{font-size:13px;max-width:none}.sfc td.sn{font-size:15px}.sfc td.tb{font-size:15px}
-.sfc td.av{font-size:22px}.sfc td.rg{font-size:15px}
-.sfc input.q{width:104px;padding:8px 10px;font-size:17px}
-.pl{font-size:16px;min-width:34px;padding:4px 12px}
-.sfs span{font-size:14px;padding:4px 12px}.sfb{font-size:14px;padding:5px 16px}
 .sg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-@media(max-width:720px){.sfc td.ty,.sfc th.ty{display:none}table.sfc,table.sfc.nr{font-size:14px}.sfc input.q{width:84px;font-size:16px;padding:7px}.sfc td.tp{width:60px;font-size:24px}.sfc td.av{font-size:19px}.sfc td{padding:5px 7px}.sfc th{padding:9px 7px;font-size:11px}}
-.sgw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}.sg3{grid-column:span 3;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:720px){.sgw{grid-template-columns:1fr}.sg3{grid-column:auto;grid-template-columns:1fr 1fr}}
 @media screen and (min-width:721px){.w,.w.wide{max-width:980px;padding:14px 14px 40px}}
 @media screen and (max-width:720px){.w,.w.wide{padding:12px 8px 30px}}
 .og{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:10px}.xb{height:46px;width:46px;border:1px solid var(--line);background:var(--inp);color:var(--mut);border-radius:8px;font-size:16px}.wk{font:13px/1.65 Barlow,sans-serif;margin:2px 0 14px;color:inherit}.wk b{font-weight:700}@media(max-width:720px){.og{grid-template-columns:1fr 1fr}.xb{width:100%}}
@@ -197,7 +172,7 @@ try{const j=JSON.parse(localStorage.getItem('ism4'));if(j)S=Object.assign(S,j);e
 const save_=()=>{try{localStorage.setItem('ism4',JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const prods=()=>[...PRODUCTS,...S.cp],pr=c=>prods().find(p=>p.c==c)||PRODUCTS[0];
-const TABS=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['tank','Tank lookup'],['den','Density']];
+const TABS=[['po','ISM Sounding Calculator'],['tank','Tank lookup'],['den','Density']];
 const sl=(id,l,o,val)=>`<label>${l}<div class="i s"><select id="${id}">${o.map(x=>{const a=Array.isArray(x)?x:[x,x];return `<option value="${esc(a[0])}"${a[0]==val?' selected':''}>${esc(a[1])}</option>`}).join('')}</select></div></label>`;
 const nf=(id,l,u,val,txt,ph)=>`<label>${l}<div class="i"><input id="${id}" type="text" ${txt?'':'inputmode="decimal"'} placeholder="${ph||''}" value="${esc(val)}"><span>${u||''}</span></div></label>`;
 const noEmP=p=>/^(VMV|VSH[\s-]*0{0,2}[35])/i.test(String(p||'').trim());
@@ -281,14 +256,12 @@ EX.guide={html:()=>`<div class="card">${nf('f_gq','Search','',S.u.gq??'',1,'Tank
  upd:()=>{const q=String(S.u.gq??'').trim().toLowerCase();$('#tg_b').innerHTML=TG.slice().sort((x,y)=>(/^FT/.test(x[0])-/^FT/.test(y[0]))||(parseInt(x[0].replace(/\D/g,''),10)-parseInt(y[0].replace(/\D/g,''),10))).filter(x=>!q||x.join(' ').toLowerCase().includes(q)).map(x=>`<tr><td><b>${x[0]}</b></td><td>${esc(x[1])}</td></tr>`).join('')||'<tr><td colspan="2">No match</td></tr>'}};
 let LR=null,fmt='pdf',msg='';
 function main(){
- {const W=document.querySelector('.w');if(W&&W.classList)W.classList.toggle('wide',tab=='sfc'||tab=='eo'||tab.startsWith('el:'))}
+ {const W=document.querySelector('.w');if(W&&W.classList)W.classList.toggle('wide',tab=='eo'||tab.startsWith('el:'))}
  navR();
  if(tab=='eo'){eoMain();return}if(tab=='elogs'){eoLogsMain();return}if(tab.startsWith('el:')){eoLogMain(tab.slice(3));return}
- if(tab=='slogs'){slogsMain();return}if(tab.startsWith('sl:')){slogMain(tab.slice(3));return}
  if(tab=='logs'){logsMain();return}
  if(tab.startsWith('lg:')){logMain(tab.slice(3));return}
  if(tab=='adv'){advMain();return}
- if(tab=='sfc'){sfcMain();return}
  if(EX[tab]){if(EX[tab].html){$('#app').innerHTML=PGT[tab]+EX[tab].html();EX[tab].upd();return}$('#app').innerHTML=`${PGT[tab]}<div class="card"><div class="g">${EX[tab].o().join('')}</div></div><div class="card" id="out">${EX[tab].out()}</div>`;return}
  if(tab=='po'&&S.bl=='c'){cmain();return}
  const st=S.f=Object.assign({},D,S.f),p=pr(st.prod),cu=S.cp.some(x=>x.c==p.c);if(p.k=='po'){poMain(st,p,cu);return}
@@ -382,70 +355,21 @@ async function save(){const b=$('#sv_go'),m=$('#sv_msg'),say=t=>{msg=t;if($('#sv
  catch(x){say(x&&x.code=='declined'?'Save cancelled.':'Could not save: '+((x&&x.message)||x))}
  finally{if(d)d.remove();const b2=$('#sv_go');if(b2)b2.disabled=false}}
 $('#app').addEventListener('focusin',e=>{const t=e.target;if(t.tagName=='INPUT')setTimeout(()=>{try{t.select()}catch(_){}},0)});
-$('#app').addEventListener('input',e=>{if(tab=='eo'){eoIn(e);return}if(tab=='sfc'){sfcIn(e);return}if(tab=='po'&&S.bl=='c'){cin(e);return}const id=e.target.id||'';if(id.startsWith('f_')){if(EX[tab]){S.u[id.slice(2)]=e.target.value;save_();if(EX[tab].upd)EX[tab].upd();else $('#out').innerHTML=EX[tab].out()}else if(id=='f_pctm'){S.f.pctm=e.target.checked?1:0;save_();run()}else{S.f[id.slice(2)]=e.target.value;save_();if(id=='f_prod')main();else run()}}});
+$('#app').addEventListener('input',e=>{if(tab=='eo'){eoIn(e);return}if(tab=='po'&&S.bl=='c'){cin(e);return}const id=e.target.id||'';if(id.startsWith('f_')){if(EX[tab]){S.u[id.slice(2)]=e.target.value;save_();if(EX[tab].upd)EX[tab].upd();else $('#out').innerHTML=EX[tab].out()}else if(id=='f_pctm'){S.f.pctm=e.target.checked?1:0;save_();run()}else{S.f[id.slice(2)]=e.target.value;save_();if(id=='f_prod')main();else run()}}});
 $('#app').addEventListener('change',e=>{if(e.target.id=='sv_fmt')fmt=e.target.value});
 $('#app').addEventListener('click',e=>{const t=e.target,id=t.id,b=t.dataset.v;
- if(id=='sf_rg'){const q=sfcS();q.rg=!q.rg;save_();sfcMain();return}
  if(b){view=b;run()}else if(id=='sv_go')save();else if(id=='add'){adding=!adding;main()}else if(id=='cx'){adding=0;main()}
  else if(id=='sv'){const c1=$('#a_c').value.trim(),n1=$('#a_n').value.trim();if(!c1||!n1)return;S.cp.push({c:c1,n:n1,k:$('#a_k').value});S.f.prod=c1;adding=0;save_();main()}
  else if(id=='rm'){S.cp=S.cp.filter(x=>x.c!=S.f.prod);S.f.prod='VMV';save_();main()}});
 
-const rsDo=()=>{msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null;S.lock=false;S.mo={}}else if(tab=='sfc'){S.sfc={};S.nmr={};S.scur=null;S.slock=false}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main();markClean()};
-$('#rs').onclick=()=>{if(!['po','sfc','tank','den','eo','adv'].includes(tab))return;if((tab=='po'||tab=='adv')&&curRec()){askSaveFirst('ism',rsDo);return}if(tab=='sfc'&&sfcCurRec()){askSaveFirst('sfc',rsDo);return}rsDo()};
-const SFT=SFC.t,pill=p=>p=='Y'?'<span class="pl y">Y</span>':p=='N'?'<span class="pl n">N</span>':p;
+const rsDo=()=>{msg='';adding=0;if(tab=='adv'){if(window.advReset)advReset()}else if(tab=='eo'){S.e={};S.emo={};S.ecur=null}else if(tab=='po'){if(S.bl=='c')S.c={};else S.f={};S.cur=null;S.lock=false;S.mo={}}else if(tab=='tank'){delete S.u.tank;delete S.u.v;delete S.u.s}else if(tab=='den'){delete S.u.oil;delete S.u.t}save_();main();markClean()};
+$('#rs').onclick=()=>{if(!['po','tank','den','eo','adv'].includes(tab))return;if((tab=='po'||tab=='adv')&&curRec()){askSaveFirst('ism',rsDo);return}rsDo()};
 const sfRg=s=>{if(s==null||s==='')return null;if(s===0||s==='0')return{lo:0,hi:0};s=String(s).trim();if(/max/i.test(s)){const m=parseFloat(s.replace(/max/i,'').replace(',',''));return isFinite(m)?{max:m}:null}
  const p=s.split('-');if(p.length<2)return null;const lo=parseFloat(p[0]),hi=parseFloat(p[1]);return isFinite(lo)&&isFinite(hi)?{lo,hi}:null};
-const sfcS=()=>{const s=S.sfc=S.sfc||{};s.n=s.n||1;s.s=s.s||[];for(let i=0;i<6;i++)if(!s.s[i])s.s[i]=SFC.p[0].c;s.v=s.v||{};s.cn=s.cn||[];return s};
-const sfProd=(s,si)=>s.s[si]=='Custom'?{c:(s.cn&&s.cn[si])||'Custom',type:'Custom',r:{}}:SFC.p.find(x=>x.c==s.s[si])||SFC.p[0];
-function sfcG(s,ti,si){const sp=sfProd(s,si).r[SFT[ti]],R=sfRg(sp),vs=[0,1,2].map(u=>num(s.v[ti+'_'+si+'_'+u])).filter(isFinite);
- if(!vs.length)return{rg:R?String(sp):'-',av:'',ps:''};if(!R)return{rg:'-',av:f(rnd(vs.reduce((x,y)=>x+y,0)/vs.length,1),1),ps:''};
- const a=rnd(vs.reduce((x,y)=>x+y,0)/vs.length,1),ok=R.max!==undefined?a<=R.max:a>=R.lo&&a<=R.hi;return{rg:String(sp),av:f(a,1),ps:ok?'Y':'N'}}
-function sfcSum(){const s=sfcS();let ent=0,y=0,nn=0;for(let ti=0;ti<8;ti++)for(let si=0;si<s.n;si++){for(let u=0;u<3;u++)if(isFinite(num(s.v[ti+'_'+si+'_'+u])))ent++;const g=sfcG(s,ti,si);if(g.ps=='Y')y++;else if(g.ps=='N')nn++}
- $('#sf_sum').innerHTML=`<span>${ent} of ${s.n*24} readings entered</span><span>Passed: ${y}</span><span>Failed: ${nn}</span><button id="sf_rg" class="sfb">${s.rg?'Hide range':'Show with range'}</button>`}
-const dShort=dt=>{const d=dt?new Date(dt):new Date();return String(d.getDate()).padStart(2,'0')+'-'+d.toLocaleDateString('en-GB',{month:'short'})+'-'+String(d.getFullYear()).slice(2)};
-let nmrEd=false,NRO=false,NRD=null;
-function nmrView(s,ret){const n=s.n,T=[5,10,15,20,25,30,35,40,45,50],O=(S.nmr=S.nmr||{}),X=11;
- const N=(key,def,cl='',cs=1)=>{const val=O[key]!==undefined?O[key]:def,ce=nmrEd||(key=='cal'&&!NRO);return `<td class="${cl}${ce?' ed':''}" colspan="${cs}" data-n="${key}"${ce?' contenteditable="true"':''}>${esc(val)}</td>`};
- const L=(t,cl='b',cs=1)=>c(t,cl+' lb',cs);
- let b='';for(let si=0;si<n;si++){b+=r(N('s'+si,sfProd(s,si).c,'b'),...T.map(t=>{const ti=SFT.indexOf(t);return N('v'+si+'_'+t,ti<0?'':sfcG(s,ti,si).av,'ce')}))}
- const seg=`<div class="seg"><button data-nv="">SFC calculator</button><button data-nv="1" class="on">NMR log sheet</button><button class="edb ${nmrEd?'on':''}" data-ned="1" title="Edit the NMR log sheet">${PEN}Edit</button>${nmrEd?'<button data-ned="clr">Clear edits</button>':''}</div>`;
- const tb=`<table class="mo nm${nmrEd?' on':''}"><colgroup><col style="width:14%">${'<col style="width:8.6%">'.repeat(10)}</colgroup>`
- +r(c('','',2),L('NMR RESULT LOGSHEET','mt',5),L('Document Code','b ce',2),N('dc','FORM-MFSO-OP-QA-055','ce',2))
- +r(c('','',2),c('','',5),L('Initial Issue Date','b ce',2),N('d1','','ce',2))
- +r(c('','',2),c('','',5),L('Effectivity Date','b ce',2),N('d2','','ce',2))
- +r(c('','',2),c('','',5),L('Rev. No.','b ce'),N('d3','0','ce'),L('Page:','b ce'),N('d4','1 of 1','ce'))
- +r(L('Date:'),N('dt',dShort(NRD),'',2),L('Calibration Name:','b',2),N('cal','','',2),L('Time:','b',2),N('tm','','',2))
- +r(L('Magnet Temp. (°C):'),N('mg','','',2),L('Low Std:','b',2),N('lo','','',2),L('Temperature (°C):','b',2),N('tp','','',2))
- +r(L('F-Factor:'),N('ff','','',2),L('High Std:','b',2),N('hi','','',2),L('Humidity (%):','b',2),N('hu','','',2))
- +r(c('&nbsp;','',X))+r(c('SAMPLE ID','hd'),...T.map(t=>c(t+'°C','hd')))+b+'</table>';
- if(ret)return tb;
- $('#app').innerHTML=`${seg}<div class="card"><div class="paper">${tb}</div><div class="sub">Date is automatic (today). Type the Calibration name directly; it is saved with the log. Sample averages come from the SFC calculator. Press Edit to change any other cell.</div></div>`}
-/* "Link with ISM Sounding Calc?": the batch code and Sample 1 oil type follow the ISM file that is open */
-function sfcLinkSync(s){if(!s.lk)return null;const r=curRec();if(!r)return null;s.bc=r.batch;const pc=(r.p&&r.p.c)||'';if(SFC.p.some(p=>p.c==pc))s.s[0]=pc;return r}
-function sfcMain(){const s=sfcS(),n=s.n;if(s.nv){nmrView(s);return}const lkr=sfcLinkSync(s);
- let t=`<div class="sf"><table class="sfc${s.rg?'':' nr'}"><thead><tr><th>Temp</th><th class="ty">Sample type</th><th>Sample name</th><th>Tube name</th><th>SFC result</th><th>Average</th><th>Passed?</th><th class="rgc">Range</th></tr></thead><tbody>`;
- for(let ti=0;ti<8;ti++)for(let si=0;si<n;si++){const p=sfProd(s,si),g=sfcG(s,ti,si);
-  for(let u=0;u<3;u++){t+=`<tr class="${u==0?(si==0?'ts':'gs'):''}">`;
-   if(si==0&&u==0)t+=`<td class="tp" rowspan="${n*3}">${SFT[ti]}<small>°C</small></td>`;
-   if(u==0)t+=`<td class="ty" rowspan="3">${esc(p.type)}</td><td class="sn" rowspan="3"><span data-sn="${si}">${esc(p.c)}</span></td>`;
-   t+=`<td class="tb"><span data-sn="${si}">${esc(p.c)}</span>${'ABC'[u]}</td><td><input class="q" id="q_${ti}_${si}_${u}" type="text" inputmode="decimal" enterkeyhint="next" value="${esc(s.v[ti+'_'+si+'_'+u]??'')}"></td>`;
-   if(u==0)t+=`<td class="av" rowspan="3" id="av_${ti}_${si}">${g.av}</td><td class="pa" rowspan="3" id="ps_${ti}_${si}">${pill(g.ps)}</td><td class="rg rgc" rowspan="3">${esc(g.rg)}</td>`;
-   t+='</tr>'}}
- $('#app').innerHTML=`<div class="seg"><button data-nv="" class="on">SFC calculator</button><button data-nv="1">NMR log sheet</button></div><div class="card"><h3>Sample setup</h3><div style="max-width:420px;margin:0 0 12px"><label>Batch code<div class="i"><input id="f_bc" type="text" autocomplete="off" placeholder="FAD-B#012" value="${esc(s.bc||'')}"${lkr?' readonly':''}></div></label><label style="display:flex;gap:8px;align-items:center;margin:10px 0 0;font-weight:600"><input type="checkbox" id="f_lk" style="width:auto"${s.lk?' checked':''}>Link with ISM Sounding Calc?</label>${s.lk?`<div class="sub" style="margin:4px 0 0">${lkr?'Linked to ISM file '+esc(lkr.batch)+' · '+esc((lkr.p&&lkr.p.c)||'')+'. Batch code and Sample 1 follow it.':'No ISM file is open yet. Save the ISM Sounding Calc to a log and this will follow it.'}</div>`:''}</div><div class="sgw">${sl('f_n','Number of samples',[1,2,3,4,5,6],n)}<div class="sg3">${Array.from({length:n},(_,i)=>`<div>${sl('f_s'+i,'Sample '+(i+1)+' · oil type',[...SFC.p.map(p=>p.c),'Custom'],s.s[i])}${s.s[i]=='Custom'?`<div class="i" style="margin-top:6px"><input id="f_c${i}" type="text" placeholder="Type sample name" autocomplete="off" value="${esc(s.cn[i]||'')}"></div>`:''}</div>`).join('')}</div></div></div>
- <div class="card"><h3>SFC results</h3><div class="sub">Type the three tube readings (A, B, C) for each sample. Average, Passed? and Range fill in automatically.</div><div class="sfs" id="sf_sum"></div>${t}</tbody></table></div></div>`;sfcSum();if(lkr){const x=$('#f_s0');if(x)x.disabled=true}}
-function sfcIn(e){const id=e.target.id||'',s=sfcS();
- if(id=='f_bc'){s.bc=e.target.value;save_()}
- else if(id=='f_lk'){s.lk=e.target.checked;save_();sfcMain()}
- else if(id=='f_n'){s.n=+e.target.value;save_();sfcMain()}
- else if(/^f_s\d$/.test(id)){s.s[+id[3]]=e.target.value;save_();sfcMain();if(e.target.value=='Custom'){const c=$('#f_c'+id[3]);if(c)c.focus()}}
- else if(/^f_c\d$/.test(id)){const i=+id[3];s.cn[i]=e.target.value;save_();document.querySelectorAll('[data-sn="'+i+'"]').forEach(x=>x.textContent=sfProd(s,i).c)}
- else if(id[0]=='q'){const[,a,b,u]=id.split('_');s.v[a+'_'+b+'_'+u]=e.target.value;save_();const g=sfcG(s,+a,+b);$('#av_'+a+'_'+b).textContent=g.av;$('#ps_'+a+'_'+b).innerHTML=pill(g.ps);sfcSum()}}
-$('#app').addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-ned]');if(g&&tab=='sfc'){if(g.dataset.ned=='clr')S.nmr={};else nmrEd=!nmrEd;save_();sfcMain();return}const b=e.target.closest&&e.target.closest('[data-nv]');if(b&&tab=='sfc'){sfcS().nv=b.dataset.nv;save_();sfcMain()}});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.n!==undefined){(S.nmr=S.nmr||{})[t.dataset.n]=t.textContent;save_();return}if(t.dataset&&t.dataset.k){(S.mo=S.mo||{})[t.dataset.k]=t.tagName=='SELECT'?t.value:t.textContent;save_()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k){(S.mo=S.mo||{})[t.dataset.k]=t.tagName=='SELECT'?t.value:t.textContent;save_()}});
 document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&/^fp\d/.test(k)&&e.target.isContentEditable)(tab=='po'&&S.bl=='c'?crun():run())});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset&&(e.target.dataset.k||e.target.dataset.n!==undefined)){e.preventDefault();e.target.blur()}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.k){e.preventDefault();e.target.blur()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ed]');if(!b)return;if(b.dataset.ed=='clr')S.mo={};else moEd=!moEd;save_();(tab=='po'&&S.bl=='c'?crun():run())});
-$('#app').addEventListener('keydown',e=>{if(tab=='sfc'&&e.key=='Enter'&&e.target.classList&&e.target.classList.contains('q')){const q=[...document.querySelectorAll('.q')],i=q.indexOf(e.target);if(q[i+1]){e.preventDefault();q[i+1].focus()}}});
 
 const blSeg=()=>`<div class="seg"><button data-bl="r" class="${S.bl=='c'?'':'on'}">Regular Blend</button><button data-bl="c" class="${S.bl=='c'?'on':''}">Custom Blend</button></div>`;
 const cdef=()=>({ref:'',prod:'',pm:0,lb:'',oil:'RBDPO',fn:'LF PST',pct:'',mt:'',tp0:'',tank:'T-002',man:'',mtp:'',s1:'',t1:'',oils:[{n:'POL 1.5R',p:'',t:''}]});
@@ -507,11 +431,8 @@ $('#app').addEventListener('click',e=>{const x=e.target.closest?e.target.closest
 const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
 const PGT={guide:'<div class="pt">Tank guide</div>',tank:'<div class="pt">Volume to Sounding</div>',den:'<div class="pt">Density to Temperature</div>'};
 let lt=[],lview='o',lq='',lgArm=null,bnPre='',bnKind='';
-const inIsm=t=>t=='po'||t=='sfc'||t=='adv'||t=='logs'||t=='slogs'||t.startsWith('lg:')||t.startsWith('sl:');
+const inIsm=t=>t=='po'||t=='adv'||t=='logs'||t.startsWith('lg:');
 const logs=()=>S.logs=S.logs||[];
-const slogs=()=>S.slogs=S.slogs||[];
-const sfcCurRec=()=>slogs().find(x=>x.id==S.scur);
-let slt=[],sq='';
 const curRec=()=>logs().find(x=>x.id==S.cur);
 const ismPre=()=>'MO-'+String(new Date().getFullYear()).slice(-2)+'-ISM-';
 const curBatch=()=>{const l=curRec();if(l)return l.batch;const st=S.bl=='c'?(S.c||{}):(S.f||{}),x=String(st.ref||'').trim();return x?ismPre()+x:''};
@@ -521,19 +442,17 @@ const lbPx=(st,cu)=>{const p=lbPrefix(st,cu);return(p?p+'-':'')+'B#'};
 const logbookNo=()=>{const cu=S.bl=='c',st=cu?(S.c||{}):Object.assign({},D,S.f||{}),d=String(st.lb||'').replace(/\D/g,'').slice(0,3);return d?lbPx(st,cu)+d.padStart(3,'0'):''};
 const lbF=(id,st,cu)=>`<label>Logbook number<div class="i"><div class="px" id="${id}_px">${esc(lbPx(st,cu))}</div><input id="${id}" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="008" value="${esc(st.lb||'')}"></div></label>`;
 const stamp=d=>{const x=new Date(d);return dateTxt(d)+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
-function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:')&&!tab.startsWith('sl:'))S.last=tab;if(ism)S.ctx='ism';if(eo)S.ctx='eo';
+function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:'))S.last=tab;if(ism)S.ctx='ism';if(eo)S.ctx='eo';
  $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>${ism?'<span class="sp"></span><button id="cnb" class="cnb" type="button">+ Create New Blend</button>':''}`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism&&!eo);
- if(ism){const cb=curRec(),sb=sfcCurRec(),onI=tab=='po'||tab=='adv'||tab=='logs'||tab.startsWith('lg:'),onS=tab=='sfc'||tab=='slogs'||tab.startsWith('sl:');
-  sub.innerHTML=[['po','ISM Sounding Calculator'],['sfc','SFC Calculator'],['adv','SFC Correction Advisor'],['logs','ISM Logs'],['slogs','SFC Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
-  +(tab=='po'||tab=='adv'?`<button class="svb" data-sv="1">Save</button>`:tab=='sfc'?`<button class="svb" data-ssv="1">Save</button>`:'')
+ if(ism){const cb=curRec(),onI=tab=='po'||tab=='adv'||tab=='logs'||tab.startsWith('lg:');
+  sub.innerHTML=[['po','ISM Sounding Calculator'],['adv','SFC Correction Advisor'],['logs','ISM Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
+  +(tab=='po'||tab=='adv'?`<button class="svb" data-sv="1">Save</button>`:'')
   +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')
-  +slt.map(id=>{const l=slogs().find(x=>x.id==id);return l?`<button data-t="sl:${id}" class="${tab=='sl:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-slx="${id}">✕</i></button>`:''}).join('')
-  +(cb&&onI&&!lt.includes(cb.id)?`${S.lock?'<button class="svb" data-unlock="1">Edit</button>':''}<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(cb.batch)}</small></div><i data-detach="1" title="Start a new batch">✕</i></span>`:'')
-  +(sb&&onS&&!slt.includes(sb.id)?`${S.slock?'<button class="svb" data-sunlock="1">Edit</button>':''}<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(sb.batch)}</small></div><i data-sdetach="1" title="Start a new SFC log">✕</i></span>`:'')}else if(eo){const cb=eoCurRec();sub.innerHTML=[['eo','Pacific Sunrise'],['elogs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
+  +(cb&&onI&&!lt.includes(cb.id)?`${S.lock?'<button class="svb" data-unlock="1">Edit</button>':''}<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(cb.batch)}</small></div><i data-detach="1" title="Start a new batch">✕</i></span>`:'')}else if(eo){const cb=eoCurRec();sub.innerHTML=[['eo','Pacific Sunrise'],['elogs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab.startsWith('el:')?'':`<button class="svb" data-esv="1">Save</button>`)
   +`<span class="sp"></span>`+eoLt.map(id=>{const l=eoLogs().find(x=>x.id==id);return l?`<button data-t="el:${id}" class="${tab=='el:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-elx="${id}">✕</i></button>`:''}).join('')+(cb&&!eoLt.includes(cb.id)?`<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(cb.batch)}</small></div><i data-edet="1" title="Start a new batch">✕</i></span>`:'')}
- $('#mn').classList.toggle('act',tab=='tank'||tab=='den'||tab=='guide');$('#mm').classList.remove('on');$('#rs').disabled=!['po','sfc','tank','den','eo','adv'].includes(tab)}
+ $('#mn').classList.toggle('act',tab=='tank'||tab=='den'||tab=='guide');$('#mm').classList.remove('on');$('#rs').disabled=!['po','tank','den','eo','adv'].includes(tab)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 const snapshot=()=>{const f=clone(Object.assign({},D,S.f)),p=pr(f.prod);return{bl:S.bl=='c'?'c':'r',f,c:clone(S.c),p:{c:p.c,n:p.n,k:p.k},mo:clone(S.mo||{})}};
 const refresh=()=>{if(tab=='po')main();else if(tab=='logs')logsMain()};
@@ -542,7 +461,6 @@ function doSave0(batch,link){const now=new Date().toISOString(),sn=snapshot();le
  rec.prod=rec.bl=='c'?(((rec.c||{}).prod||'').trim()||'Custom blend'):rec.p.c+' — '+rec.p.n;rec.mt=rec.bl=='c'?(rec.c||{}).mt:rec.f.mt;
  let ls='';if(link){try{rec.adv=window.advLinkSave?window.advLinkSave(rec):null}catch(er){rec.adv=null}if(rec.adv)ls=rec.adv.status=='saved'?' and linked to the SFC Correction Advisor':' and linked (waiting for the correction results)'}
  try{const sn=window.advSfcSnap?window.advSfcSnap():null;if(sn){rec.advSfc=sn;if(!ls)ls=' with the advisor SFC data'}}catch(er){}
- if(Object.values((S.sfc&&S.sfc.v)||{}).some(x=>isFinite(num(x)))){rec.sfc=clone(S.sfc);rec.nmr=clone(S.nmr||{})}
  shareSet('logs',rec);save_();toast('Saved '+rec.batch+ls);navR();refresh()}
 let lkBatch;
 function askLink(batch){ovMode='lk';lkBatch=batch;const rc=curRec(),on=tab=='adv'||!!(rc&&rc.adv&&rc.adv.linked);
@@ -556,8 +474,8 @@ function askBatch(suf,err){bnKind='';ovMode='bn';bnPre=ismPre();
  $('#ov').classList.add('on');setTimeout(()=>{const i=$('#bn_in');if(i&&i.focus)i.focus()},30)}
 const bnClose=()=>{ovMode='';$('#ov').classList.remove('on');$('#ov').innerHTML=''};
 function bnOk(){const suf=($('#bn_in').value||'').trim(),er=bnErr(suf,bnKind);if(er){const b=$('#bn_er');b.textContent=er;b.style.display='block';return}const kd=bnKind;bnClose();if(kd=='eo')eoDoSave(bnPre+suf);else doSave(bnPre+suf)}
-function withSnap(rec,fn){const o={mo:S.mo,sfc:S.sfc,nmr:S.nmr,cur:S.cur,f:S.f,c:S.c,bl:S.bl,vd:S.vd};
- try{S.mo=clone(rec.mo)||{};S.sfc=clone(rec.sfc)||{};S.nmr=clone(rec.nmr)||{};S.cur=rec.id;S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.vd=rec.at;return fn()}finally{Object.assign(S,o)}}
+function withSnap(rec,fn){const o={mo:S.mo,cur:S.cur,f:S.f,c:S.c,bl:S.bl,vd:S.vd};
+ try{S.mo=clone(rec.mo)||{};S.cur=rec.id;S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.vd=rec.at;return fn()}finally{Object.assign(S,o)}}
 function logR(rec){const P=x=>{const n=num(x);return n>0?n:NaN};
  if(rec.bl=='c'){const st=Object.assign(cdef(),S.c),N=st.oils.length,man=P(st.man),mtp=P(st.mtp);
   const v={tank:st.tank,oil:st.oil,fn:st.fn,pct:P(st.pct),mt:P(st.mt),tp00:P(st.tp0),tp0:(isFinite(man)&&isFinite(mtp))?mtp:P(st.tp0),s1:P(st.s1),t1:P(st.t1),manual:isFinite(man),man,noEm:noEmP(st.prod),pn:st.oils[N-1].n,oils:st.oils.map(o=>({n:o.n,p:P(o.p),t:P(o.t)}))};
@@ -572,11 +490,7 @@ const repH=R=>{const v=R.v,SR=(l,H)=>{const o=H&&isFinite(H.S);return r(c(l,'wb'
  if(R.k=='cu')R.oils.forEach((o,i)=>rows.push(SR(i==R.oils.length-1?'Final':'After '+o.n,R.B?R.steps[i]:null)));
  else{if(R.k=='pc')rows.push(SR('Second',R.B&&R.B.sec));rows.push(SR('Final',R.B?R.B.fin:null))}
  return `<div class="card"><h3>Sounding report</h3><table class="blk rep">${rows.join('')}</table></div>`};
-function sfcLog(){const s=sfcS();if(!Object.values(s.v).some(x=>isFinite(num(x))))return'';
- let t=`<table class="sfc nr"><thead><tr><th>Sample</th>${SFT.map(x=>`<th>${x}°C</th>`).join('')}</tr></thead><tbody>`;
- for(let si=0;si<s.n;si++)t+=`<tr><td class="sn">${esc(sfProd(s,si).c)}</td>`+SFT.map((x,ti)=>{const g=sfcG(s,ti,si);return `<td class="av">${g.av||'—'}${g.ps=='Y'||g.ps=='N'?' '+pill(g.ps):''}</td>`}).join('')+'</tr>';
- return `<div class="card"><h3>SFC results (average of the three tubes)</h3>${S.nmr&&S.nmr.cal?'<div class="sub">Calibration: '+esc(S.nmr.cal)+'</div>':''}<div class="sf">${t}</tbody></table></div></div>`}
-function logsMain(){$('#app').innerHTML=`<div class="card"><h3>Saved logs</h3><div class="sub">Open a batch to see its manufacturing order, calculation and SFC results.</div><div class="i" style="margin:10px 0 4px"><input id="lg_q" type="text" placeholder="Search batch number, logbook number or product" value="${esc(lq)}"></div><div class="sub" data-shst></div><div id="lg_l"></div></div>`;logsList();shStat()}
+function logsMain(){$('#app').innerHTML=`<div class="card"><h3>Saved logs</h3><div class="sub">Open a batch to see its manufacturing order and calculation.</div><div class="i" style="margin:10px 0 4px"><input id="lg_q" type="text" placeholder="Search batch number, logbook number or product" value="${esc(lq)}"></div><div class="sub" data-shst></div><div id="lg_l"></div></div>`;logsList();shStat()}
 const recLb=rec=>{try{const cu=rec.bl=='c',st=cu?Object.assign(cdef(),rec.c):Object.assign({},D,rec.f||{}),d=String(st.lb||'').replace(/\D/g,'').slice(0,3);return d?lbPx(st,cu)+d.padStart(3,'0'):''}catch(e){return ''}};
 function logsList(){const q=lq.trim().toLowerCase(),L=logs().slice().sort((a,b)=>(b.upd||b.at).localeCompare(a.upd||a.at)).filter(l=>!q||(l.batch+' '+recLb(l)+' '+(l.prod||'')).toLowerCase().includes(q));
  $('#lg_l').innerHTML=L.length?L.map(l=>`<div class="lg" data-lg="${l.id}"><div><b>${esc(l.batch)}</b>${recLb(l)?` <span class="sub" style="display:inline;margin-left:8px">·</span> <b style="color:var(--acc)">${esc(recLb(l))}</b>`:''}<div class="sub">${esc(l.prod||'')} · ${l.bl=='c'?'Custom':'Regular'}${l.mt&&isFinite(+l.mt)?' · '+f(+l.mt,2)+' MT':''} · ${stamp(l.upd||l.at)}</div></div><div class="row"><button data-lg="${l.id}">Open</button><button data-lo="${l.id}">Load</button><button data-ld="${l.id}">Delete</button></div></div>`).join(''):'<div class="sub" style="margin-top:10px">No saved logs yet. Press Save to add the first one.</div>'}
@@ -585,13 +499,13 @@ function logMain(id){const rec=logs().find(x=>x.id==id);if(!rec){tab='logs';main
   if(R&&isFinite(R.tgt)&&isFinite(R.pst)){h+=repH(R)+R.warn.map(w=>`<div class="warn">${w}</div>`).join('')
    +`<div class="seg"><button data-lv="o" class="${lview=='o'?'on':''}">Manufacturing order</button><button data-lv="c" class="${lview=='c'?'on':''}">Calculation</button></div><div class="sc ${lview=='o'?'on':''}"><div class="paper">${mo(R,false)}</div></div><div class="sc ${lview=='c'?'on':''}"><div class="paper">${calcDoc(R)}</div></div>`}
   else h+='<div class="card sub">No ICF calculation was saved in this log.</div>';
-  return h+sfcLog()});
+  return h});
  $('#app').innerHTML=`<div class="card"><div class="lgh"><div><div class="big sm">${esc(rec.batch)}${recLb(rec)?` <span style="opacity:.6">·</span> <span style="color:var(--acc)">${esc(recLb(rec))}</span>`:''}</div><div class="sub">${esc(rec.prod||'')} · ${rec.bl=='c'?'Custom Blend':'Regular Blend'}${rec.mt&&isFinite(+rec.mt)?' · '+f(+rec.mt,2)+' MT':''}</div><div class="sub">Saved ${stamp(rec.at)}${rec.upd?' · updated '+stamp(rec.upd):''}</div></div><div class="row"><button class="go" data-lo="${id}">Load</button><button data-ld="${id}">Delete</button></div></div></div>${body}`}
 const rr=()=>tab=='logs'?logsMain():tab.startsWith('lg:')?logMain(tab.slice(3)):0;
 const openLog=id=>{if(!lt.includes(id))lt.push(id);tab='lg:'+id;main()};
 const closeLog=id=>{lt=lt.filter(x=>x!=id);if(tab=='lg:'+id)tab='logs';main()};
 let ovMode='',delId=null,delKind='';
-function askDel(id,kind){const rec=(kind=='eo'?eoLogs():kind=='sfc'?slogs():logs()).find(x=>x.id==id);if(!rec)return;delKind=kind||'';ovMode='del';delId=id;
+function askDel(id,kind){const rec=(kind=='eo'?eoLogs():logs()).find(x=>x.id==id);if(!rec)return;delKind=kind||'';ovMode='del';delId=id;
  $('#ov').innerHTML=`<div class="dlg"><h3>Delete log</h3><div class="sub" style="color:var(--ink)">Are you sure you want to delete this file?</div><div class="px" style="padding:10px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 10px">This cannot be undone.</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button class="dng" id="dl_ok">Delete</button></div></div>`;$('#ov').classList.add('on')}
 function delLog(id){shareDel('logs',id);S.logs=logs().filter(x=>x.id!=id);lt=lt.filter(x=>x!=id);if(S.cur==id)S.cur=null;save_();if(tab=='lg:'+id)tab='logs';main();toast('Log deleted')}
 function loadLog(id){const rec=logs().find(x=>x.id==id);if(!rec)return;if(rec.p&&!prods().some(x=>x.c==rec.p.c))S.cp.push({...rec.p});
@@ -599,41 +513,37 @@ function loadLog(id){const rec=logs().find(x=>x.id==id);if(!rec)return;if(rec.p&
 
 /* Load popup: tick where the saved log should be loaded, then every box is filled and stays editable */
 let ldId=null,ldKind='';
-const hasSfc=r=>Object.values((r&&r.sfc&&r.sfc.v)||{}).some(x=>isFinite(num(x)));
-function askLoad(id,kind){const rec=(kind=='sfc'?slogs():logs()).find(x=>x.id==id);if(!rec)return;ldId=id;ldKind=kind;ovMode='ld';
- const has={ism:kind=='ism',sfc:hasSfc(rec),adv:kind=='ism'&&!!((rec.adv&&rec.adv.state)||rec.advSfc)},
+function askLoad(id,kind){const rec=logs().find(x=>x.id==id);if(!rec)return;ldId=id;ldKind=kind;ovMode='ld';
+ const has={ism:kind=='ism',adv:kind=='ism'&&!!((rec.adv&&rec.adv.state)||rec.advSfc)},
  row=(k,t)=>`<label style="display:flex;gap:10px;align-items:center;margin:10px 0;color:var(--ink)${has[k]?'':';opacity:.45'}"><input type="checkbox" class="ld_cb" data-ldk="${k}" style="width:auto" ${has[k]?'checked':'disabled'}><span>${t}</span>${has[k]?'':'<span class="sub" style="margin:0 0 0 auto;font-size:12px">not in this log</span>'}</label>`;
- $('#ov').innerHTML=`<div class="dlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Load in:</h3><button id="bn_cx" title="Close" aria-label="Close" style="background:var(--inp);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;font:700 16px Barlow">✕</button></div><div class="px" style="padding:8px 0 2px">${esc(rec.batch)}</div>${row('ism','ISM Sounding Calculator')}${row('sfc','SFC Calculator')}${row('adv','SFC Correction Advisor')}<div class="sub" style="margin:0 0 12px">Every box is filled in from the log and stays editable.</div><div class="row" style="justify-content:flex-end"><button class="go" id="ld_ok"${has.ism||has.sfc||has.adv?'':' disabled'}>Load</button></div></div>`;$('#ov').classList.add('on')}
+ $('#ov').innerHTML=`<div class="dlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Load in:</h3><button id="bn_cx" title="Close" aria-label="Close" style="background:var(--inp);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;font:700 16px Barlow">✕</button></div><div class="px" style="padding:8px 0 2px">${esc(rec.batch)}</div>${row('ism','ISM Sounding Calculator')}${row('adv','SFC Correction Advisor')}<div class="sub" style="margin:0 0 12px">Every box is filled in from the log and stays editable.</div><div class="row" style="justify-content:flex-end"><button class="go" id="ld_ok"${has.ism||has.adv?'':' disabled'}>Load</button></div></div>`;$('#ov').classList.add('on')}
 document.addEventListener('change',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('ld_cb')){const b=document.getElementById('ld_ok');if(b)b.disabled=!document.querySelector('.ld_cb:checked')}});
-function doLoad(){if(ldKind=='hist'){doHistLoad();return}const kind=ldKind,rec=(kind=='sfc'?slogs():logs()).find(x=>x.id==ldId);if(!rec)return;const on=k=>{const c=document.querySelector('.ld_cb[data-ldk="'+k+'"]');return !!(c&&c.checked&&!c.disabled)},I=on('ism'),F=on('sfc'),A=on('adv');if(!I&&!F&&!A)return;bnClose();let first='',names=[];
+function doLoad(){if(ldKind=='hist'){doHistLoad();return}const kind=ldKind,rec=logs().find(x=>x.id==ldId);if(!rec)return;const on=k=>{const c=document.querySelector('.ld_cb[data-ldk="'+k+'"]');return !!(c&&c.checked&&!c.disabled)},I=on('ism'),A=on('adv');if(!I&&!A)return;bnClose();let first='',names=[];
  if(I){if(rec.p&&!prods().some(x=>x.c==rec.p.c))S.cp.push({...rec.p});S.f=clone(rec.f)||{};S.c=clone(rec.c);S.bl=rec.bl;S.mo=clone(rec.mo)||{};S.cur=rec.id;S.lock=false;first=first||'po';names.push('ISM Sounding Calculator')}
- if(F){S.sfc=clone(rec.sfc)||{};S.nmr=clone(rec.nmr)||{};S.scur=kind=='sfc'?rec.id:null;S.slock=false;first=first||'sfc';names.push('SFC Calculator')}
  if(A){try{if(rec.adv&&rec.adv.state)S.adv=clone(rec.adv.state);else if(rec.advSfc&&window.advLoadSfc){if(window.advReset)advReset();window.advLoadSfc(rec.advSfc)}}catch(er){}first=first||'adv';names.push('SFC Correction Advisor')}
  tab=first;save_();main();toast('Loaded '+rec.batch+' in '+names.join(', '))}
 /* Edit load (History & Analytics): load one history record into the tabs that are ticked */
 function askHistLoad(hid){const h=(S.hlogs||[]).find(x=>x.id==hid);if(!h)return;const lr=h.link?logs().find(x=>x.id==h.link):null;ldId=hid;ldKind='hist';ovMode='ld';
- const has={ism:!!lr,sfc:!!lr&&hasSfc(lr),adv:true},
+ const has={ism:!!lr,adv:true},
  row=(k,t)=>`<label style="display:flex;gap:10px;align-items:center;margin:10px 0;color:var(--ink)${has[k]?'':';opacity:.45'}"><input type="checkbox" class="ld_cb" data-ldk="${k}" style="width:auto" ${has[k]?'checked':'disabled'}><span>${t}</span>${has[k]?'':'<span class="sub" style="margin:0 0 0 auto;font-size:12px">not in this record</span>'}</label>`;
- $('#ov').innerHTML=`<div class="dlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Load to:</h3><button id="bn_cx" title="Close" aria-label="Close" style="background:var(--inp);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;font:700 16px Barlow">✕</button></div><div class="px" style="padding:8px 0 2px">${esc(h.name||h.id)}</div>${row('ism','ISM Sounding Calculator')}${row('sfc','SFC Calculator')}${row('adv','SFC Advisor')}<div class="sub" style="margin:0 0 12px">Every ticked tab is filled in from this record and stays editable. The ISM and SFC boxes need the ISM log this record was linked from.</div><div class="row" style="justify-content:flex-end"><button class="go" id="ld_ok">Load</button></div></div>`;$('#ov').classList.add('on')}
+ $('#ov').innerHTML=`<div class="dlg"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Load to:</h3><button id="bn_cx" title="Close" aria-label="Close" style="background:var(--inp);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:34px;height:34px;font:700 16px Barlow">✕</button></div><div class="px" style="padding:8px 0 2px">${esc(h.name||h.id)}</div>${row('ism','ISM Sounding Calculator')}${row('adv','SFC Advisor')}<div class="sub" style="margin:0 0 12px">Every ticked tab is filled in from this record and stays editable. The ISM box needs the ISM log this record was linked from.</div><div class="row" style="justify-content:flex-end"><button class="go" id="ld_ok">Load</button></div></div>`;$('#ov').classList.add('on')}
 window.askHistLoad=askHistLoad;
-function doHistLoad(){const h=(S.hlogs||[]).find(x=>x.id==ldId);if(!h)return;const lr=h.link?logs().find(x=>x.id==h.link):null,on=k=>{const c=document.querySelector('.ld_cb[data-ldk="'+k+'"]');return !!(c&&c.checked&&!c.disabled)},I=on('ism')&&!!lr,F=on('sfc')&&!!lr&&hasSfc(lr),A=on('adv');if(!I&&!F&&!A)return;bnClose();let first='',names=[];
+function doHistLoad(){const h=(S.hlogs||[]).find(x=>x.id==ldId);if(!h)return;const lr=h.link?logs().find(x=>x.id==h.link):null,on=k=>{const c=document.querySelector('.ld_cb[data-ldk="'+k+'"]');return !!(c&&c.checked&&!c.disabled)},I=on('ism')&&!!lr,A=on('adv');if(!I&&!A)return;bnClose();let first='',names=[];
  if(I){if(lr.p&&!prods().some(x=>x.c==lr.p.c))S.cp.push({...lr.p});S.f=clone(lr.f)||{};S.c=clone(lr.c);S.bl=lr.bl;S.mo=clone(lr.mo)||{};S.cur=lr.id;S.lock=false;first=first||'po';names.push('ISM Sounding Calculator')}
- if(F){S.sfc=clone(lr.sfc)||{};S.nmr=clone(lr.nmr)||{};S.scur=null;S.slock=false;first=first||'sfc';names.push('SFC Calculator')}
- if(A){let done=false;try{if(I&&lr.adv&&lr.adv.state&&!h.upd&&(F||!hasSfc(lr))){S.adv=clone(lr.adv.state);S.adv.hid=h.id;S.adv.page='adv';done=true}}catch(er){}
+ if(A){let done=false;try{if(I&&lr.adv&&lr.adv.state&&!h.upd){S.adv=clone(lr.adv.state);S.adv.hid=h.id;S.adv.page='adv';done=true}}catch(er){}
   if(!done){try{window.advLoadHist(h)}catch(er){}}first=first||'adv';names.push('SFC Advisor')}
  tab=first;save_();main();toast('Loaded '+(h.name||h.id)+' in '+names.join(', '))}
 /* (loading no longer locks anything: every box stays editable) */
-function applyLock(){const app=$('#app');if(app&&tab=='sfc'&&S.scur&&S.slock&&sfcCurRec()){if(!document.getElementById('lockn'))app.insertAdjacentHTML('afterbegin','<div class="sub" id="lockn" style="margin:0 0 8px">Viewing saved SFC log '+esc(sfcCurRec().batch)+'. Press Edit (top right) to change it.</div>');app.querySelectorAll('input,select').forEach(x=>{x.disabled=true});return}
+function applyLock(){const app=$('#app');
  if(!app||tab!='po'||!S.cur||!S.lock||!curRec())return;if(!document.getElementById('lockn'))app.insertAdjacentHTML('afterbegin','<div class="sub" id="lockn" style="margin:0 0 8px">Viewing saved log '+esc(curRec().batch)+'. Press Edit (top right) to change it.</div>');
  app.querySelectorAll('.card.np input,.card.np select,#add,#rm,#c_add,[data-crm],[data-bl],#sv,#cx').forEach(x=>{if(x.closest('.sv'))return;x.disabled=true})}
 {const _m=main;main=function(){_m.apply(this,arguments);try{applyLock()}catch(er){}}}
-{const _s=sfcMain;sfcMain=function(){_s.apply(this,arguments);try{applyLock()}catch(er){}}}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;let x;
  if(q('#mn')){$('#mm').classList.toggle('on');return}
  if(!q('.mw'))$('#mm').classList.remove('on');
  if(e.target.id=='ov'||q('#bn_cx')){bnClose();return}
  if(q('#bn_ok')){bnOk();return}
- if(q('#dl_ok')){const d=delId;bnClose();(delKind=='eo'?eoDelLog:delKind=='sfc'?sfcDelLog:delLog)(d);return}
+ if(q('#dl_ok')){const d=delId;bnClose();(delKind=='eo'?eoDelLog:delLog)(d);return}
  if(x=q('[data-lx]')){closeLog(x.dataset.lx);return}
  if(q('[data-unlock]')){S.lock=false;save_();navR();if(tab=='po')main();return}
  if(q('[data-detach]')){askSaveFirst('ism',()=>{S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};try{if(window.advReset)advReset()}catch(er){}save_();navR();refresh();markClean()});return}
@@ -765,66 +675,29 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset&&e.t
 
 /* ---------- Save: update the open batch or save as a new one ---------- */
 let smKind='';
-function askSaveMode(kind){smKind=kind;ovMode='sm';const rec=kind=='eo'?eoCurRec():kind=='sfc'?sfcCurRec():curRec();if(!rec)return;
+function askSaveMode(kind){smKind=kind;ovMode='sm';const rec=kind=='eo'?eoCurRec():curRec();if(!rec)return;
  $('#ov').innerHTML=`<div class="dlg"><h3>Save to Logs</h3><div class="sub" style="color:var(--ink)">This form is linked to a saved batch:</div><div class="px" style="padding:8px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 12px">Update it, or keep it as it is and save this as a new batch.</div><div class="row" style="justify-content:flex-end;flex-wrap:wrap"><button id="bn_cx">Cancel</button><button id="sm_new">Save as new batch</button><button class="go" id="sm_up">Update ${esc(rec.batch)}</button></div></div>`;
  $('#ov').classList.add('on')}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;
- if(q('#sm_up')){const k=smKind;bnClose();k=='eo'?eoDoSave():k=='sfc'?sfcDoSave():doSave();return}
+ if(q('#sm_up')){const k=smKind;bnClose();k=='eo'?eoDoSave():doSave();return}
  if(q('#sm_new')){const k=smKind;bnClose();
   if(k=='eo'){S.ecur=null;S.e=Object.assign({},EDEF,S.e,{ref:''});save_();navR();askEBatch('','')}
-  else if(k=='sfc'){S.scur=null;save_();navR();askSfcName((sfcS().lk&&sfcS().bc)||String((S.nmr||{}).cal||'').trim(),'')}
   else{S.cur=null;if(S.f)S.f.ref='';if(S.c)S.c.ref='';save_();navR();askBatch()}}},true);
 /* Leaving a file (the X on CURRENT FILE, or Reset): ask first whether to save it */
 let qsNext=null,qsKind='';
-function askSaveFirst(kind,next){const rec=kind=='sfc'?sfcCurRec():curRec();if(!rec||(kind!='sfc'&&!isDirty())){next();return}qsKind=kind;qsNext=next;ovMode='qs';
+function askSaveFirst(kind,next){const rec=curRec();if(!rec||!isDirty()){next();return}qsKind=kind;qsNext=next;ovMode='qs';
  $('#ov').innerHTML=`<div class="dlg"><h3>Save existing logs?</h3><div class="sub" style="color:var(--ink)">This file is open:</div><div class="px" style="padding:8px 0">${esc(rec.batch)}</div><div class="sub" style="margin:0 0 12px">Save your changes to it before you leave it?</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button id="qs_no">No</button><button class="go" id="qs_yes">Yes</button></div></div>`;$('#ov').classList.add('on')}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;const y=q('#qs_yes'),n=q('#qs_no');if(!y&&!n)return;const k=qsKind,nx=qsNext;qsNext=null;bnClose();
- if(y){try{if(k=='sfc')sfcDoSave();else{const r=curRec();doSave0(r?r.batch:'',!!(r&&r.adv&&r.adv.linked)||tab=='adv')}}catch(er){}}
+ if(y){try{const r=curRec();doSave0(r?r.batch:'',!!(r&&r.adv&&r.adv.linked)||tab=='adv')}catch(er){}}
  if(nx)nx()},true);
 function ismSaveClick(){if(curRec()){askSaveMode('ism');return}const st=S.bl=='c'?(S.c||{}):(S.f||{}),suf=String(st.ref||'').trim();bnPre=ismPre();const er=bnErr(suf,'');if(!er){doSave(ismPre()+suf);return}askBatch(suf,suf?er:'')}
 
-/* ---------- SFC logs: separate save system, freehand name ---------- */
-function askSfcName(pre,err){ovMode='sn';
- $('#ov').innerHTML=`<div class="dlg"><h3>Save SFC log</h3><div class="sub">Type any name for this SFC result.</div><div class="i" style="margin:12px 0 6px"><input id="sn_in" type="text" placeholder="e.g. VMV003 calibration 7 Dec" autocomplete="off" value="${esc(pre||'')}"></div><div class="warn" id="sn_er" style="display:${err?'block':'none'};margin-bottom:8px">${esc(err||'')}</div><div class="row" style="justify-content:flex-end"><button id="bn_cx">Cancel</button><button class="go" id="sn_ok">Save</button></div></div>`;
- $('#ov').classList.add('on');setTimeout(()=>{const i=$('#sn_in');if(i&&i.focus){i.focus();try{i.select()}catch(_){}}},30)}
-function sfcOk(){const name=($('#sn_in').value||'').trim(),er=!name?'Type a name first.':slogs().some(l=>l.batch.toLowerCase()==name.toLowerCase())?name+' is already saved. Use another name, or open it from SFC Logs.':'';
- if(er){const b=$('#sn_er');b.textContent=er;b.style.display='block';return}bnClose();sfcDoSave(name)}
-function sfcSaveClick(){if(sfcCurRec()){askSaveMode('sfc');return}askSfcName((sfcS().lk&&sfcS().bc)||String((S.nmr||{}).cal||'').trim(),'')}
-function sfcDoSave(name){const now=new Date().toISOString(),s=sfcS(),sn={sfc:clone(S.sfc||{}),nmr:clone(S.nmr||{})};let rec=sfcCurRec();
- if(rec)Object.assign(rec,sn,{upd:now});else{rec=Object.assign({id:'S'+Date.now().toString(36),batch:name,at:now},sn);slogs().push(rec);S.scur=rec.id}
- rec.prod=Array.from({length:s.n},(_,i)=>sfProd(s,i).c).join(', ');
- shareSet('slogs',rec);save_();toast('Saved '+rec.batch);navR()}
-function sfcWith(rec,fn){const o={sfc:S.sfc,nmr:S.nmr};try{S.sfc=clone(rec.sfc)||{};S.nmr=clone(rec.nmr)||{};return fn()}finally{Object.assign(S,o)}}
-function slogsMain(){$('#app').innerHTML=`<div class="card"><h3>Saved SFC logs</h3><div class="sub">Open a saved SFC result to see its readings, averages and NMR log sheet.</div><div class="i" style="margin:10px 0 4px"><input id="slg_q" type="text" placeholder="Search name or sample" value="${esc(sq)}"></div><div class="sub" data-shst></div><div id="slg_l"></div></div>`;slogsList();shStat()}
-function slogsList(){const q=sq.trim().toLowerCase(),L=slogs().slice().sort((a,b)=>(b.upd||b.at).localeCompare(a.upd||a.at)).filter(l=>!q||(l.batch+' '+(l.prod||'')).toLowerCase().includes(q));
- $('#slg_l').innerHTML=L.length?L.map(l=>`<div class="lg" data-slg="${l.id}"><div><b>${esc(l.batch)}</b><div class="sub">${esc(l.prod||'')} · ${stamp(l.upd||l.at)}</div></div><div class="row"><button data-slg="${l.id}">Open</button><button data-slo="${l.id}">Load</button><button data-sld="${l.id}">Delete</button></div></div>`).join(''):'<div class="sub" style="margin-top:10px">No saved SFC logs yet. Press Save on the SFC Calculator to add the first one.</div>'}
-function slogMain(id){const rec=slogs().find(x=>x.id==id);if(!rec){tab='slogs';main();return}
- const body=sfcWith(rec,()=>{const s=sfcS(),h=sfcLog(),o=[nmrEd,NRO,NRD];nmrEd=false;NRO=true;NRD=rec.at;let nm='';try{nm=nmrView(s,true)}finally{nmrEd=o[0];NRO=o[1];NRD=o[2]}
-  return (h||'<div class="card sub">No SFC readings were saved in this log.</div>')+`<div class="card"><h3>NMR log sheet</h3><div class="paper">${nm}</div></div>`});
- $('#app').innerHTML=`<div class="card"><div class="lgh"><div><div class="big sm">${esc(rec.batch)}</div><div class="sub">${esc(rec.prod||'')}</div><div class="sub">Saved ${stamp(rec.at)}${rec.upd?' · updated '+stamp(rec.upd):''}</div></div><div class="row"><button class="go" data-slo="${id}">Load</button><button data-sld="${id}">Delete</button></div></div></div>${body}`}
-const sfcOpenLog=id=>{if(!slt.includes(id))slt.push(id);tab='sl:'+id;main()};
-const sfcCloseLog=id=>{slt=slt.filter(x=>x!=id);if(tab=='sl:'+id)tab='slogs';main()};
-function sfcLoad(id){const rec=slogs().find(x=>x.id==id);if(!rec)return;S.sfc=clone(rec.sfc)||{};S.nmr=clone(rec.nmr)||{};S.scur=rec.id;S.slock=false;tab='sfc';save_();main();toast('Loaded '+rec.batch)}
-function sfcDelLog(id){shareDel('slogs',id);S.slogs=slogs().filter(x=>x.id!=id);slt=slt.filter(x=>x!=id);if(S.scur==id)S.scur=null;save_();if(tab=='sl:'+id)tab='slogs';main();toast('Log deleted')}
-document.addEventListener('click',e=>{const q=s=>e.target.closest?e.target.closest(s):null;let x;
- const hit=q('[data-slx],[data-sunlock],[data-sdetach],[data-ssv],[data-sld],[data-slo],[data-slg],#sn_ok');if(!hit)return;
- e.stopPropagation();if(!q('.mw'))$('#mm').classList.remove('on');
- if(q('#sn_ok')){sfcOk();return}
- if(x=q('[data-slx]')){sfcCloseLog(x.dataset.slx);return}
- if(q('[data-sunlock]')){S.slock=false;save_();navR();if(tab=='sfc')main();return}
- if(q('[data-sdetach]')){askSaveFirst('sfc',()=>{S.scur=null;S.slock=false;S.sfc={};S.nmr={};save_();navR();if(tab=='sfc')main()});return}
- if(q('[data-ssv]')){sfcSaveClick();return}
- if(x=q('[data-sld]')){askDel(x.dataset.sld,'sfc');return}
- if(x=q('[data-slo]')){askLoad(x.dataset.slo,'sfc');return}
- if(x=q('[data-slg]')){sfcOpenLog(x.dataset.slg);return}},true);
-document.addEventListener('input',e=>{if(e.target.id=='slg_q'){sq=e.target.value;slogsList()}});
-document.addEventListener('keydown',e=>{if(ovMode=='sn'&&$('#ov').classList.contains('on')&&e.key=='Enter'){e.preventDefault();sfcOk()}});
 const THEMES=[['cyan','Cyan'],['green','Green'],['orange','Orange'],['violet','Violet'],['rose','Rose']];
 function applyTheme(){const r=document.documentElement,m=S.mode=='light'?'light':'dark',t=S.theme||'cyan';r.dataset.mode=m;r.dataset.theme=t;$('#md').textContent=m=='light'?'Dark':'Light';
  $('#th').innerHTML=THEMES.map(x=>`<button class="dot${x[0]==t?' on':''}" data-th="${x[0]}" title="${x[1]}" aria-label="${x[1]} theme" style="--dc:var(--c-${x[0]})"></button>`).join('')}
 document.addEventListener('click',e=>{const t=e.target;if(t.id=='md'){S.mode=S.mode=='light'?'dark':'light';save_();applyTheme()}else if(t.dataset&&t.dataset.th){S.theme=t.dataset.th;save_();applyTheme()}});
 {const b=document.getElementById('stt'),chk=()=>b.classList.toggle('on',(window.scrollY||document.documentElement.scrollTop)>300);window.addEventListener('scroll',chk,{passive:true});b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});chk()}
-{if(S.f&&S.f.tank&&!['T-001','T-002'].includes(S.f.tank))S.f.tank='T-002';if(S.c&&S.c.tank&&!['T-001','T-002'].includes(S.c.tank))S.c.tank='T-002'}
+{['sfc','nmr','scur','slock','slogs'].forEach(k=>{delete S[k]});if(S.f&&S.f.tank&&!['T-001','T-002'].includes(S.f.tank))S.f.tank='T-002';if(S.c&&S.c.tank&&!['T-001','T-002'].includes(S.c.tank))S.c.tank='T-002'}
 const NEEDSKIP=/^(f_ref|c_ref|c_prod|a_c|a_n|lg_q|elg_q|bn_in|e_ref)$/;
 function markReq(){document.querySelectorAll('#app input[type=text]').forEach(i=>{const w=i.closest('.i');if(!w||w.classList.contains('ro')||NEEDSKIP.test(i.id)||i.classList.contains('q'))return;{const e0=!i.value.trim();w.classList.toggle('need',e0);w.classList.toggle('done',!e0)}})}
 const gaugeAnim=()=>document.querySelectorAll('.gauge i[data-to]').forEach(i=>{if(i.dataset.a)return;i.dataset.a=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.height=i.dataset.to+'%'}))});
@@ -839,7 +712,7 @@ const ghCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem(GHK)||'null')||{
 const SH={cfg:null,on:false,w:true,state:'off',halt:false,busy:false,etag:'',p:Promise.resolve(),t:null};
 const shTxt=()=>({off:'Logs are saved on this device only. Tap here to connect to the shared GitHub repo.',conn:'Connecting to GitHub…',live:'Shared with everyone through GitHub. Tap for settings.',ro:'View only: this token can read the shared logs but not save new ones.',auth:'GitHub rejected the access token. Tap here to update it.',norepo:'GitHub repo not found. Tap here to check the repo name and token.',err:'GitHub is not reachable. Showing what is on this device; will retry.'})[SH.state]||'';
 const shStat=()=>{document.querySelectorAll('[data-shst]').forEach(x=>{x.textContent=shTxt();x.setAttribute('data-st',SH.state)});const d=document.getElementById('sd');if(d){d.setAttribute('data-st',SH.state);d.title=shTxt()}if(typeof fxSkel=='function')fxSkel()};
-const shUi=()=>{navR();shStat();if(tab=='adv'&&window.advHistRefresh)advHistRefresh();if(tab=='logs'&&$('#lg_l'))logsList();else if(tab=='elogs'&&$('#elg_l'))eoLogsList();else if(tab=='slogs'&&$('#slg_l'))slogsList()};
+const shUi=()=>{navR();shStat();if(tab=='adv'&&window.advHistRefresh)advHistRefresh();if(tab=='logs'&&$('#lg_l'))logsList();else if(tab=='elogs'&&$('#elg_l'))eoLogsList()};
 const b64=s=>{let t='';new TextEncoder().encode(s).forEach(c=>t+=String.fromCharCode(c));return btoa(t)};
 const gh=(path,o)=>{o=o||{};const c=SH.cfg;return fetch('https://api.github.com/repos/'+c.repo+path,{method:o.method||'GET',cache:'no-store',headers:Object.assign({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},o.headers||{}),body:o.body?JSON.stringify(o.body):undefined})};
 const qs=ref=>'?ref='+encodeURIComponent(SH.cfg.branch);
@@ -867,7 +740,7 @@ async function shPush(){
   const [col,id]=k.split('/'),path=k+'.json';
   try{
    if(S.gq[k]=='del')await ghDel(path);
-   else{const rec=((col=='logs'?S.logs:col=='slogs'?S.slogs:col=='hlogs'?S.hlogs:S.elogs)||[]).find(x=>x.id==id);if(rec)await ghPut(path,rec)}
+   else{const rec=((col=='logs'?S.logs:col=='hlogs'?S.hlogs:S.elogs)||[]).find(x=>x.id==id);if(rec)await ghPut(path,rec)}
    delete S.gq[k];
   }catch(e){
    const s=e&&e.status;
@@ -886,22 +759,22 @@ async function shPull(){
   if(r.status==401){SH.state='auth';SH.halt=true;SH.on=false;shStat();return}
   if(r.ok){const j=await r.json();SH.etag=r.headers.get('ETag')||'';tree=j.tree||[]}
   else if(r.status!=404&&r.status!=409)throw{status:r.status};
-  const remote={};tree.forEach(t=>{if(t.type=='blob'&&/^(logs|elogs|slogs|hlogs)\/[\w-]+\.json$/.test(t.path))remote[t.path]=t.sha});
-  const have={logs:{},elogs:{},slogs:{},hlogs:{}},out={logs:{},elogs:{},slogs:{},hlogs:{}},jobs=[],gs=S.gsha;let changed=false;
-  (S.logs||[]).forEach(x=>have.logs[x.id]=x);(S.elogs||[]).forEach(x=>have.elogs[x.id]=x);(S.slogs||[]).forEach(x=>have.slogs[x.id]=x);(S.hlogs||[]).forEach(x=>have.hlogs[x.id]=x);
+  const remote={};tree.forEach(t=>{if(t.type=='blob'&&/^(logs|elogs|hlogs)\/[\w-]+\.json$/.test(t.path))remote[t.path]=t.sha});
+  const have={logs:{},elogs:{},hlogs:{}},out={logs:{},elogs:{},hlogs:{}},jobs=[],gs=S.gsha;let changed=false;
+  (S.logs||[]).forEach(x=>have.logs[x.id]=x);(S.elogs||[]).forEach(x=>have.elogs[x.id]=x);(S.hlogs||[]).forEach(x=>have.hlogs[x.id]=x);
   for(const p in remote){
    const col=p.split('/')[0],id=p.split('/')[1].slice(0,-5),cur=have[col][id],q=S.gq[col+'/'+id];
    if(q=='del'){gs[p]=remote[p];continue}
    if(q=='put'&&cur){out[col][id]=cur;gs[p]=remote[p];continue}
    if(cur&&gs[p]===remote[p])out[col][id]=cur;else jobs.push([p,col,id])}
-  for(const col of['logs','elogs','slogs','hlogs'])for(const id in have[col]){
+  for(const col of['logs','elogs','hlogs'])for(const id in have[col]){
    const p=col+'/'+id+'.json',k=col+'/'+id;if(remote[p]||S.gq[k]=='del')continue;
    if(S.gq[k]=='put'||!gs[p]){out[col][id]=have[col][id];S.gq[k]='put';delete gs[p]}else changed=true}
   const get=async([p,col,id])=>{const rr=await gh('/git/blobs/'+remote[p],{headers:{Accept:'application/vnd.github.raw+json'}});if(!rr.ok)throw{status:rr.status};
    const x=JSON.parse(await rr.text());if(x&&typeof x=='object'){x.id=id;out[col][id]=x;gs[p]=remote[p];changed=true}};
   for(let i=0;i<jobs.length;i+=6)await Promise.all(jobs.slice(i,i+6).map(get));
   for(const p of Object.keys(gs))if(!remote[p])delete gs[p];
-  S.logs=Object.values(out.logs);S.elogs=Object.values(out.elogs);S.slogs=Object.values(out.slogs);S.hlogs=Object.values(out.hlogs);
+  S.logs=Object.values(out.logs);S.elogs=Object.values(out.elogs);S.hlogs=Object.values(out.hlogs);
   SH.state=SH.w?'live':'ro';save_();if(changed)shUi();else shStat();
   shFlush();
  }catch(e){SH.etag='';SH.state='err';shStat()}
@@ -1055,7 +928,7 @@ applyTheme();main();markReq();gaugeAnim();
 /* v28: unsaved-change tracking, save prompts and + Create New Blend */
 let BASE_SIG='';
 const SIG_SKIP=['hist','hv','ah','page','sugc','hid','otab','mtab','top','ord','last'];
-const sigNow=()=>{try{return JSON.stringify([S.f,S.c,S.bl,S.mo,S.sfc,S.nmr,S.adv],(k,v)=>SIG_SKIP.includes(k)?undefined:v)}catch(e){return''}};
+const sigNow=()=>{try{return JSON.stringify([S.f,S.c,S.bl,S.mo,S.adv],(k,v)=>SIG_SKIP.includes(k)?undefined:v)}catch(e){return''}};
 const markClean=ms=>{setTimeout(()=>{BASE_SIG=sigNow()},ms===undefined?900:ms)};
 const isDirty=()=>BASE_SIG!==''&&sigNow()!==BASE_SIG;
 const needSave=()=>!!curRec()&&isDirty();
@@ -1067,7 +940,7 @@ const needSave=()=>!!curRec()&&isDirty();
  const _dl=doLoad;doLoad=function(){const r=_dl.apply(this,arguments);markClean();return r};
  const _dh=doHistLoad;doHistLoad=function(){const r=_dh.apply(this,arguments);markClean();return r}}
 window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue='';return ''}});
-function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};S.sfc={};S.nmr={};S.scur=null;S.slock=false;msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('All clear. Ready for a new blend');markClean()}
+function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('All clear. Ready for a new blend');markClean()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cnb');if(!b)return;if(needSave())askSaveFirst('ism',newBlendGo);else newBlendGo()},true);
 markClean(1500);
-</script><script src="sfc-advisor.js?v=20261214b"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261214c"></script></body></html>
