@@ -924,8 +924,6 @@ html.fx #sv_msg.pre::before{content:'';display:inline-block;width:14px;height:18
 .fxp{position:fixed;left:50%;top:0;width:5px;margin-left:-2.5px;height:0;z-index:9997;pointer-events:none;border-radius:0 0 4px 4px;background:linear-gradient(var(--oil),rgba(255,255,255,.25));animation:fxpour 1.2s ease-in forwards}
 html.fx .lg.fxnew{animation:fxslide .5s both,fxglow 1.6s}html.fx .lg.fxdrain{animation:fxdr .38s ease-in forwards;transform-origin:bottom}
 html.fx #nav button,html.fx #sub button{position:relative}
-html.fx #nav button.on::after,html.fx #sub button.on::after{content:'';position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--oil);border-radius:0 50% 50% 50%;transform:rotate(45deg)}
-html.fx #nav button.fxpop::after,html.fx #sub button.fxpop::after{animation:fxdi .6s}
 html.fx h1 span::after{content:'';display:inline-block;width:10px;height:10px;margin-left:10px;background:var(--oil);border-radius:0 50% 50% 50%;transform:rotate(45deg);vertical-align:2px}
 html.fx h1 span:hover::after,html.fx h1 span:active::after{animation:fxwb .7s}
 .fxr{position:fixed;top:-20px;width:9px;height:9px;background:var(--oil);border-radius:0 50% 50% 50%;transform:rotate(45deg);z-index:9996;pointer-events:none;animation:fxrn 2s linear forwards}
@@ -1000,4 +998,4 @@ window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.re
 function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('All clear. Ready for a new blend');markClean()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cnb');if(!b)return;if(needSave())askSaveFirst('ism',newBlendGo);else newBlendGo()},true);
 markClean(1500);
-</script><script src="sfc-advisor.js?v=20261214g"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261215a"></script></body></html>

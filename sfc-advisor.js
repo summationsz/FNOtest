@@ -1050,7 +1050,7 @@ const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').ma
 .oil{fill:var(--oilc);stroke:var(--oilc);stroke-width:1.7;stroke-linejoin:round}
 .oilx{fill:var(--oilx)}.oilh{stroke:var(--oilh);fill:none}
 .spk{stroke:var(--oilx);fill:none;stroke-width:1.6;stroke-linecap:round;animation:avtwk 3s ease-in-out infinite}
-.avtabs button{position:relative;overflow:visible}
+.avtabs button,#nav button,#sub button{position:relative;overflow:visible}
 @keyframes avpour{0%{transform:scaleY(0);opacity:.2}60%{transform:scaleY(1.12)}100%{transform:scaleY(1);opacity:1}}
 .oilcap.pour{transform-origin:50% 6px;animation:avpour .75s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes avdrip{0%,100%{transform:scaleY(.78)}50%{transform:scaleY(1)}}
@@ -1112,10 +1112,10 @@ const rnd_=seed=>{let s=seed>>>0||1;return()=>((s=(Math.imul(s,1664525)+10139042
 const q1_=n=>Math.round(n*10)/10,cl_=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp_=(a,b,t)=>a+(b-a)*t,sm_=(a,b,t)=>cl_((t-a)/(b-a),0,1),ez_=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 /* ---- oil spill: a band of oil on top of an element with drips that slowly grow and sometimes fall ---- */
 function oilBits(r,x,by,len,ws,i){const dur=(4+r()*3).toFixed(1),dy=(-r()*4).toFixed(1);return `<g><rect class="oil stem" x="${q1_(x-ws/2)}" y="${q1_(by-5)}" width="${q1_(ws)}" height="${q1_(len+5)}" rx="${q1_(ws/2)}" style="--dd:${dur}s;--dy:${dy}s"/><circle class="oil bulb" cx="${q1_(x)}" cy="${q1_(by+len)}" r="${q1_(ws*.8)}" style="--dd:${dur}s;--dy:${dy}s;--dl:${q1_(len)}px"/>`+(i<2?`<circle class="oil fall" cx="${q1_(x)}" cy="${q1_(by+len+ws)}" r="${q1_(ws*.5)}" style="--dy:${q1_(r()*3)}s"/>`:'')+'</g>'}
-function oilCap(w,seed,pour){const r=rnd_(seed),top=4,th=5.5;let n=Math.max(5,Math.round(w/18)),up=[],lo=[];for(let i=0;i<=n;i++){const x=2+(w-4)*i/n;up.push([x,top+(r()-.5)*2.2]);lo.push([x,top+th+(r()-.3)*4])}
+function oilCap(w,seed,pour,sml,pad){const r=rnd_(seed),top=4,th=sml?4.4:5.5;let n=Math.max(5,Math.round(w/18)),up=[],lo=[];for(let i=0;i<=n;i++){const x=2+(w-4)*i/n;up.push([x,top+(r()-.5)*2.2]);lo.push([x,top+th+(r()-.3)*4])}
  const sm=p=>{let d='M'+q1_(p[0][0])+' '+q1_(p[0][1]);for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];d+=`Q${q1_(a[0])} ${q1_(a[1])} ${q1_(a[0]/2+b[0]/2)} ${q1_(a[1]/2+b[1]/2)}`}const l=p[p.length-1];return d+`L${q1_(l[0])} ${q1_(l[1])}`};
- const d=sm(up)+sm(lo.slice().reverse()).replace(/^M/,'L')+'Z';let dr='';const zs=[[10,w*.17,13+r()*7,3.6+r()*1.2],[w*.82,w-10,8+r()*6,3+r()],[w*.3,w*.7,3.5+r()*3,2.8+r()*.8]].slice(0,w>140?3:2);
- zs.forEach((z,i)=>{dr+=oilBits(r,z[0]+r()*(z[1]-z[0]),top+th,z[2],z[3],i)})
+ const d=sm(up)+sm(lo.slice().reverse()).replace(/^M/,'L')+'Z';let dr='';const e_=Math.max(6,(pad||0)-5),zs=pad?[[3,e_,13+r()*7,3.6+r()*1.2],[w-e_,w-3,8+r()*6,3+r()]]:[[10,w*.17,13+r()*7,3.6+r()*1.2],[w*.82,w-10,8+r()*6,3+r()],[w*.3,w*.7,3.5+r()*3,2.8+r()*.8]].slice(0,w>140?3:2);
+ zs.forEach((z,i)=>{dr+=oilBits(r,z[0]+r()*(z[1]-z[0]),top+th,sml?z[2]*.55:z[2],sml?z[3]*.8:z[3],i)})
  let sk='';for(let i=0;i<3;i++){const sw=18+r()*Math.min(70,w*.3),x=6+r()*(w-sw-12);sk+=`<rect class="oilx" x="${q1_(x)}" y="${q1_(top+1.6+r()*1.4)}" width="${q1_(sw)}" height="1.8" rx=".9"/>`}
  sk+=`<path class="oilh" d="M${q1_(w*.08)} ${top+1.4}H${q1_(w*.42)}M${q1_(w*.55)} ${top+1.6}H${q1_(w*.7)}" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;
  for(let i=0;i<2;i++){const x=10+r()*(w-20),y=top+th+2+r()*5;sk+=`<path class="spk" d="M${q1_(x-3)} ${q1_(y)}H${q1_(x+3)}M${q1_(x)} ${q1_(y-3)}V${q1_(y+3)}" style="animation-delay:${q1_(r()*3)}s"/>`}
@@ -1124,7 +1124,13 @@ function oilBar(w,seed){const r=rnd_(seed),H=26;let dr='',sk='',i=0;for(let x=46
  for(let k=0;k<Math.max(3,Math.round(w/110));k++){const sw=22+r()*70;sk+=`<rect class="oilx" x="${q1_(r()*(w-sw))}" y="${q1_(5+r()*14)}" width="${q1_(sw)}" height="2.8" rx="1.4"/>`}
  sk+=`<path class="oilh" d="M10 5H${q1_(w*.35)}M${q1_(w*.45)} 5.6H${q1_(w*.8)}" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>`;for(let k=0;k<4;k++){const x=20+r()*(w-40),y=8+r()*10;sk+=`<path class="spk" d="M${q1_(x-3)} ${q1_(y)}H${q1_(x+3)}M${q1_(x)} ${q1_(y-3)}V${q1_(y+3)}" style="animation-delay:${q1_(r()*3)}s"/>`}
  return `<svg width="${w}" height="${H+44}" viewBox="0 0 ${w} ${H+44}" style="position:absolute;left:0;top:0"><defs><clipPath id="avldc"><rect id="avldr" x="0" y="-60" width="0" height="220"/></clipPath></defs><g clip-path="url(#avldc)"><rect class="oil" x="1.2" y="1.2" width="${w-2.4}" height="${H-2.4}" rx="12"/>${sk}${dr}</g><g id="avldb"><ellipse class="oil" cx="0" cy="13" rx="14" ry="13"/><circle class="oil" cx="-9" cy="27" r="4.2"/><path class="oilh" d="M-6 6Q2 3 8 8" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></g></svg>`}
-function oilTabs(pour){document.querySelectorAll('.avtabs button').forEach(b=>{const old=b.querySelector(':scope>.oilcap');if(!b.classList.contains('on')){if(old)old.remove();return}const w=b.offsetWidth;if(old&&+old.dataset.w===w&&!pour)return;if(old)old.remove();b.insertAdjacentHTML('beforeend',oilCap(w,hs_(b.dataset.avp||'x')+7,pour&&!RM))})}
+const OKEY={},OCH={'#nav':-1e9,'#sub':-1e9};
+function oilTabs(pour){['#nav','#sub'].forEach(sl=>{const e=document.querySelector(sl),on=e&&e.querySelector('button.on'),k=on?(on.dataset.t||on.textContent):'';if(OKEY[sl]!==undefined&&OKEY[sl]!==k)OCH[sl]=performance.now();OKEY[sl]=k});const nw=performance.now();
+ document.querySelectorAll('.avtabs button,#nav button,#sub button').forEach(b=>{const old=b.querySelector(':scope>.oilcap');if(!b.classList.contains('on')){if(old)old.remove();return}const w=b.offsetWidth;if(!w)return;if(old&&+old.dataset.w===w)return;if(old)old.remove();b.insertAdjacentHTML('beforeend',oilCap(w,hs_(b.dataset.avp||b.dataset.t||b.id||b.textContent)+7,(pour||nw-OCH['#'+((b.closest('#nav,#sub')||{}).id)]<700)&&!RM,!!b.closest('#sub'),parseFloat(getComputedStyle(b).paddingLeft)||10))})}
+/* every tab row of the app (ISM / EO, the sub tabs and the advisor tabs) gets the oil spill; it pours onto a tab for a moment after you switch to it */
+(function(){let t=0;const go=()=>{t=0;try{oilTabs()}catch(e){}};const arm=()=>{clearTimeout(t);t=setTimeout(go,30)};
+ ['#nav','#sub'].forEach(sl=>{const e=document.querySelector(sl);if(e)new MutationObserver(arm).observe(e,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{oilTabs()}catch(e){}});go()})();
 window.addEventListener('resize',()=>{clearTimeout(oilTabs.h);oilTabs.h=setTimeout(()=>{try{oilTabs()}catch(e){}},150)});
 
 /* ---- chunked search with a live loading panel ---- */
