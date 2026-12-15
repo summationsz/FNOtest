@@ -150,7 +150,17 @@ nav.hid{display:none}#sub{border-bottom:1px solid var(--line);padding-bottom:8px
 .avtk.go .avtq.b{animation:avtf .8s ease-out both}.avtk.go .avtq.a{animation:avtf .9s .8s ease-out both}@keyframes avtf{from{height:0}to{height:var(--h)}}@media(prefers-reduced-motion:reduce){.avtk.go .avtq,.avsd,.avsw{animation:none;transition:none}}
 .avth{display:block;position:relative;height:6px;border-radius:3px;background:var(--inp);border:1px solid var(--line);margin-top:4px;overflow:visible}.avth i{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:#ff6b6b;border-radius:3px;animation:avthf .8s ease-out both}.avth.ok i{background:var(--okc)}.avth u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.8}@keyframes avthf{from{width:0}to{width:var(--p)}}
 .avspl.draw{stroke-dasharray:1;animation:avspd 1.2s ease-out both}@keyframes avspd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.avth i,.avspl.draw{animation:none}}
-</style></head><body><div class="w">
+/* v49: Saved logs button colours + tab-row hit areas */
+.lg [data-lo]{background:#1f9d57;border-color:#1f9d57;color:#fff}
+.lg [data-ldup]{background:#2563eb;border-color:#2563eb;color:#fff}
+.lg [data-ld],.lg [data-eld]{background:#c62839;border-color:#c62839;color:#fff}
+.lg [data-lo]:hover,.lg [data-ldup]:hover,.lg [data-ld]:hover,.lg [data-eld]:hover{filter:brightness(1.15)}
+#nav button::before,#nav button::after,#sub button::before,#sub button::after{pointer-events:none!important}
+#sub .svb{margin-left:12px}
+</style></head><body><script>(()=>{let t=0,was=false;const ov=()=>document.getElementById('ov'),isOn=()=>{const o=ov();return !!(o&&o.classList.contains('on'))};
+document.addEventListener('click',e=>{const g=e.target&&e.target.closest?e.target.closest('#ov'):null;
+if(isOn()&&g&&e.target.id!=='ov'&&Date.now()-t<450){e.stopImmediatePropagation();e.preventDefault();return}
+setTimeout(()=>{const n=isOn();if(n&&!was)t=Date.now();was=n},0)},true)})();</script><div class="w">
 <h1><span>Fats and Oil</span><div class="hb"><div class="hr"><button id="md">Light</button><div class="th" id="th"></div><button id="rs" title="Resets this tab only">Reset</button></div><div class="mw"><button id="mn" aria-label="Tools" title="Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Tools</button><div class="mm" id="mm"><button data-t="tank">Volume to Sounding</button><button data-t="den">Density to Temperature</button><button data-t="guide">Tank guide</button><button data-t="spec">Shortening Specifications</button></div></div></div></h1>
 <nav id="nav"></nav><nav id="sub"></nav><div id="app"></div></div>
 <div class="toast" id="toast"></div><div class="ov" id="ov"></div>
@@ -1041,4 +1051,4 @@ window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.re
 function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('All clear. Ready for a new blend');markClean()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cnb');if(!b)return;if(needSave())askSaveFirst('ism',newBlendGo);else newBlendGo()},true);
 markClean(1500);
-</script><script src="sfc-advisor.js?v=20261215o"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261215p"></script></body></html>
