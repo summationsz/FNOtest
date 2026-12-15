@@ -1,6 +1,8 @@
 /* SFC Correction Advisor: plugs into the Fats and Oil app (ISM tab). Needs the app's own tables and helpers. */
 (function(){
 'use strict';
+/* a value saved as NaN comes back as null after a reload, and the global isFinite(null) is true, which sent null into toFixed and crashed the advisor. Inside this file null is never a finite number. */
+const isFinite=v=>v!==null&&window.isFinite(v);
 /* live state of the (chunked) suggestion search: progress bar, counters, best option so far */
 const PG={on:false,cancel:false,tested:0,draws:0,best:null,frac:0,base:0,span:0.9,ri:0,lf:0,ph:1,si:0,pi:0,wi:0,pass:1,use:[],t0:0};
 const PGb=c=>{if(!c||!isFinite(c.ok))return;const b=PG.best;if(!b||c.ok>b.ok||(c.ok==b.ok&&c.cd<b.cd-1e-9))PG.best={ok:c.ok,cd:c.cd,tot:c.tot,g:c.g.slice(),use:PG.use.slice()}};
@@ -1074,7 +1076,7 @@ function prevUI(){if(typeof tab=='undefined'||tab!='adv')return;const l=document
 {const _rp=run_;run_=function(){const r=_rp.apply(this,arguments);try{prevUI()}catch(e){}try{sugUI()}catch(e){}return r}}
 document.addEventListener('input',()=>{try{prevUI()}catch(e){}});document.addEventListener('change',()=>{try{prevUI()}catch(e){}});
 function main_(){main1_();lkAll();try{oilTabs(false)}catch(e){}}
-window.advMain=function(){try{main_()}catch(err){$('#app').innerHTML='<div class="card warn">The SFC Correction Advisor could not load: '+esc(err&&err.message||err)+'</div>'}};
+window.advMain=function(){try{main_()}catch(err){try{console.error(err)}catch(e2){}const st=String(err&&err.stack||'').split('\n').slice(1,4).map(x=>x.replace(/\(?(https?|file):[^)]*\/([^\/)]+)\)?/,'($2)').trim()).join(' < ');$('#app').innerHTML='<div class="card warn">The SFC Correction Advisor could not load: '+esc(err&&err.message||err)+(st?'<div class="sub" style="margin-top:6px;opacity:.8">Where: '+esc(st)+'</div>':'')+'</div>'}};
 /* ================= ANIMATIONS (v34): oil spill, loading bar, NRMCEM visual, small touches ================= */
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 (function(){if(document.getElementById('av_css2'))return;const st=document.createElement('style');st.id='av_css2';st.textContent=`
