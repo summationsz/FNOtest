@@ -32,7 +32,7 @@ function prodProfile(name){
  return{p,src:hs.length?'history of '+hs.length+' batch'+(hs.length>1?'es':''):'spec window midpoint'}}
 
 /* ---------- state ---------- */
-const st=()=>{const s=S.ba=S.ba||{};if(s.v!==1)Object.assign(s,{v:1,prod:'',mode:'c',mt:'',io:'',isn:'',itp:'',sel:{},open:1,all:0});return s};
+const st=()=>{const s=S.ba=S.ba||{};if(s.v!==1)Object.assign(s,{v:1,prod:'',mode:'c',mt:'',io:'',isn:'',itp:'',sel:{},open:1,all:0});if(!s.mul)s.mul={};return s};
 let RES=null,RUN=false;
 
 function prevBlend(code){
@@ -41,8 +41,9 @@ function prevBlend(code){
   if(!L.length)return null;const r=L[0];let names=[];
   if(r.bl=='c'&&r.c&&Array.isArray(r.c.oils))names=r.c.oils.map(o=>o&&o.n);
   else if(r.f){names=[r.f.pn||'POL 1.5R'];if(r.p.k=='pc')names.push('CNO')}
-  names=[...new Set(names.filter(n=>n&&(TANKO.includes(n)||CHG.includes(n))&&allowed(code,n)))];
-  return{rec:r,names,batch:r.batch||r.name||'',at:r.at}}catch(e){return null}}
+  const cnt={};names.forEach(n=>{if(n)cnt[n]=(cnt[n]||0)+1});names=[...new Set(names.filter(n=>n&&(TANKO.includes(n)||CHG.includes(n))&&allowed(code,n)))];
+  return{rec:r,names,cnt,batch:r.batch||r.name||'',at:r.at}}catch(e){return null}}
+const mulOf=(s,n,pb)=>{const v=+s.mul[n];return v>=1&&v<=4?v:Math.min(4,(pb&&pb.cnt&&pb.cnt[n])||1)};
 const dateTxt=a=>{try{const d=new Date(a);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return''}};
 const chosen=s=>{const pb=s.mode=='p'?prevBlend(s.prod):null;return s.mode=='p'?(pb?pb.names.slice():[]):TANKO.concat(CHG).filter(n=>s.sel[n]&&allowed(s.prod,n))};
 
@@ -60,7 +61,10 @@ const chosen=s=>{const pb=s.mode=='p'?prevBlend(s.prod):null;return s.mode=='p'?
 .ba-cols h4{margin:0 0 4px;font:700 13px Barlow,sans-serif;color:var(--mut)}
 .ba-ck{display:flex;align-items:center;gap:10px;padding:9px 6px;border-radius:8px;font:600 15px Barlow,sans-serif;color:var(--ink);cursor:pointer}
 .ba-ck:hover{background:var(--tint)}
-.ba-ck input{width:18px;height:18px;flex:none;accent-color:var(--btn)}
+.ba-ck input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--btn)}
+.ba-ck>span{flex:1;min-width:0}
+.ba-mu{flex:none;font:600 14px Barlow,sans-serif;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px}
+.ba-mu[disabled]{opacity:.45}
 .ba-ck.dis{opacity:.4;cursor:not-allowed}.ba-ck.lock{cursor:default}.ba-ck.lock:hover{background:none}
 @media(max-width:560px){.ba-cols{grid-template-columns:1fr}}
 .ba-go{font:700 16px Barlow,sans-serif;background:var(--btn);border:1px solid var(--btn);color:#fff;border-radius:9px;padding:11px 22px}
@@ -121,11 +125,12 @@ function build(s,dry){
  const prof=n=>{if(CHG.includes(n)){const r=prodProfile(n);src[n]=r.src;return r.p}
   const b=base[n=='POL 1.5R'||n=='POL 2.5R'?'RBD POL':n];if(b)src[n]='fitted profile';return b};
  const init={n:s.io,p:prof(s.io)};if(!init.p)return{err:'No SFC profile for '+s.io+'.'};
+ const pbm=s.mode=='p'?prevBlend(s.prod):null,mul={};names.forEach(n=>mul[n]=mulOf(s,n,pbm));
  const cands=names.map(n=>({n,p:prof(n)})).filter(c=>c.p);if(!cands.length)return{err:'No SFC profile for the ticked oils.'};
  const rg=T.map(t=>sfRg(spec.r[t])),mid=[],hw=[];
  rg.forEach((r,j)=>{if(!r){mid[j]=0;hw[j]=1;return}if(r.max!==undefined){mid[j]=r.max*0.6;hw[j]=Math.max(r.max*0.4,0.5)}else{mid[j]=(r.lo+r.hi)/2;hw[j]=Math.max((r.hi-r.lo)/2,0.5)}});
  let tol=0.2;try{const t=parseFloat(String((S.adv||{}).tol).replace(',','.'));if(isFinite(t)&&t>=0)tol=t}catch(e){}
- return{code,spec:spec.c,M,em,oilMass,W0,init,cands,rg,mid,hw,tol,k:P.k||0.256,rms:isFinite(P.rms)?P.rms:2,fit:!!P.fit,nfit:P.n||0,missing:!!P.missing,src,T,nt:rg.filter(Boolean).length,tested:0,best:null}}
+ return{code,mul,spec:spec.c,M,em,oilMass,W0,init,cands,rg,mid,hw,tol,k:P.k||0.256,rms:isFinite(P.rms)?P.rms:2,fit:!!P.fit,nfit:P.n||0,missing:!!P.missing,src,T,nt:rg.filter(Boolean).length,tested:0,best:null}}
 
 function score(B,pr,x){
  const nc=x.length,T=B.T.length;let ok=0,z=0;
@@ -162,7 +167,8 @@ function finalize(B,b){
  let cur=ev();const mv=known?comps.map((_,i)=>i).slice(1):comps.map((_,i)=>i),lo0=known?FL:Math.ceil(B.oilMass*0.05/10)*10;
  for(const step of [100,50,20,10]){let imp=true,it=0;while(imp&&it++<60){imp=false;
   for(const a of mv)for(const c of mv){if(a==c)continue;const minC=(c==0&&!known)?lo0:FL;if(w[c]-step<minC)continue;w[a]+=step;w[c]-=step;const r=ev();if(better(r,cur)){cur=r;imp=true}else{w[a]-=step;w[c]+=step}}}}
- return{ok:cur.ok,z:cur.z,items:comps.map((c,i)=>({n:c.n,p:c.p,kg:w[i],init:i==0}))}}
+ const items=[];comps.forEach((c,i)=>{const m=i==0?1:Math.max(1,Math.min(B.mul[c.n]||1,Math.floor(w[i]/10)));if(m<=1){items.push({n:c.n,p:c.p,kg:w[i],init:i==0});return}let left=w[i];for(let k=0;k<m;k++){const v=k<m-1?Math.floor(w[i]/m/10)*10:left;items.push({n:c.n,p:c.p,kg:v,init:false});left-=v}});
+ return{ok:cur.ok,z:cur.z,items}}
 
 function* search(B){
  const n=B.cands.length,subs=[];
@@ -183,16 +189,16 @@ function drawOils(){
  const s=st(),w=q('#ba_s2');if(!w)return;
  const pb=s.mode=='p'?prevBlend(s.prod):null,lock=s.mode=='p',on=lock?(pb?pb.names:[]):null;
  const ck=n=>{const ok=!s.prod||allowed(s.prod,n),c=lock?on.includes(n):(!!s.sel[n]&&ok);
-  return `<label class="ba-ck${ok?'':' dis'}${lock?' lock':''}"${ok?'':' title="'+E(n)+' is not used for '+E(s.prod)+'"'}><input type="checkbox" data-o="${E(n)}"${c?' checked':''}${(!ok||lock)?' disabled':''}><span>${E(n)}</span></label>`};
+  return `<label class="ba-ck${ok?'':' dis'}${lock?' lock':''}"${ok?'':' title="'+E(n)+' is not used for '+E(s.prod)+'"'}><input type="checkbox" data-o="${E(n)}"${c?' checked':''}${(!ok||lock)?' disabled':''}><span>${E(n)}</span><select class="ba-mu" data-mu="${E(n)}" aria-label="Times ${E(n)} appears in the formulation" title="How many times ${E(n)} appears in the formulation"${(c&&ok)?'':' disabled'}>${[1,2,3,4].map(k=>`<option value="${k}"${k==mulOf(s,n,pb)?' selected':''}>×${k}</option>`).join('')}</select></label>`};
  let sub;
- if(!lock)sub='Tick the oils this blend may use. Oils the product cannot take are greyed out.';
+ if(!lock)sub='Tick the oils this blend may use. Oils the product cannot take are greyed out. The ×1 box is how many times the oil appears in the formulation (for example ×2 when LF PST is listed twice).';
  else if(!s.prod)sub='Pick a product type first. The oils of its previous blend are ticked for you.';
  else if(pb)sub='Previous blend of '+E(s.prod)+(pb.batch?': '+E(pb.batch):'')+(dateTxt(pb.at)?' ('+dateTxt(pb.at)+')':'')+'. These oils are ticked for you and cannot be edited.';
  else sub='No saved blend of '+E(s.prod)+' yet, so there is no previous blend to use. Switch to Custom blend.';
  w.innerHTML=`<h3>Oils to be used</h3><div class="sub" style="margin:2px 0 0">${sub}</div><div class="ba-cols"><div><h4>Tank farm oils</h4>${TANKO.map(ck).join('')}</div><div><h4>Change overs</h4>${CHG.map(ck).join('')}</div></div>
  <div class="row" style="margin-top:14px"><button type="button" class="ba-go" id="ba_go"${RUN?' disabled':''}>Generate Blend</button><span class="ba-msg" id="ba_msg" role="alert"></span></div>`}
 
-function chipsOf(it){return it.filter(x=>!x.init).map(x=>`<span class="ba-chip">${E(x.n)} <b>${pf(x.kg/RES.B.M*100)}%</b></span>`).join('')}
+function chipsOf(it){const g=[];it.filter(x=>!x.init).forEach(x=>{const o=g.find(y=>y.n==x.n);if(o){o.kg+=x.kg;o.c++}else g.push({n:x.n,kg:x.kg,c:1})});return g.map(x=>`<span class="ba-chip">${E(x.n)}${x.c>1?' ×'+x.c:''} <b>${pf(x.kg/RES.B.M*100)}%</b></span>`).join('')}
 function rowsOf(R,it){
  const B=R.B,rows=it.map(x=>[x.n+(x.init?' (initial oil)':''),x.kg]);
  if(B.em){rows.push(['DMG',B.em.dmg]);rows.push(['P6191',B.em.p61])}
@@ -289,7 +295,8 @@ function baMain(){
  root.addEventListener('change',e=>{const t=e.target,id=t.id;
   if(id=='ba_prod'){s.prod=t.value;save_();inval();drawOils();return}
   if(id=='ba_io'){s.io=t.value;save_();inval();return}
-  if(t.dataset&&t.dataset.o){s.sel[t.dataset.o]=t.checked?1:0;save_();inval()}});
+  if(t.dataset&&t.dataset.mu){s.mul[t.dataset.mu]=+t.value;save_();inval();return}
+  if(t.dataset&&t.dataset.o){s.sel[t.dataset.o]=t.checked?1:0;save_();inval();drawOils()}});
  root.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
   if(b.dataset.m){if(RUN)return;s.mode=b.dataset.m;save_();inval();root.querySelectorAll('.ba-seg button').forEach(x=>{const on=x.dataset.m==s.mode;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});drawOils();return}
   if(b.id=='ba_go'){go();return}
