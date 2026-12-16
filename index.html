@@ -323,6 +323,7 @@ function main(){
  if(tab=='eo'){eoMain();return}if(tab=='elogs'){eoLogsMain();return}if(tab.startsWith('el:')){eoLogMain(tab.slice(3));return}
  if(tab=='logs'){logsMain();return}
  if(tab.startsWith('lg:')){logMain(tab.slice(3));return}
+ if(tab=='ba'&&window.baMain){baMain();return}
  if(tab=='adv'){advMain();return}
  if(EX[tab]){if(EX[tab].html){$('#app').innerHTML=PGT[tab]+EX[tab].html();EX[tab].upd();return}$('#app').innerHTML=`${PGT[tab]}<div class="card"><div class="g">${EX[tab].o().join('')}</div></div><div class="card" id="out">${EX[tab].out()}</div>`;return}
  if(tab=='po'&&S.bl=='c'){cmain();return}
@@ -517,7 +518,7 @@ $('#app').addEventListener('click',e=>{const x=e.target.closest?e.target.closest
 const clone=x=>x==null?x:JSON.parse(JSON.stringify(x));
 const PGT={spec:'<div class="pt">Shortening Specifications</div>',guide:'<div class="pt">Tank guide</div>',tank:'<div class="pt">Volume to Sounding</div>',den:'<div class="pt">Density to Temperature</div>'};
 let lt=[],lview='o',lq='',lof='',lgArm=null,bnPre='',bnKind='';
-const inIsm=t=>t=='po'||t=='adv'||t=='logs'||t.startsWith('lg:');
+const inIsm=t=>t=='ba'||t=='po'||t=='adv'||t=='logs'||t.startsWith('lg:');
 const logs=()=>S.logs=S.logs||[];
 const curRec=()=>logs().find(x=>x.id==S.cur);
 const ismPre=()=>'MO-'+String(new Date().getFullYear()).slice(-2)+'-ISM-';
@@ -531,8 +532,8 @@ const stamp=d=>{const x=new Date(d);return dateTxt(d)+' '+String(x.getHours()).p
 function navR(){const ism=inIsm(tab),eo=inEo(tab);if(ism&&!tab.startsWith('lg:'))S.last=tab;if(ism)S.ctx='ism';if(eo)S.ctx='eo';
  $('#nav').innerHTML=`<button data-t="ism" class="${ism?'on':''}">ISM Calculator</button><button data-t="eo" class="${eo?'on':''}">EO Calculator</button>${ism?'<span class="sp"></span><button id="cnb" class="cnb" type="button">+ Create New Blend</button>':''}`;
  const sub=$('#sub');sub.classList.toggle('hid',!ism&&!eo);
- if(ism){const cb=curRec(),onI=tab=='po'||tab=='adv'||tab=='logs'||tab.startsWith('lg:');
-  sub.innerHTML=[['po','ISM Sounding Calculator'],['adv','SFC Correction Advisor'],['logs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
+ if(ism){const cb=curRec(),onI=tab=='ba'||tab=='po'||tab=='adv'||tab=='logs'||tab.startsWith('lg:');
+  sub.innerHTML=[['ba','Blend Advisor'],['po','ISM Sounding Calculator'],['adv','SFC Correction Advisor'],['logs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
   +(tab=='po'||tab=='adv'?`<button class="svb" data-sv="1">Save</button>`:'')
   +`<span class="sp"></span>`+lt.map(id=>{const l=logs().find(x=>x.id==id);return l?`<button data-t="lg:${id}" class="${tab=='lg:'+id?'on':''}">${esc(l.batch)}<i class="lx" data-lx="${id}">✕</i></button>`:''}).join('')
   +(cb&&onI&&!lt.includes(cb.id)?`${S.lock?'<button class="svb" data-unlock="1">Edit</button>':''}<span class="cfx"><div><b>CURRENT FILE:</b><small>${esc(cb.batch)}</small></div><i data-detach="1" title="Start a new batch">✕</i></span>`:'')}else if(eo){const cb=eoCurRec();sub.innerHTML=[['eo','Pacific Sunrise'],['elogs','Logs']].map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?'on':''}">${x[1]}</button>`).join('')
@@ -1048,7 +1049,8 @@ const needSave=()=>!!curRec()&&isDirty();
  const _dl=doLoad;doLoad=function(){const r=_dl.apply(this,arguments);markClean();return r};
  const _dh=doHistLoad;doHistLoad=function(){const r=_dh.apply(this,arguments);markClean();return r}}
 window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue='';return ''}});
-function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='po';save_();main();toast('All clear. Ready for a new blend');markClean()}
+function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='ba';save_();main();toast('All clear. Ready for a new blend');markClean()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cnb');if(!b)return;if(needSave())askSaveFirst('ism',newBlendGo);else newBlendGo()},true);
 markClean(1500);
-</script><script src="sfc-advisor.js?v=20261215q"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261215r"></script>
+<script src="blend-advisor.js?v=20261215r"></script></body></html>

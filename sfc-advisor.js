@@ -1076,6 +1076,7 @@ window.advLoadHist=function(h){const o=S.adv||{},k={tol:o.tol,me:o.me,k:o.k,runs
  a.src='none';a.sync=false;a.hid=h.id;a.page='adv';a.pn=h.name||'';a.prod=h.prod||'';a.tank=h.tank||'T-002';a.M=isFinite(h.M)?String(h.M):'';a.sb='';a.st='';a.ov={};a.af={};a.cd=[];a.fs2={};a.rec={};a.chain=[];a.act={};a.cdType='';a.base='';
  TL.forEach((t,j)=>{if(isFinite(h.before[j]))a.ov[t]=String(h.before[j]);if(isFinite(h.after[j]))a.af[t]=String(h.after[j])});
  Object.entries(h.oils||{}).forEach(([n,kg])=>a.cd.push({n,k:String(kg),t:h.oilT==null?'':String(h.oilT)}));if(!a.cd.length)a.cd.push({});save_()};
+window.advProfiles=function(){try{return{k:CAL.k,oils:OILS.map(o=>({n:o.n,cls:o.cls,p:o.p.slice()}))}}catch(e){return null}};
 window.advReset=function(){const o=S.adv||{},k={tol:o.tol,me:o.me,runs:o.runs,ord:o.ord};S.adv=undefined;const a=ad();Object.keys(k).forEach(x=>{if(k[x]!==undefined)a[x]=k[x]});save_()};
 /* ADD TO HISTORY (bottom of the Advisor tab): saves this correction to the history and refits the model with it */
 const ahName=(a,E)=>{const h0=a.hid&&a.hist.find(h=>h.id==a.hid);if(h0)return h0.name||h0.id;try{const f=newForm(a,E);return(String(f.type||'').trim()?String(f.type).trim()+'-':'')+'B#'+f.num}catch(e){return ''}};
