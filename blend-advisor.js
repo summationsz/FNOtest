@@ -62,9 +62,10 @@ const chosen=s=>{const pb=s.mode=='p'?prevBlend(s.prod):null;return s.mode=='p'?
 .ba-ck{display:flex;align-items:center;gap:10px;padding:9px 6px;border-radius:8px;font:600 15px Barlow,sans-serif;color:var(--ink);cursor:pointer}
 .ba-ck:hover{background:var(--tint)}
 .ba-ck input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--btn)}
-.ba-ck>span{flex:1;min-width:0}
-.ba-mu{flex:none;font:600 14px Barlow,sans-serif;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px}
-.ba-mu[disabled]{opacity:.45}
+.ba-ck>span{flex:0 1 auto;min-width:0}
+.ba-ck select.ba-mu{flex:none;width:58px;min-width:0;height:30px;font:600 14px Barlow,sans-serif;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px 4px;margin-left:auto}
+.ba-ck select.ba-mu[disabled]{opacity:.4}
+.ba-ck>span{white-space:nowrap}
 .ba-ck.dis{opacity:.4;cursor:not-allowed}.ba-ck.lock{cursor:default}.ba-ck.lock:hover{background:none}
 @media(max-width:560px){.ba-cols{grid-template-columns:1fr}}
 .ba-go{font:700 16px Barlow,sans-serif;background:var(--btn);border:1px solid var(--btn);color:#fff;border-radius:9px;padding:11px 22px}
