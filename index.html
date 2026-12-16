@@ -323,7 +323,7 @@ function main(){
  if(tab=='eo'){eoMain();return}if(tab=='elogs'){eoLogsMain();return}if(tab.startsWith('el:')){eoLogMain(tab.slice(3));return}
  if(tab=='logs'){logsMain();return}
  if(tab.startsWith('lg:')){logMain(tab.slice(3));return}
- if(tab=='ba'){if(window.baMain){baMain();return}$('#app').innerHTML='<div class="card"><h3>Blend Advisor</h3><div class="sub">blend-advisor.js did not load. Upload it to the repo next to index.html, then refresh with Ctrl+F5.</div></div>';return}
+ if(tab=='ba'){if(window.baMain)baMain();else $('#app').innerHTML='<div class="card" id="ba" style="min-height:260px"></div>';return}
  if(tab=='adv'){advMain();return}
  if(EX[tab]){if(EX[tab].html){$('#app').innerHTML=PGT[tab]+EX[tab].html();EX[tab].upd();return}$('#app').innerHTML=`${PGT[tab]}<div class="card"><div class="g">${EX[tab].o().join('')}</div></div><div class="card" id="out">${EX[tab].out()}</div>`;return}
  if(tab=='po'&&S.bl=='c'){cmain();return}
@@ -1052,5 +1052,5 @@ window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.re
 function newBlendGo(){S.cur=null;S.lock=false;S.f={};S.c={};S.mo={};msg='';adding=0;try{if(window.advReset)advReset()}catch(er){}tab='ba';save_();main();toast('All clear. Ready for a new blend');markClean()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cnb');if(!b)return;if(needSave())askSaveFirst('ism',newBlendGo);else newBlendGo()},true);
 markClean(1500);
-</script><script src="sfc-advisor.js?v=20261215s"></script>
-<script src="blend-advisor.js?v=20261215s"></script></body></html>
+</script><script src="sfc-advisor.js?v=20261215t"></script>
+<script src="blend-advisor.js?v=20261215t"></script></body></html>
