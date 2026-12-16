@@ -11,8 +11,8 @@ const MIN_MS=3000;
 
 /* ---------- rules: which oils each product family may use ---------- */
 const TANKO=['POL 1.5R','POL 2.5R','RBD PO','SF PST','LF PST','CNO'];
-const CHG=['VMV003-01TM','VSH005-01','VSH003-01','FAD003-03TM','OLX005-04TM','EFX004-04TM','ICF'];
-const VS_OK=['SF PST','LF PST','POL 1.5R','VMV003-01TM','VSH005-01','VSH003-01'];
+const CHG=['Change over','VMV003-01TM','VSH005-01','VSH003-01','FAD003-03TM','OLX005-04TM','EFX004-04TM','ICF'];
+const VS_OK=['Change over','SF PST','LF PST','POL 1.5R','VMV003-01TM','VSH005-01','VSH003-01'];
 const FO_OK=VS_OK.concat(['RBD PO','FAD003-03TM','OLX005-04TM']);
 const fam=c=>{c=String(c||'').toUpperCase();return /^(VMV|VSH|VOK)/.test(c)?'vs':/^(FAD|OLX)/.test(c)?'fo':/^(EFX|ICF)/.test(c)?'ei':'any'};
 const allowed=(code,n)=>{const f=fam(code);return f=='vs'?VS_OK.includes(n):f=='fo'?FO_OK.includes(n):true};
@@ -123,7 +123,7 @@ function build(s,dry){
  if(!names.length)return{err:'Tick at least one oil to add.'};
  if(dry)return{dry:1};
  const P=getAdv(),T=SFC.t,src={},base={};P.oils.forEach(o=>base[o.n]=o.p);
- const prof=n=>{if(CHG.includes(n)){const r=prodProfile(n);src[n]=r.src;return r.p}
+ const prof=n=>{if(CHG.includes(n)){const r=prodProfile(n=='Change over'?spec.c:n);src[n]=n=='Change over'?'same product ('+spec.c+'), '+r.src:r.src;return r.p}
   const b=base[n=='POL 1.5R'||n=='POL 2.5R'?'RBD POL':n];if(b)src[n]='fitted profile';return b};
  const init={n:s.io,p:prof(s.io)};if(!init.p)return{err:'No SFC profile for '+s.io+'.'};
  const pbm=s.mode=='p'?prevBlend(s.prod):null,mul={};names.forEach(n=>mul[n]=mulOf(s,n,pbm));
@@ -192,7 +192,7 @@ function drawOils(){
  const ck=n=>{const ok=!s.prod||allowed(s.prod,n),c=lock?on.includes(n):(!!s.sel[n]&&ok);
   return `<label class="ba-ck${ok?'':' dis'}${lock?' lock':''}"${ok?'':' title="'+E(n)+' is not used for '+E(s.prod)+'"'}><input type="checkbox" data-o="${E(n)}"${c?' checked':''}${(!ok||lock)?' disabled':''}><span>${E(n)}</span><select class="ba-mu" data-mu="${E(n)}" aria-label="Times ${E(n)} appears in the formulation" title="How many times ${E(n)} appears in the formulation"${(c&&ok)?'':' disabled'}>${[1,2,3,4].map(k=>`<option value="${k}"${k==mulOf(s,n,pb)?' selected':''}>×${k}</option>`).join('')}</select></label>`};
  let sub;
- if(!lock)sub='Tick the oils this blend may use. Oils the product cannot take are greyed out. The ×1 box is how many times the oil appears in the formulation (for example ×2 when LF PST is listed twice).';
+ if(!lock)sub='Tick the oils this blend may use. Oils the product cannot take are greyed out. The ×1 box is how many times the oil appears in the formulation (for example ×2 when LF PST is listed twice). Change over is the leftover of the same product.';
  else if(!s.prod)sub='Pick a product type first. The oils of its previous blend are ticked for you.';
  else if(pb)sub='Previous blend of '+E(s.prod)+(pb.batch?': '+E(pb.batch):'')+(dateTxt(pb.at)?' ('+dateTxt(pb.at)+')':'')+'. These oils are ticked for you and cannot be edited.';
  else sub='No saved blend of '+E(s.prod)+' yet, so there is no previous blend to use. Switch to Custom blend.';
