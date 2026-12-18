@@ -32,7 +32,7 @@ function prodProfile(name){
  return{p,src:hs.length?'history of '+hs.length+' batch'+(hs.length>1?'es':''):'spec window midpoint'}}
 
 /* ---------- state ---------- */
-const st=()=>{const s=S.ba=S.ba||{};if(s.v!==1)Object.assign(s,{v:1,prod:'',mode:'c',mt:'',io:'',isn:'',itp:'',sel:{},open:1,all:0});if(!s.mul)s.mul={};return s};
+const st=()=>{const s=S.ba=S.ba||{};if(s.v!==1)Object.assign(s,{v:1,prod:'',mode:'c',mt:'',io:'',isn:'',itp:'',sel:{},open:1,all:0});if(!s.mul)s.mul={};if(!s.dx)s.dx={};return s};
 let RES=null,RUN=false;
 
 function prevBlend(code){
@@ -66,6 +66,9 @@ const chosen=s=>{const pb=s.mode=='p'?prevBlend(s.prod):null;return s.mode=='p'?
 .ba-ck select.ba-mu{flex:none;width:58px;min-width:0;height:30px;font:600 14px Barlow,sans-serif;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px 4px;margin-left:auto}
 .ba-ck select.ba-mu[disabled]{opacity:.4}
 .ba-ck>span{white-space:nowrap}
+.ba-dx{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.ba-dx summary{cursor:pointer;font:700 16px Barlow,sans-serif}
+.ba-dxn{margin:6px 14px 10px;font:500 14px Barlow,sans-serif;color:var(--mut)}
 .ba-ck.dis{opacity:.4;cursor:not-allowed}.ba-ck.lock{cursor:default}.ba-ck.lock:hover{background:none}
 @media(max-width:560px){.ba-cols{grid-template-columns:1fr}}
 .ba-go{font:700 16px Barlow,sans-serif;background:var(--btn);border:1px solid var(--btn);color:#fff;border-radius:9px;padding:11px 22px}
@@ -122,6 +125,7 @@ function build(s,dry){
  const names=chosen(s).filter(n=>n!==s.io);
  if(!names.length)return{err:'Tick at least one oil to add.'};
  if(dry)return{dry:1};
+ const dxInit=!!em&&!!s.dx['#init'],dxN={};if(em)names.forEach(n=>{if(s.dx[n])dxN[n]=1});
  const P=getAdv(),T=SFC.t,src={},base={};P.oils.forEach(o=>base[o.n]=o.p);
  const prof=n=>{if(CHG.includes(n)){const r=prodProfile(n=='Change over'?spec.c:n);src[n]=n=='Change over'?'same product ('+spec.c+'), '+r.src:r.src;return r.p}
   const b=base[n=='POL 1.5R'||n=='POL 2.5R'?'RBD POL':n];if(b)src[n]='fitted profile';return b};
@@ -131,7 +135,7 @@ function build(s,dry){
  const rg=T.map(t=>sfRg(spec.r[t])),mid=[],hw=[];
  rg.forEach((r,j)=>{if(!r){mid[j]=0;hw[j]=1;return}if(r.max!==undefined){mid[j]=r.max*0.6;hw[j]=Math.max(r.max*0.4,0.5)}else{mid[j]=(r.lo+r.hi)/2;hw[j]=Math.max((r.hi-r.lo)/2,0.5)}});
  let tol=0.2;try{const t=parseFloat(String((S.adv||{}).tol).replace(',','.'));if(isFinite(t)&&t>=0)tol=t}catch(e){}
- return{code,mul,spec:spec.c,M,em,oilMass,W0,init,cands,rg,mid,hw,tol,k:P.k||0.256,rms:isFinite(P.rms)?P.rms:2,fit:!!P.fit,nfit:P.n||0,missing:!!P.missing,src,T,nt:rg.filter(Boolean).length,tested:0,best:null}}
+ return{code,mul,spec:spec.c,M,emf:em?0.01:0,dxInit,dxN,oilMass,W0,init,cands,rg,mid,hw,tol,k:P.k||0.256,rms:isFinite(P.rms)?P.rms:2,fit:!!P.fit,nfit:P.n||0,missing:!!P.missing,src,T,nt:rg.filter(Boolean).length,tested:0,best:null}}
 
 function score(B,pr,x){
  const nc=x.length,T=B.T.length;let ok=0,z=0;
@@ -143,16 +147,20 @@ function score(B,pr,x){
  return{ok,z}}
 const better=(a,b)=>!b||a.ok>b.ok||(a.ok==b.ok&&a.z<b.z-1e-9);
 function predict(B,items){
- const pr=items.map(it=>it.p),x=items.map(it=>it.kg/B.oilMass),nc=x.length;
+ const tk=items.reduce((a,it)=>a+it.kg,0),pr=items.map(it=>it.p),x=items.map(it=>it.kg/tk),nc=x.length;
  return B.T.map((_,j)=>{let m=0,e=0;for(let a=0;a<nc;a++){m+=x[a]*pr[a][j];for(let b=a+1;b<nc;b++)e+=x[a]*x[b]*Math.abs(pr[a][j]-pr[b][j])}m-=B.k*e;return Math.max(0,m)})}
 
 function bestFor(B,ss){
  const known=isFinite(B.W0),comps=[B.init].concat(ss.map(i=>B.cands[i])),pr=comps.map(c=>c.p),s=ss.length;let best=null;
+ const dF=comps.map((c,i)=>i==0?B.dxInit:!!B.dxN[c.n]),anyD=B.emf>0&&dF.some(Boolean);
  const tryX=x=>{B.tested++;const r=score(B,pr,x);if(better(r,best))best={ok:r.ok,z:r.z,ss,x:x.slice()}};
- if(known){const xf=B.W0/B.oilMass,fr=1-xf;
-  if(s==1)tryX([xf,fr]);
-  else if(s==2){const U=100;for(let a=1;a<U;a++)tryX([xf,fr*a/U,fr*(U-a)/U])}
-  else{const U=50;for(let a=1;a<U-1;a++)for(let b=1;a+b<U;b++)tryX([xf,fr*a/U,fr*b/U,fr*(U-a-b)/U])}}
+ if(known){
+  /* oils that already carry DMG and P6191 make the oil mass depend on the blend: O = (1-e)M + e*X, X = weight of those oils (closed form) */
+  const mk=a=>{let O=B.oilMass;if(anyD){let sD=0;for(let k=0;k<a.length;k++)if(dF[k+1])sD+=a[k];O=((1-B.emf)*B.M+B.emf*((dF[0]?B.W0:0)-sD*B.W0))/(1-B.emf*sD)}
+   const xf=B.W0/O,fr=1-xf;if(!(fr>0.001))return;const x=[xf];for(let k=0;k<a.length;k++)x.push(a[k]*fr);tryX(x)};
+  if(s==1)mk([1]);
+  else if(s==2){const U=100;for(let a=1;a<U;a++)mk([a/U,(U-a)/U])}
+  else{const U=50;for(let a=1;a<U-1;a++)for(let b=1;a+b<U;b++)mk([a/U,b/U,(U-a-b)/U])}}
  else{const c=s+1,U=c==2?100:c==3?50:25,mn=Math.ceil(U*0.05);
   if(c==2){for(let a=mn;a<U;a++)tryX([a/U,(U-a)/U])}
   else if(c==3){for(let a=mn;a<U-1;a++)for(let b=1;a+b<U;b++)tryX([a/U,b/U,(U-a-b)/U])}
@@ -160,16 +168,22 @@ function bestFor(B,ss){
  return best}
 
 function finalize(B,b){
- const known=isFinite(B.W0),comps=[B.init].concat(b.ss.map(i=>B.cands[i])),n=comps.length,w=[],FL=Math.max(10,Math.round(B.M*0.01/10)*10);
- if(known){w.push(B.W0);const R=B.oilMass-B.W0;let used=0;for(let i=1;i<n;i++){if(i<n-1){const v=Math.max(FL,Math.round(b.x[i]*B.oilMass/10)*10);w.push(v);used+=v}else w.push(R-used)}}
- else{let used=0;for(let i=0;i<n;i++){if(i<n-1){const v=Math.max(FL,Math.round(b.x[i]*B.oilMass/10)*10);w.push(v);used+=v}else w.push(B.oilMass-used)}}
+ const known=isFinite(B.W0),comps=[B.init].concat(b.ss.map(i=>B.cands[i])),n=comps.length,last=n-1,w=[],e=B.emf,FL=Math.max(10,Math.round(B.M*0.01/10)*10);
+ const dF=comps.map((c,i)=>i==0?B.dxInit:!!B.dxN[c.n]);
+ let O0;if(known)O0=B.W0/b.x[0];else{let fD=0;b.x.forEach((v,i)=>{if(dF[i])fD+=v});O0=(1-e)*B.M/(1-e*fD)}
+ for(let i=0;i<n;i++){if(known&&i==0)w.push(B.W0);else if(i<last)w.push(Math.max(FL,Math.round(b.x[i]*O0/10)*10));else w.push(0)}
+ let em={dmg:e>0?Math.round(B.M*0.008):0,p61:e>0?Math.round(B.M*0.002):0},X=0;
+ /* the last oil takes what is left; DMG and P6191 are worked out on the batch minus the oils that already carry them */
+ const settle=()=>{let dm=em.dmg,p6=em.p61;for(let it=0;it<15;it++){let oth=0;for(let i=0;i<last;i++)oth+=w[i];w[last]=B.M-dm-p6-oth;X=0;if(e>0)for(let i=0;i<n;i++)if(dF[i])X+=w[i];const base=B.M-X,nd=e>0?Math.round(base*0.008):0,np=e>0?Math.round(base*0.002):0;if(nd==dm&&np==p6)break;dm=nd;p6=np}em={dmg:dm,p61:p6}};
+ settle();
  if(w.some(v=>!(v>=FL)))return null;
- const pr=comps.map(c=>c.p),ev=()=>score(B,pr,w.map(v=>v/B.oilMass));
- let cur=ev();const mv=known?comps.map((_,i)=>i).slice(1):comps.map((_,i)=>i),lo0=known?FL:Math.ceil(B.oilMass*0.05/10)*10;
+ const pr=comps.map(c=>c.p),ev=()=>{const t=w.reduce((a,v)=>a+v,0);return score(B,pr,w.map(v=>v/t))};
+ let cur=ev();const mv=known?comps.map((_,i)=>i).slice(1):comps.map((_,i)=>i),lo0=known?FL:Math.ceil(B.M*0.99*0.05/10)*10;
  for(const step of [100,50,20,10]){let imp=true,it=0;while(imp&&it++<60){imp=false;
   for(const a of mv)for(const c of mv){if(a==c)continue;const minC=(c==0&&!known)?lo0:FL;if(w[c]-step<minC)continue;w[a]+=step;w[c]-=step;const r=ev();if(better(r,cur)){cur=r;imp=true}else{w[a]-=step;w[c]+=step}}}}
+ settle();if(w.some(v=>!(v>=FL)))return null;cur=ev();
  const items=[];comps.forEach((c,i)=>{const m=i==0?1:Math.max(1,Math.min(B.mul[c.n]||1,Math.floor(w[i]/10)));if(m<=1){items.push({n:c.n,p:c.p,kg:w[i],init:i==0});return}let left=w[i];for(let k=0;k<m;k++){const v=k<m-1?Math.floor(w[i]/m/10)*10:left;items.push({n:c.n,p:c.p,kg:v,init:false});left-=v}});
- return{ok:cur.ok,z:cur.z,items}}
+ return{ok:cur.ok,z:cur.z,items,em,dxEx:X,base:B.M-X}}
 
 function* search(B){
  const n=B.cands.length,subs=[];
@@ -196,15 +210,18 @@ function drawOils(){
  else if(!s.prod)sub='Pick a product type first. The oils of its previous blend are ticked for you.';
  else if(pb)sub='Previous blend of '+E(s.prod)+(pb.batch?': '+E(pb.batch):'')+(dateTxt(pb.at)?' ('+dateTxt(pb.at)+')':'')+'. These oils are ticked for you and cannot be edited.';
  else sub='No saved blend of '+E(s.prod)+' yet, so there is no previous blend to use. Switch to Custom blend.';
+ const noE=!!s.prod&&noEm(s.prod),dxl=[];if(s.io)dxl.push(['#init','Initial oil · '+s.io]);chosen(s).filter(n=>n!==s.io).forEach(n=>dxl.push([n,'Add oil · '+n]));
+ const dxh=`<details class="ba-dx"${s.dxo?' open':''} ontoggle="S.ba.dxo=this.open?1:0;save_()"><summary>Oils with DMG and P6191</summary><div class="sub" style="margin-top:8px">Tick an oil that already has DMG and P6191 in it. Its weight is taken off the batch total, and DMG (0.8%) and P6191 (0.2%) are worked out on what is left.</div><div style="margin-top:6px">${noE?'<div class="sub">This product has no DMG and P6191, so there is nothing to adjust.</div>':dxl.length?dxl.map(x=>`<label class="ba-ck"><input type="checkbox" data-dx="${E(x[0])}"${s.dx[x[0]]?' checked':''}><span>${E(x[1])}</span></label>`).join(''):'<div class="sub">Pick the initial oil and tick the oils above first.</div>'}</div></details>`;
  w.innerHTML=`<h3>Oils to be used</h3><div class="sub" style="margin:2px 0 0">${sub}</div><div class="ba-cols"><div><h4>Tank farm oils</h4>${TANKO.map(ck).join('')}</div><div><h4>Change overs</h4>${CHG.map(ck).join('')}</div></div>
+ ${dxh}
  <div class="row" style="margin-top:14px"><button type="button" class="ba-go" id="ba_go"${RUN?' disabled':''}>Generate Blend</button><span class="ba-msg" id="ba_msg" role="alert"></span></div>`}
 
 function chipsOf(it){const g=[];it.filter(x=>!x.init).forEach(x=>{const o=g.find(y=>y.n==x.n);if(o){o.kg+=x.kg;o.c++}else g.push({n:x.n,kg:x.kg,c:1})});return g.map(x=>`<span class="ba-chip">${E(x.n)}${x.c>1?' ×'+x.c:''} <b>${pf(x.kg/RES.B.M*100)}%</b></span>`).join('')}
-function rowsOf(R,it){
- const B=R.B,rows=it.map(x=>[x.n+(x.init?' (initial oil)':''),x.kg]);
- if(B.em){rows.push(['DMG',B.em.dmg]);rows.push(['P6191',B.em.p61])}
+function rowsOf(R,bl){
+ const B=R.B,rows=bl.items.map(x=>[x.n+(x.init?' (initial oil)':''),x.kg]);
+ if(B.emf>0){rows.push(['DMG',bl.em.dmg]);rows.push(['P6191',bl.em.p61])}
  const tot=rows.reduce((a,r)=>a+r[1],0);
- return `<table class="ba-tb"><thead><tr><th>Particulars</th><th>Weight (kg)</th><th>Percent (%)</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${E(r[0])}</td><td>${fm(r[1])}</td><td>${pf(r[1]/B.M*100)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fm(tot)}</td><td>${pf(tot/B.M*100)}%</td></tr></tfoot></table>`}
+ return `<table class="ba-tb"><thead><tr><th>Particulars</th><th>Weight (kg)</th><th>Percent (%)</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${E(r[0])}</td><td>${fm(r[1])}</td><td>${pf(r[1]/B.M*100)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${fm(tot)}</td><td>${pf(tot/B.M*100)}%</td></tr></tfoot></table>${bl.dxEx>0?`<div class="ba-dxn">DMG and P6191 are worked out on ${fm(B.M)} − ${fm(bl.dxEx)} = ${fm(bl.base)} kg, because the ticked oils already have them.</div>`:''}`}
 function statusOf(B,m){return m.map((v,j)=>{const r=B.rg[j];if(!r)return{s:'na',d:0};const d=r.max!==undefined?v-r.max-B.tol:Math.max(r.lo-B.tol-v,v-r.hi-B.tol);return{s:d<=0?'ok':d<=B.rms?'near':'out',d}})}
 const winTxt=r=>!r?'no limit':r.max!==undefined?r.max+' max':(r.lo==r.hi?String(r.lo):r.lo+' – '+r.hi);
 
@@ -224,7 +241,7 @@ function drawRes(){
  const s=st(),B=RES.B,L=RES.list;
  if(!L.length){w.innerHTML='<div class="card"><h3>Suggestions</h3><div class="sub">No blend could be built from the ticked oils. Tick more oils, or check the target and the initial oil.</div></div>';return}
  const pick=Math.min(RES.pick||0,L.length-1),show=s.all?L:L.slice(0,10);
- const list=show.map((it,i)=>{const bd=it.ok==B.nt?'ok':'no';return `<div class="ba-opt${i==pick?' sel':''}"><button type="button" class="ba-oh" data-pick="${i}" aria-pressed="${i==pick}"><span class="ba-rk">${i+1}</span><span class="ba-chips">${chipsOf(it.items)}</span><span class="ba-badge ${bd}">${it.ok}/${B.nt} in spec</span></button>${i==pick?rowsOf(RES,it.items):''}</div>`}).join('');
+ const list=show.map((it,i)=>{const bd=it.ok==B.nt?'ok':'no';return `<div class="ba-opt${i==pick?' sel':''}"><button type="button" class="ba-oh" data-pick="${i}" aria-pressed="${i==pick}"><span class="ba-rk">${i+1}</span><span class="ba-chips">${chipsOf(it.items)}</span><span class="ba-badge ${bd}">${it.ok}/${B.nt} in spec</span></button>${i==pick?rowsOf(RES,it):''}</div>`}).join('');
  const sel=L[pick],m=predict(B,sel.items),sts=statusOf(B,m);
  const nOk=sts.filter(x=>x.s=='ok').length,nNe=sts.filter(x=>x.s=='near').length,nOu=sts.filter(x=>x.s=='out').length;
  const srcs=Object.entries(B.src).filter(([n])=>sel.items.some(x=>x.n==n)&&CHG.includes(n)).map(([n,t])=>n+': '+t);
@@ -273,7 +290,7 @@ function doExport(){
  else{c.man='';c.mtp='';c.pct=String(+(it.items[0].kg/B.M*100).toFixed(4));c.pctm=1}
  const add=it.items.slice(1);
  c.oils=add.map((x,i)=>({n:x.n,p:i<add.length-1?String(+(x.kg/B.M*100).toFixed(4)):'',t:'',w:''}));
- c.dx={};
+ const dx={};if(B.emf>0){if(B.dxInit)dx[0]=1;add.forEach((x,i)=>{if(B.dxN[x.n])dx[i+1]=1})}c.dx=dx;c.dxo=Object.keys(dx).length?1:0;
  const apply=()=>{S.bl='c';S.c=c;S.cur=null;S.lock=false;tab='po';save_();main();try{markClean()}catch(e){}toast('Blend sent. Now type the oil temperatures')};
  try{if(typeof needSave==='function'&&needSave()){askSaveFirst('ism',apply);return}}catch(e){}
  apply()}
@@ -295,7 +312,8 @@ function baMain(){
  root.addEventListener('input',e=>{const id=e.target.id;if(id=='ba_mt'||id=='ba_isn'||id=='ba_itp'){s[id.slice(3)]=e.target.value;save_();inval()}});
  root.addEventListener('change',e=>{const t=e.target,id=t.id;
   if(id=='ba_prod'){s.prod=t.value;save_();inval();drawOils();return}
-  if(id=='ba_io'){s.io=t.value;save_();inval();return}
+  if(id=='ba_io'){s.io=t.value;save_();inval();drawOils();return}
+  if(t.dataset&&t.dataset.dx!==undefined){s.dx[t.dataset.dx]=t.checked?1:0;save_();inval();return}
   if(t.dataset&&t.dataset.mu){s.mul[t.dataset.mu]=+t.value;save_();inval();return}
   if(t.dataset&&t.dataset.o){s.sel[t.dataset.o]=t.checked?1:0;save_();inval();drawOils()}});
  root.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
