@@ -299,7 +299,7 @@ function doExport(){
 function baMain(){
  const A=q('#app');if(!A)return;const s=st();
  const opts=[['','Select product type']].concat(prods().map(x=>[x.c,x.c+' — '+x.n]));
- const io=[['','Select initial oil']].concat(INIT_OILS.filter(n=>!/^(EO|DF)\b/.test(n)));
+ const io=[['','Select initial oil']].concat(INIT_OILS.filter(n=>!/^(EO|DF)\b/.test(n)));if(!io.some(x=>x==='Change over'))io.push('Change over');
  A.innerHTML=`<div id="ba"><div class="card" id="ba_s1"><h3>Blend Advisor</h3>
   <div class="ba-top">${sl('ba_prod','Product type',opts,s.prod)}<div><span class="ba-lbl">Blend source</span><div class="ba-seg" role="group" aria-label="Blend source"><button type="button" data-m="c" class="${s.mode=='c'?'on':''}" aria-pressed="${s.mode=='c'}">Custom blend</button><button type="button" data-m="p" class="${s.mode=='p'?'on':''}" aria-pressed="${s.mode=='p'}">Use previous blend</button></div></div></div>
   <div class="ba-mt">${nf('ba_mt','Target metric ton','MT',s.mt)}</div>
